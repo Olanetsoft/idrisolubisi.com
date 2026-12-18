@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { THEME_COLOR, type Theme } from "@/lib/theme";
 
 const listeners = new Set<() => void>();
@@ -33,12 +33,12 @@ function setTheme(next: Theme) {
  * spreads out in a circle from the button; otherwise, and for reduced-motion
  * users, it switches at once.
  */
-function toggleTheme(button: HTMLElement) {
+function toggleTheme(button: HTMLElement): Theme {
   const next: Theme = readTheme() === "dark" ? "light" : "dark";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!document.startViewTransition || reduced) {
     setTheme(next);
-    return;
+    return next;
   }
   const box = button.getBoundingClientRect();
   const x = box.left + box.width / 2;
@@ -60,10 +60,12 @@ function toggleTheme(button: HTMLElement) {
       );
     })
     .catch(() => {});
+  return next;
 }
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => null);
+  const [announcement, setAnnouncement] = useState("");
   const label =
     theme === null
       ? "Toggle theme"
@@ -72,34 +74,42 @@ export function ThemeToggle() {
         : "Switch to dark theme";
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      onClick={(event) => toggleTheme(event.currentTarget)}
-      aria-label={label}
-      title={label}
-    >
-      <svg
-        className="icon-sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
+    <>
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={(event) => {
+          const next = toggleTheme(event.currentTarget);
+          setAnnouncement(`Switched to ${next} theme`);
+        }}
+        aria-label={label}
+        title={label}
       >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </svg>
-      <svg
-        className="icon-moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
-      >
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-      </svg>
-    </button>
+        <svg
+          className="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+        <svg
+          className="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </svg>
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {announcement}
+      </span>
+    </>
   );
 }

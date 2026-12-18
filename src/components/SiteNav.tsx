@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type RefObject,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { usePathname } from "next/navigation";
 
 const SECTIONS = [
@@ -48,7 +41,7 @@ function useActiveSection(enabled: boolean): string | null {
       window.removeEventListener("scroll", top);
     };
   }, [enabled]);
-  return active;
+  return enabled ? active : null;
 }
 
 /**
@@ -92,7 +85,7 @@ function useGlideIndicator(
   barRef: RefObject<HTMLSpanElement | null>,
 ) {
   const shown = useRef(false);
-  useLayoutEffect(() => {
+  useEffect(() => {
     const nav = navRef.current;
     const bar = barRef.current;
     if (!nav || !bar) return;
@@ -122,7 +115,7 @@ export function BrandLink({ name }: { name: string }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   return (
-    <a className="brand" href={onHome ? "#about" : "/"}>
+    <a className="brand" href={onHome ? "#about" : "/"} translate="no">
       {name}
     </a>
   );

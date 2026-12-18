@@ -65,7 +65,9 @@ export function Experience() {
         </ul>
         <div className="exp-foot">
           <p className="education-line">
-            <span className="group-label">Education</span>
+            <span className="group-label">
+              Education<span className="sr-only">: </span>
+            </span>
             {education.degree}, {education.school}, {education.year}
           </p>
           <p className="more-link">

@@ -11,8 +11,14 @@ export function StatusLine() {
     <p className="status-label">
       <span className="live-dot" aria-hidden="true" />
       <span className="status-item">Available now</span>
-      <span className="status-item">{site.location}</span>
-      <span className="status-item">{site.status}</span>
+      <span className="status-item">
+        <span className="sr-only">, </span>
+        {site.location}
+      </span>
+      <span className="status-item">
+        <span className="sr-only">, </span>
+        {site.status}
+      </span>
     </p>
   );
 }
