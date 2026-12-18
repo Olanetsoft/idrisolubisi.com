@@ -36,6 +36,8 @@
   --text-2: #c7c2b8;
   --text-3: #9a958b;
   --line-strong: #4a463f;
+  /* Interactive control & diagram borders: >= 3:1 on --bg and --surface (WCAG 1.4.11). */
+  --border-control: #635e56;
   /* Focus is ink, not green: green means live or now. */
   --focus: var(--text);
   --focus-width: 2px;
@@ -102,10 +104,12 @@
   --text-2: #4a4741;
   --text-3: #625e57;
   --line-strong: #b8b2a8;
+  --border-control: #8c867c;
   --line: #dcd6cc;
   --accent-ink: #f5f3ee;
   --scrim: rgb(28 27 25 / 0.25);
-  --live: #1d7a50;
+  --shadow-overlay: 0 30px 80px -30px rgb(28 27 25 / 0.32);
+  --live: #196e47;
   --grid: rgb(28 27 25 / 0.07);
   --grid-glow: rgb(28 27 25 / 0.4);
   --accent: #8f5a0a;
@@ -172,7 +176,7 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
   transition: text-decoration-color var(--dur-1);
 }
 a:hover {
@@ -281,7 +285,7 @@ figure {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.125rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   color: var(--text);
   text-decoration: none;
@@ -299,7 +303,7 @@ figure {
 }
 @media (hover: hover) {
   .btn:hover {
-    border-color: var(--line-strong);
+    border-color: var(--text);
   }
   .btn--primary:hover {
     background: var(--accent);
@@ -361,6 +365,7 @@ figure {
 }
 .brand:focus-visible {
   opacity: 1 !important;
+  pointer-events: auto !important;
 }
 .site-nav {
   position: relative;
@@ -421,7 +426,7 @@ figure {
   align-items: center;
   min-height: 34px;
   padding: 0 0.75rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   font-size: var(--fs-chrome);
   font-weight: 600;
@@ -567,7 +572,7 @@ figure {
    scrolled away, and a hairline appears once the page moves. No JS. */
 @supports (animation-timeline: scroll()) {
   body:has(.hero) .brand {
-    animation: fade-in linear both;
+    animation: brand-in linear both;
     animation-timeline: scroll(root);
     animation-range: 140px 240px;
   }
@@ -720,6 +725,19 @@ figure {
   }
   to {
     opacity: 1;
+  }
+}
+@keyframes brand-in {
+  from {
+    opacity: 0;
+    pointer-events: none;
+  }
+  1% {
+    pointer-events: auto;
+  }
+  to {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 @keyframes fade-in {
@@ -1081,6 +1099,9 @@ figure {
 }
 .slow-step-door[data-press] {
   background: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+[data-theme="light"] .slow-step-door[data-press] {
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
 }
 /* One bead slips off the last letter, once, and falls to the buttons: the
    invitation. Out of flow and compositor only, so it moves nothing. */
@@ -1929,6 +1950,7 @@ main {
   flex: none;
   white-space: nowrap;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 .label-index::before {
   content: "[ " counter(section, decimal-leading-zero) " / " var(--sections) " ]";
@@ -3315,6 +3337,7 @@ html:has(.video-dialog[open]) {
 .social-note {
   font-size: var(--fs-meta);
   color: var(--text-3);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- archived post ---------- */
@@ -3493,7 +3516,7 @@ html:has(.video-dialog[open]) {
 .flow-button {
   min-height: 36px;
   padding: 0.375rem 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-control);
   border-radius: 999px;
   background: none;
   color: var(--text-2);
@@ -3505,7 +3528,7 @@ html:has(.video-dialog[open]) {
     color var(--dur-1) var(--ease);
 }
 .flow-button:hover {
-  border-color: var(--line-strong);
+  border-color: var(--text);
   color: var(--text);
 }
 .flow-button[aria-pressed="true"] {
@@ -3533,7 +3556,7 @@ html:has(.video-dialog[open]) {
   gap: 0.2rem;
   min-height: 4.5rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   background: var(--bg);
   transition:
@@ -3562,7 +3585,7 @@ html:has(.video-dialog[open]) {
   top: 50%;
   right: 100%;
   width: var(--flow-gap);
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--border-control);
 }
 .flow-kicker {
   font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
@@ -3574,7 +3597,7 @@ html:has(.video-dialog[open]) {
   line-height: 1.3;
 }
 .flow-node[data-state="visited"] {
-  border-color: var(--line-strong);
+  border-color: var(--text-3);
 }
 .flow-node[data-state="active"],
 .flow-node[data-state="blocked"] {
@@ -3610,6 +3633,7 @@ html:has(.video-dialog[open]) {
 .flow-num {
   font: 400 var(--fs-meta)/1.6 var(--font-mono-stack);
   color: var(--text-3);
+  font-variant-numeric: tabular-nums;
 }
 .flow-trace li[data-tone="block"] .flow-num,
 .flow-trace li[data-tone="retry"] .flow-num {
@@ -3656,7 +3680,7 @@ html:has(.video-dialog[open]) {
     width: 0;
     height: var(--flow-gap);
     border-top: 0;
-    border-left: 1px solid var(--line-strong);
+    border-left: 1px solid var(--border-control);
   }
   /* Compact boxes and buttons, so after a tap the steps sit on screen with
      the lit box, and a steady height for the steps, so switching cases does
@@ -3704,7 +3728,7 @@ html:has(.video-dialog[open]) {
 .readiness-input {
   min-height: 48px;
   padding: 0 1rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
@@ -3744,8 +3768,9 @@ html:has(.video-dialog[open]) {
   font-size: var(--fs-sub);
   line-height: 1.3;
   scroll-margin-top: 5rem;
+  font-variant-numeric: tabular-nums;
 }
-.readiness-summary:focus {
+.readiness-summary:focus:not(:focus-visible) {
   outline: none;
 }
 .readiness-list {
