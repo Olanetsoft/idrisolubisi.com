@@ -46,6 +46,11 @@ export function SlowStep({ steps }: { steps: SlowStepItem[] }) {
 
     let door: HTMLElement | null = null;
     let pressed: HTMLElement | null = null;
+    let backdropDown = false;
+    const outside = (el: HTMLDialogElement, x: number, y: number) => {
+      const box = el.getBoundingClientRect();
+      return x < box.left || x > box.right || y < box.top || y > box.bottom;
+    };
     let stop: (() => void) | undefined;
     let opening = 0;
     let pushed = false;
@@ -131,10 +136,14 @@ export function SlowStep({ steps }: { steps: SlowStepItem[] }) {
           pressed?.removeAttribute("data-press");
           pressed = null;
           break;
-        case "pointerdown":
+        case "pointerdown": {
+          const pe = event as PointerEvent;
+          backdropDown =
+            Boolean(dialog?.open) && target === dialog && outside(dialog!, pe.clientX, pe.clientY);
           if (!link) break;
           link.dataset.press = "";
           pressed = link;
+        }
         // falls through
         case "focusin":
           if (!link) break;
@@ -186,8 +195,23 @@ export function SlowStep({ steps }: { steps: SlowStepItem[] }) {
           }
           break;
         case "click": {
-          const { button, metaKey, ctrlKey, shiftKey, altKey } = event as MouseEvent;
-          if (target.closest?.(".slow-step-close")) shut();
+          const me = event as MouseEvent;
+          const { button, metaKey, ctrlKey, shiftKey, altKey } = me;
+          if (target.closest?.(".slow-step-close")) {
+            shut();
+            break;
+          }
+          if (
+            backdropDown &&
+            dialog?.open &&
+            target === dialog &&
+            outside(dialog, me.clientX, me.clientY)
+          ) {
+            backdropDown = false;
+            shut();
+            break;
+          }
+          backdropDown = false;
           if (!link || button !== 0 || metaKey || ctrlKey || shiftKey || altKey) break;
           event.preventDefault();
           open(link);

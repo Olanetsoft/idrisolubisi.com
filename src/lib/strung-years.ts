@@ -1135,7 +1135,8 @@ export const start: StartStage = async (stage) => {
   // The card: the same type as the highlights, and the same Close as a dialog.
   const card = make("article", "", "three-strung-card");
   card.hidden = true;
-  card.setAttribute("aria-live", "polite");
+  const live = make("p", "", "sr-only");
+  live.setAttribute("aria-live", "polite");
   const cardHead = make("div", "", "three-strung-card-head");
   const cardKind = make("p", "", "three-strung-card-kind");
   const cardSoon = make("span", " · upcoming");
@@ -1150,21 +1151,26 @@ export const start: StartStage = async (stage) => {
   const cardTitle = make("p", "", "three-strung-card-title");
   const cardMeta = make("p", "", "three-strung-card-meta");
   cardText.append(cardEvent, cardTitle, cardMeta);
-  const cardLink = make("a", "Open link", "three-strung-card-link");
+  const cardLink = make("a", "", "three-strung-card-link");
   cardLink.target = "_blank";
   cardLink.rel = "noopener";
   card.append(cardHead, cardPhoto, cardText, cardLink);
-  dialog.append(card);
+  dialog.append(card, live);
 
   const fillCard = ({ talk }: Bead) => {
+    const name = eventName(talk);
     cardKind.textContent = KIND[talk.kind];
     if (isUpcoming(talk)) cardKind.append(cardSoon);
-    cardEvent.textContent = eventName(talk);
+    cardEvent.textContent = name;
     cardTitle.textContent = talk.title ?? "";
     cardTitle.hidden = !talk.title;
-    cardMeta.textContent = [talk.location, talk.year].filter(Boolean).join(" · ");
+    const meta = [talk.location, talk.year].filter(Boolean).join(" · ");
+    cardMeta.textContent = meta;
     cardLink.hidden = !talk.href;
-    if (talk.href) cardLink.href = talk.href;
+    if (talk.href) {
+      cardLink.href = talk.href;
+      cardLink.textContent = `View ${name} (opens in new tab)`;
+    }
     const photo = photoOf(talk);
     cardPhoto.hidden = !photo;
     if (photo) {
@@ -1178,6 +1184,7 @@ export const start: StartStage = async (stage) => {
     }
     card.hidden = false;
     dialog.dataset.card = "";
+    live.textContent = [KIND[talk.kind], name, talk.title, meta].filter(Boolean).join(", ");
     // Runs its way in again for each bead.
     card.getAnimations().forEach((animation) => animation.play());
   };
@@ -1418,15 +1425,17 @@ export const start: StartStage = async (stage) => {
     tools.append(button);
     return button;
   };
+  const nextButton = tool("Next");
   const tiltButton = tool("Tilt");
   const soundButton = tool("Sound");
   const homeButton = tool("Reset");
+  nextButton.setAttribute("aria-label", "Next talk");
   tiltButton.setAttribute("aria-pressed", "false");
   soundButton.setAttribute("aria-pressed", "false");
   homeButton.setAttribute("aria-label", "Reset, back to the opening pose");
-  tiltButton.hidden = !(
-    "DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches
-  );
+  tiltButton.hidden =
+    reduced ||
+    !("DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches);
   const close = dialog.querySelector(".three-stage-close")!;
   close.before(tools);
 
@@ -1481,6 +1490,11 @@ export const start: StartStage = async (stage) => {
     }
     soundButton.setAttribute("aria-pressed", String(!!audio));
   };
+  listen(nextButton, "click", () => {
+    clearHint();
+    cursor = (cursor + 1) % count;
+    pick(beads[cursor]);
+  });
   listen(tiltButton, "click", onTiltButton);
   listen(soundButton, "click", onSoundButton);
   listen(homeButton, "click", goHome);

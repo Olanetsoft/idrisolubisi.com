@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 type Video = { id: string; start?: number; title: string; href: string };
 
@@ -14,6 +15,7 @@ type Video = { id: string; start?: number; title: string; href: string };
  */
 export function VideoDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLAnchorElement | null>(null);
   const [video, setVideo] = useState<Video | null>(null);
 
   useEffect(() => {
@@ -24,12 +26,15 @@ export function VideoDialog() {
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-video-id]");
       if (!link || !dialogRef.current) return;
       event.preventDefault();
-      setVideo({
-        id: link.dataset.videoId!,
-        start: link.dataset.videoStart ? Number(link.dataset.videoStart) : undefined,
-        title: link.dataset.videoTitle ?? "Video",
-        href: link.href,
-      });
+      triggerRef.current = link;
+      flushSync(() =>
+        setVideo({
+          id: link.dataset.videoId!,
+          start: link.dataset.videoStart ? Number(link.dataset.videoStart) : undefined,
+          title: link.dataset.videoTitle ?? "Video",
+          href: link.href,
+        }),
+      );
       dialogRef.current.showModal();
     };
     document.addEventListener("click", onClick);
@@ -42,14 +47,21 @@ export function VideoDialog() {
     <dialog
       ref={dialogRef}
       className="video-dialog"
-      aria-label={video?.title ?? "Video"}
-      onClose={() => setVideo(null)}
+      aria-labelledby={video ? "video-dialog-title" : undefined}
+      aria-label={video ? undefined : "Video"}
+      onClose={() => {
+        setVideo(null);
+        triggerRef.current?.focus({ preventScroll: true });
+        triggerRef.current = null;
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
     >
       <div className="video-dialog-head">
-        <p className="video-dialog-title">{video?.title}</p>
+        <h2 id="video-dialog-title" className="video-dialog-title">
+          {video?.title}
+        </h2>
         <button type="button" className="video-dialog-close" onClick={close}>
           Close
         </button>

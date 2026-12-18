@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { StagePhoto } from "@/data/talks";
 
 /**
@@ -9,13 +10,12 @@ import type { StagePhoto } from "@/data/talks";
  * (not cropped) in a dialog, with its caption. Previous and Next, or the
  * arrow keys, move between them, and a screen reader hears which photo is
  * showing; Escape, Close or a click outside closes it, and focus returns to
- * the photo. A modified click or no script opens the
- * image file as a normal link. Phones show the lead photo as a plain
- * picture: there the links lose their href, so they are neither a dead tap
- * nor a focus stop, and get it back on a wider screen.
+ * the photo. A modified click or no script opens the image file as a normal
+ * link.
  */
 export function PhotoDialog({ photos }: { photos: StagePhoto[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLAnchorElement | null>(null);
   const [index, setIndex] = useState<number | null>(null);
   const photo = index === null ? null : photos[index];
   const step = (by: number) =>
@@ -28,26 +28,12 @@ export function PhotoDialog({ photos }: { photos: StagePhoto[] }) {
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-photo]");
       if (!link || !dialogRef.current) return;
       event.preventDefault();
-      setIndex(Number(link.dataset.photo));
+      triggerRef.current = link;
+      flushSync(() => setIndex(Number(link.dataset.photo)));
       dialogRef.current.showModal();
     };
     document.addEventListener("click", onClick);
-    const phone = window.matchMedia("(max-width: 759px)");
-    const sync = () => {
-      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-photo]")) {
-        const href = link.getAttribute("href") ?? link.dataset.href;
-        if (!href) continue;
-        link.dataset.href = href;
-        if (phone.matches) link.removeAttribute("href");
-        else link.setAttribute("href", href);
-      }
-    };
-    sync();
-    phone.addEventListener("change", sync);
-    return () => {
-      document.removeEventListener("click", onClick);
-      phone.removeEventListener("change", sync);
-    };
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   const close = () => dialogRef.current?.close();
@@ -56,18 +42,31 @@ export function PhotoDialog({ photos }: { photos: StagePhoto[] }) {
     <dialog
       ref={dialogRef}
       className="video-dialog photo-dialog"
-      aria-label={photo ? `Photo: ${photo.tag}` : "Photo"}
-      onClose={() => setIndex(null)}
+      aria-labelledby={photo ? "photo-dialog-title" : undefined}
+      aria-label={photo ? undefined : "Photo"}
+      onClose={() => {
+        setIndex(null);
+        triggerRef.current?.focus({ preventScroll: true });
+        triggerRef.current = null;
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
       onKeyDown={(event) => {
-        if (event.key === "ArrowRight") step(1);
-        if (event.key === "ArrowLeft") step(-1);
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          step(1);
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(-1);
+        }
       }}
     >
       <div className="video-dialog-head">
-        <p className="video-dialog-title">{photo?.tag}</p>
+        <h2 id="photo-dialog-title" className="video-dialog-title">
+          {photo?.tag}
+        </h2>
         <button type="button" className="video-dialog-close" onClick={close}>
           Close
         </button>

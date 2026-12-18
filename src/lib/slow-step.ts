@@ -194,7 +194,6 @@ export function startSlowStep(
   let chain: number[] = [];
   let picks: number[] = [];
   let hintOn = false;
-  let usingKeys = false;
   let longHold = false;
   let downAt = 0;
   let endX = 0;
@@ -280,16 +279,22 @@ export function startSlowStep(
     const style = getComputedStyle(dialog);
     bg = token(style, "--bg");
     text = token(style, "--text");
+    const text3 = token(style, "--text-3");
     accent = token(style, "--accent");
     line = token(style, "--line");
     lineStrong = token(style, "--line-strong");
+    const light = (bg[0] * 0.2126 + bg[1] * 0.7152 + bg[2] * 0.0722) / 255 > 0.5;
     spriteAmber = sprite(
-      blend(accent, WHITE, 0.45),
-      blend(accent, WHITE, 0.1),
-      blend(accent, BLACK, 0.15),
+      blend(accent, WHITE, light ? 0.2 : 0.45),
+      blend(accent, light ? text : WHITE, light ? 0.08 : 0.1),
+      blend(accent, BLACK, light ? 0.22 : 0.15),
     );
-    spriteAsh = sprite(blend(lineStrong, WHITE, 0.25), blend(lineStrong, WHITE, 0.11), lineStrong);
-    spritePale = sprite(WHITE, blend(accent, WHITE, 0.75), blend(accent, WHITE, 0.45));
+    spriteAsh = light
+      ? sprite(blend(text3, bg, 0.15), text3, blend(text3, text, 0.25))
+      : sprite(blend(lineStrong, WHITE, 0.25), blend(lineStrong, WHITE, 0.11), lineStrong);
+    spritePale = light
+      ? sprite(blend(accent, WHITE, 0.2), accent, blend(accent, text, 0.25))
+      : sprite(WHITE, blend(accent, WHITE, 0.75), blend(accent, WHITE, 0.45));
     grad = ctx.createLinearGradient(0, 0, stageW, 0);
     grad.addColorStop(0, rgba(accent, 0));
     grad.addColorStop(0.12, rgba(accent, 0.7));
@@ -1236,7 +1241,7 @@ export function startSlowStep(
     drainAt = clock + END_STOP;
     labelGates();
     say.textContent = "All three fixes used. What you unlocked is listed below.";
-    if (usingKeys && document.activeElement?.classList.contains("slow-step-gate")) again.focus();
+    if (gatesBox.contains(document.activeElement)) again.focus();
     if (reduced) {
       place();
       drawStill();
@@ -1320,8 +1325,6 @@ export function startSlowStep(
     },
     { passive: false },
   );
-  on(document, "keydown", () => (usingKeys = true), true);
-  on(document, "pointerdown", () => (usingKeys = false), true);
   on(document, "visibilitychange", () => {
     if (document.hidden) {
       running = false;

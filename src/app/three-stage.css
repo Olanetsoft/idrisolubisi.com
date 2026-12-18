@@ -117,6 +117,9 @@ html:has(.three-stage[open]) {
 .three-stage-close {
   pointer-events: auto;
 }
+.three-stage-close:focus-visible {
+  outline-offset: -3px;
+}
 .three-stage-close:active {
   color: var(--accent);
 }

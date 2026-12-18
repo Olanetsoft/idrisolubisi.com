@@ -140,7 +140,8 @@ export const start: StartStage = (stage) => {
     // The same crop the texture has, on the whole picture.
     const seen = HALL.height * (dialog.clientWidth / dialog.clientHeight);
     const left = HALL_CENTRE - seen / 2;
-    const x = Math.max(0, Math.min(100, (left / (HALL.width - seen)) * 100));
+    const span = HALL.width - seen;
+    const x = span > 0 ? Math.max(0, Math.min(100, (left / span) * 100)) : 50;
     end.style.setProperty("--phone-x", `${x}%`);
     img.src = HALL.src;
     img.alt = HALL.alt;

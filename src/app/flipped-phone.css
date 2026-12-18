@@ -222,18 +222,6 @@
 .three-phone-flip:active {
   color: var(--accent);
 }
-/* The thumb is the control on a touch screen; Flip stays for a keyboard or a screen reader. */
-@media (pointer: coarse) {
-  .three-phone-flip:not(:focus-visible, [data-show]) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    min-height: 0;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
 .three-phone-end {
   position: absolute;
   inset: 0;
@@ -346,11 +334,9 @@
   }
   .three-phone-end img {
     transform: none;
-    transition: opacity 300ms linear;
   }
   .three-phone-end-foot {
     translate: 0 0;
-    transition: opacity 300ms linear;
   }
   .three-phone-end[data-pan] img {
     object-position: var(--phone-x) 50%;
