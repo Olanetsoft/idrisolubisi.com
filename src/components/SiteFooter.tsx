@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
 import { Bloom } from "./Bloom";
+import { BrandWordmark } from "./BrandMark";
 
 const SECTIONS = [
   { href: "/#work", label: "Projects" },
@@ -17,6 +18,12 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-brand">
+          <a href="#top" className="footer-wordmark-link" aria-label={site.name}>
+            <BrandWordmark className="footer-wordmark" />
+          </a>
+          <p className="footer-tagline">{site.tagline}</p>
+        </div>
         <div className="footer-grid">
           <nav className="footer-nav" aria-label="Footer">
             {SECTIONS.map((s) => (

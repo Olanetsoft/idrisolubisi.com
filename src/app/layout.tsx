@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Poppins } from "next/font/google";
 import { AgentTools } from "@/components/AgentTools";
 import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -9,13 +9,11 @@ import { site } from "@/data/site";
 import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
+const sans = Poppins({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
-  // Sized by hand in globals.css, against the site's own copy.
-  fallback: ["Plex Fallback Arial", "Plex Fallback Roboto"],
 });
 
 // One weight keeps the font payload small; the mono labels are all small caps-size text.

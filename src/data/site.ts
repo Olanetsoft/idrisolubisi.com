@@ -2,6 +2,7 @@ export const site = {
   name: "Idris Olubisi",
   handle: "olanetsoft",
   role: "Senior Developer Relations Engineer",
+  tagline: "I build it first. Then I teach it.",
   /** Used in /llms.txt and structured data; the page shows `role` as the headline. */
   disciplines: [
     "Developer Relations and Education",

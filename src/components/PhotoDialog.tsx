@@ -88,7 +88,7 @@ export function PhotoDialog({ photos }: { photos: StagePhoto[] }) {
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
-            sizes="(max-width: 1023px) 100vw, 960px"
+            sizes="(max-width: 1023px) 100vw, 1080px"
             // The box is sized before the image arrives, so the dialog opens
             // at its full size instead of growing from a strip.
             style={{

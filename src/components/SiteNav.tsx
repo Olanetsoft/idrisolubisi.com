@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { usePathname } from "next/navigation";
+import { IdMark } from "./BrandMark";
 
 const SECTIONS = [
   { id: "work", label: "Projects" },
@@ -110,13 +111,14 @@ function useGlideIndicator(
   }, [active, navRef, barRef]);
 }
 
-/** The name in the header: back to the top on the home page, home elsewhere. */
+/** The mark and name in the header: back to the top on the home page, home elsewhere. */
 export function BrandLink({ name }: { name: string }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   return (
     <a className="brand" href={onHome ? "#about" : "/"} translate="no">
-      {name}
+      <IdMark className="brand-mark" />
+      <span className="brand-name">{name}</span>
     </a>
   );
 }

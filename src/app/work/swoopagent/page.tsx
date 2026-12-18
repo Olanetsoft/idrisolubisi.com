@@ -6,7 +6,7 @@ import { swoopagent } from "@/data/swoopagent";
 
 const { path, title, description, published } = swoopagent;
 const pageTitle = `${title} case study`;
-const image = "/images/work/swoopagent-loop.jpg";
+const image = "/images/work/swoopagent-card.jpg";
 
 export const metadata: Metadata = {
   title: pageTitle,

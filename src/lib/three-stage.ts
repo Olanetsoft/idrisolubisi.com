@@ -29,9 +29,9 @@ import type { Theme } from "@/lib/theme";
 
 const MAX_DPR = 2;
 const MAX_STEP = 1 / 20; // s, so a stall does not throw the scene forward
-// Brass from the accent, same hue: shaded down on black, and lifted on paper,
-// where the light theme's darker accent shaded down would read as brown wood.
-const BRASS = { dark: 0.62, light: 1.8 };
+// Anodised accent metal drawn from --accent: slightly deeper on black, and
+// balanced on light paper so royal blue stays crisp rather than over-driven.
+const BRASS = { dark: 0.68, light: 0.92 };
 
 // The site writes nothing to the console. Errors still show while developing.
 if (process.env.NODE_ENV === "production") setConsoleFunction(() => {});
@@ -226,7 +226,7 @@ export function lightStage(scene: Object3D, brand: Brand) {
 }
 
 /**
- * IBM Plex Sans and Mono as canvas font families, once they have loaded, so
+ * Poppins and IBM Plex Mono as canvas font families, once they have loaded, so
  * type drawn into a texture never comes out in a fallback. Weights: sans 400
  * and 600, mono 400 (`400 26px ${mono}`, the site's label style, in ink3).
  */
