@@ -553,18 +553,28 @@ figure {
   }
 }
 @media (max-width: 359px) {
+  .site-header-inner {
+    gap: 0.25rem;
+  }
+  .brand-lockup {
+    gap: 0.375rem;
+  }
   .brand {
+    font-size: var(--fs-chrome);
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .theme-toggle {
-    width: 36px;
+    width: 34px;
   }
   .menu-button {
-    padding-inline: 0.375rem;
+    padding-inline: 0.3rem;
+    font-size: var(--fs-meta);
   }
   .header-cta {
-    padding: 0 0.5rem;
+    margin-left: 0.125rem;
+    padding: 0 0.45rem;
+    font-size: var(--fs-meta);
   }
 }
 /* Small tablets: seven nav items fit beside the name and the call button. */
@@ -2492,7 +2502,10 @@ main {
 }
 
 /* Videos play on the page, in a dialog over a dimmed backdrop. */
-html:has(.video-dialog[open]) {
+html[data-dialog-open],
+html[data-dialog-open] body,
+html:has(.video-dialog[open]),
+html:has(.video-dialog[open]) body {
   overflow: hidden;
   overscroll-behavior: none;
   scrollbar-gutter: stable;

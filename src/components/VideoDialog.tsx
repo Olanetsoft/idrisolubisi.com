@@ -27,6 +27,7 @@ export function VideoDialog() {
       if (!link || !dialogRef.current) return;
       event.preventDefault();
       triggerRef.current = link;
+      document.documentElement.dataset.dialogOpen = "";
       flushSync(() =>
         setVideo({
           id: link.dataset.videoId!,
@@ -38,7 +39,10 @@ export function VideoDialog() {
       dialogRef.current.showModal();
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      delete document.documentElement.dataset.dialogOpen;
+    };
   }, []);
 
   const close = () => dialogRef.current?.close();
@@ -50,6 +54,7 @@ export function VideoDialog() {
       aria-labelledby={video ? "video-dialog-title" : undefined}
       aria-label={video ? undefined : "Video"}
       onClose={() => {
+        delete document.documentElement.dataset.dialogOpen;
         setVideo(null);
         triggerRef.current?.focus({ preventScroll: true });
         triggerRef.current = null;
