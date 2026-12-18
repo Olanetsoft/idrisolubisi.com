@@ -110,7 +110,8 @@ html:has(.three-stage[open]) {
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
-  padding: max(env(safe-area-inset-top), 6px) 4px 0 var(--gutter);
+  padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 4px) 0
+    max(env(safe-area-inset-left), var(--gutter));
   pointer-events: none;
   animation: slow-step-fade var(--dur-2) linear var(--dur-1) backwards;
 }
@@ -130,7 +131,8 @@ html:has(.three-stage[open]) {
   right: 0;
   bottom: 0;
   z-index: 3;
-  padding: 0 var(--gutter) max(env(safe-area-inset-bottom), 16px);
+  padding: 0 max(env(safe-area-inset-right), var(--gutter)) max(env(safe-area-inset-bottom), 16px)
+    max(env(safe-area-inset-left), var(--gutter));
   color: var(--text-3);
   font: 400 var(--fs-meta) / 1.5 var(--font-mono-stack);
   pointer-events: none;
