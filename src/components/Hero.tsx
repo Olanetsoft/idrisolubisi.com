@@ -27,7 +27,6 @@ export function Hero() {
               <span className="sr-only">{site.name}</span>
             </h1>
             {hero.headline && <p className="headline">{hero.headline}</p>}
-            <p className="hero-tagline">{site.tagline}</p>
           </div>
           <figure className="portrait" data-hint="Flick me">
             <Image
@@ -37,7 +36,7 @@ export function Hero() {
               height={1600}
               loading="eager"
               fetchPriority="high"
-              sizes="(max-width: 759px) 168px, (max-width: 1023px) 235px, 300px"
+              sizes="(max-width: 759px) 168px, (max-width: 1023px) 235px, 340px"
             />
           </figure>
           <div className="hero-pitch">

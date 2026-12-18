@@ -60,7 +60,7 @@
   --fs-chrome: 0.875rem; /* header nav and header call only */
   --fs-meta: 0.8125rem; /* mono labels, dates, card lines */
   --fs-tag: 0.6875rem; /* tags over pictures: the smallest text */
-  --container: 960px; /* one centred column: every section shares both edges */
+  --container: 1080px; /* one centred column: every section shares both edges */
   --gutter: clamp(1rem, 4vw, 3rem);
   --radius: 6px;
   --box-gap: clamp(0.875rem, 1.6vw, 1.25rem);
@@ -1142,7 +1142,7 @@ figure {
 }
 .hero-wordmark {
   display: block;
-  width: min(100%, 430px);
+  width: min(100%, 460px);
   height: auto;
   color: var(--text);
 }
@@ -1151,13 +1151,6 @@ figure {
   font-size: var(--fs-sub);
   line-height: 1.3;
   color: var(--text);
-  font-weight: 500;
-}
-.hero-tagline {
-  margin-top: 0.45rem;
-  font-size: var(--fs-body);
-  line-height: 1.4;
-  color: var(--accent);
   font-weight: 500;
 }
 .pitch {
@@ -2567,7 +2560,7 @@ html:has(.video-dialog[open]) body {
   scrollbar-gutter: stable;
 }
 .video-dialog {
-  width: min(960px, calc(100vw - 2 * var(--gutter)));
+  width: min(var(--container), calc(100vw - 2 * var(--gutter)));
   max-width: none;
   padding: 0;
   border: 1px solid var(--line);
