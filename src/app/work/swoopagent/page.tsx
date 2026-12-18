@@ -95,9 +95,14 @@ export default function SwoopAgentCaseStudy() {
       </section>
       <footer className="case-foot">
         <p>Built in February 2026. The repo is private.</p>
-        <p className="more-link">
-          <Link href="/#work">More projects</Link>
-        </p>
+        <div className="case-foot-actions">
+          <a className="btn btn--primary" href={site.bookingUrl}>
+            Book a 30-min call
+          </a>
+          <p className="more-link">
+            <Link href="/#work">More projects</Link>
+          </p>
+        </div>
       </footer>
       <script
         type="application/ld+json"

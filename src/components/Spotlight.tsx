@@ -17,11 +17,11 @@ export function Spotlight() {
     const noop = () => {};
     document.addEventListener("touchstart", noop, { passive: true });
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reduced) return () => document.removeEventListener("touchstart", noop);
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let frame = 0;
     let current: HTMLElement | null = null;
+    let active = false;
     const reset = (el: HTMLElement | null) => {
       if (!el) return;
       el.style.removeProperty("--rx");
@@ -53,10 +53,24 @@ export function Spotlight() {
       reset(current);
       current = null;
     };
-    document.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", leave);
+    const sync = () => {
+      const shouldRun = finePointer && !reducedMq.matches;
+      if (shouldRun && !active) {
+        active = true;
+        document.addEventListener("pointermove", move, { passive: true });
+        document.documentElement.addEventListener("pointerleave", leave);
+      } else if (!shouldRun && active) {
+        active = false;
+        leave();
+        document.removeEventListener("pointermove", move);
+        document.documentElement.removeEventListener("pointerleave", leave);
+      }
+    };
+    sync();
+    reducedMq.addEventListener("change", sync);
     return () => {
-      cancelAnimationFrame(frame);
+      reducedMq.removeEventListener("change", sync);
+      leave();
       document.removeEventListener("touchstart", noop);
       document.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);

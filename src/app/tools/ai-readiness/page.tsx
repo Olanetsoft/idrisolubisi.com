@@ -64,8 +64,15 @@ export default function AiReadinessPage() {
       <ReadinessCheck />
       <footer className="case-foot">
         <p>
-          This site&apos;s own: <a href="/llms.txt">llms.txt</a> and{" "}
-          <a href="/llms-full.txt">llms-full.txt</a>.
+          This site’s own:{" "}
+          <a href="/llms.txt" translate="no">
+            llms.txt
+          </a>{" "}
+          and{" "}
+          <a href="/llms-full.txt" translate="no">
+            llms-full.txt
+          </a>
+          .
         </p>
         <p className="more-link">
           <Link href="/#work">More projects</Link>

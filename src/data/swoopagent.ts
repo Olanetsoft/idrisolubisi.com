@@ -73,9 +73,9 @@ export const flowScenarios: { id: string; label: string; steps: FlowStep[] }[] =
   },
   {
     id: "v4",
-    label: "A token that can't be sold",
+    label: "A token that can’t be sold",
     steps: [
-      { node: "agent", text: "The agent proposes a buy. The token's only pool is on Uniswap V4." },
+      { node: "agent", text: "The agent proposes a buy. The token’s only pool is on Uniswap V4." },
       {
         node: "checks",
         text: "Blocked: a V4-only token can be bought but not sold through the swap routers. No money moves.",
@@ -108,7 +108,7 @@ export const flowScenarios: { id: string; label: string; steps: FlowStep[] }[] =
       { node: "agent", text: "The agent proposes another buy." },
       {
         node: "checks",
-        text: "Blocked: today's trades are down by 15% of the daily spend limit, so the circuit breaker stops new buys until tomorrow. Sells still go through.",
+        text: "Blocked: today’s trades are down by 15% of the daily spend limit, so the circuit breaker stops new buys until tomorrow. Sells still go through.",
         tone: "block",
       },
     ],

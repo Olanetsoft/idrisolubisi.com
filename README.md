@@ -81,6 +81,7 @@ Updated by hand, not by the build: the X, LinkedIn and Hashnode follower counts,
 ## For AI agents and crawlers
 
 - `/llms.txt` and `/llms-full.txt` are route handlers that compose the text from the same data files as the page, so they always match it. A few fields, marked in their comments, are not shown on the page and feed only these files.
+- `src/lib/webmcp.ts` (loaded by `src/components/AgentTools.tsx` only when `document.modelContext` or `navigator.modelContext` is present) registers five read-only WebMCP browser tools (`get_profile`, `list_projects`, `list_talks`, `list_writing`, `search_site`) from the same data files.
 - `src/app/robots.ts` allows search engines and named AI crawlers.
 - `src/app/layout.tsx` publishes ProfilePage, Person and WebSite structured data.
 
