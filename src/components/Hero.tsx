@@ -21,7 +21,9 @@ export function Hero() {
         <div className="hero-grid">
           <StatusLine />
           <div className="hero-id">
-            <h1 id="hero-title">{site.name}</h1>
+            <h1 id="hero-title" translate="no">
+              {site.name}
+            </h1>
             {hero.headline && <p className="headline">{hero.headline}</p>}
           </div>
           <figure className="portrait" data-hint="Flick me">
@@ -45,6 +47,7 @@ export function Hero() {
                     href="#work"
                     role="button"
                     aria-haspopup="dialog"
+                    aria-describedby="slow-step-trigger-hint"
                     data-slow-step
                     data-hint="to play"
                   >
@@ -52,6 +55,10 @@ export function Hero() {
                   </a>
                 )}
               />
+              <span id="slow-step-trigger-hint" className="sr-only">
+                {" "}
+                Opens an interactive bottleneck demo.
+              </span>
             </p>
           </div>
           <div className="actions">

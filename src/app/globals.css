@@ -3169,6 +3169,7 @@ main {
 .organisers summary {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   min-height: 44px;
   font-size: var(--fs-small);
   color: var(--text-2);
@@ -3178,6 +3179,21 @@ main {
   text-underline-offset: 0.2em;
   cursor: pointer;
   list-style: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.organisers summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+  transition: transform var(--dur-1) var(--ease);
+  flex: none;
+}
+.organisers[open] summary::after {
+  transform: translateY(0.1em) rotate(-135deg);
 }
 .organisers summary::-webkit-details-marker {
   display: none;
@@ -3320,11 +3336,14 @@ main {
 .article-body > * + * {
   margin-top: 1rem;
 }
-.article-body h2,
+.article-body h2 {
+  margin-top: 2.25rem;
+  font-size: var(--fs-sub);
+}
 .article-body h3,
 .article-body h4 {
-  margin-top: 2rem;
-  font-size: var(--fs-sub);
+  margin-top: 1.75rem;
+  font-size: var(--fs-body);
 }
 .article-body ul {
   list-style: disc;

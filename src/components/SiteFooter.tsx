@@ -26,7 +26,7 @@ export function SiteFooter() {
             ))}
             <a href={site.resumeUrl}>CV (PDF)</a>
           </nav>
-          <p className="footer-handles">
+          <p className="footer-handles" translate="no">
             <a href={site.links.github} rel="me">
               github.com/Olanetsoft
             </a>
@@ -41,11 +41,15 @@ export function SiteFooter() {
         <div className="footer-meta">
           <p className="footer-copy">
             <span>
-              <Bloom />© {now.getFullYear()} {site.name}
+              <Bloom />© {now.getFullYear()} <span translate="no">{site.name}</span>
             </span>
             <span>Last updated {updated}</span>
-            <a href="/llms.txt">llms.txt</a>
-            <a href="/llms-full.txt">llms-full.txt</a>
+            <a href="/llms.txt" translate="no">
+              llms.txt
+            </a>
+            <a href="/llms-full.txt" translate="no">
+              llms-full.txt
+            </a>
             <a href={site.links.source}>Site source</a>
           </p>
           <p>

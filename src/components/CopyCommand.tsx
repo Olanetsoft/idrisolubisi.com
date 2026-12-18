@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Copy text to the clipboard. Uses the Clipboard API, and falls back to a
@@ -30,19 +30,34 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Shows "Copied" for a moment after a successful copy. */
-function useCopied(): [boolean, () => void] {
-  const [copied, setCopied] = useState(false);
-  const flash = () => {
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+type CopyState = "idle" | "copied" | "failed";
+
+/** Shows "Copied" (or "Copy failed") for a moment, cancelling any previous timer. */
+function useCopyState(): [CopyState, (next: "copied" | "failed") => void] {
+  const [state, setState] = useState<CopyState>("idle");
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  const flash = (next: "copied" | "failed") => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    setState(next);
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
+      setState("idle");
+    }, 1600);
   };
-  return [copied, flash];
+  return [state, flash];
 }
 
 /** A small "Copy" button for a value shown next to it, such as an email address. */
 export function CopyButton({ value, label }: { value: string; label: string }) {
-  const [copied, flash] = useCopied();
+  const [state, flash] = useCopyState();
+  const copied = state === "copied";
   return (
     <>
       <button
@@ -51,13 +66,13 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
         data-copied={copied || undefined}
         aria-label={label}
         onClick={async () => {
-          if (await copyText(value)) flash();
+          flash((await copyText(value)) ? "copied" : "failed");
         }}
       >
-        {copied ? "Copied" : "Copy"}
+        {copied ? "Copied" : state === "failed" ? "Copy failed" : "Copy"}
       </button>
       <span className="sr-only" aria-live="polite">
-        {copied ? "Copied to clipboard" : ""}
+        {copied ? "Copied to clipboard" : state === "failed" ? "Could not copy to clipboard" : ""}
       </span>
     </>
   );

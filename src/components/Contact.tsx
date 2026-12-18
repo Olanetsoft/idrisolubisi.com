@@ -56,7 +56,7 @@ export function Contact() {
           </div>
           <div className="contact-side">
             <p className="contact-email">
-              <a className="email" href={`mailto:${site.email}`}>
+              <a className="email" href={`mailto:${site.email}`} translate="no">
                 {site.email}
               </a>
               <CopyButton value={site.email} label="Copy email address" />
@@ -67,7 +67,12 @@ export function Contact() {
                   <a href={link.href} rel="me">
                     <BrandIcon name={link.icon} size={18} />
                     <span>{link.label}</span>
-                    {link.note && <span className="social-note">{link.note}</span>}
+                    {link.note && (
+                      <span className="social-note">
+                        <span className="sr-only">, </span>
+                        {link.note}
+                      </span>
+                    )}
                   </a>
                 </li>
               ))}

@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function MoreToggle({ listId, noun }: { listId: string; noun: string }) {
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState("");
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -36,33 +37,49 @@ export function MoreToggle({ listId, noun }: { listId: string; noun: string }) {
   }, [listId]);
 
   return (
-    <button
-      ref={button}
-      type="button"
-      className="btn more-toggle"
-      aria-expanded={open}
-      aria-controls={listId}
-      onClick={() => {
-        const next = !open;
-        const list = document.getElementById(listId);
-        // The first item the list was hiding; on phones that can come before
-        // the first data-extra one, since phones start shorter.
-        const firstHidden = next
-          ? [...(list?.children ?? [])].find((item) => item.getClientRects().length === 0)
-          : undefined;
-        list?.toggleAttribute("data-open", next);
-        setOpen(next);
-        if (next) {
-          // The revealed items come before this button, so Tab would skip them.
-          firstHidden?.querySelector<HTMLElement>("a")?.focus();
-        } else {
-          // Closing from below would leave the button far down the page.
-          requestAnimationFrame(() => button.current?.scrollIntoView({ block: "nearest" }));
-        }
-      }}
-    >
-      {open ? "Show fewer" : "Show all"}
-      <span className="sr-only"> {noun}</span>
-    </button>
+    <>
+      <button
+        ref={button}
+        type="button"
+        className="btn more-toggle"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => {
+          const next = !open;
+          const list = document.getElementById(listId);
+          // The first item the list was hiding; on phones that can come before
+          // the first data-extra one, since phones start shorter.
+          const firstHidden = next
+            ? ([...(list?.children ?? [])].find((item) => item.getClientRects().length === 0) as
+                HTMLElement | undefined)
+            : undefined;
+          list?.toggleAttribute("data-open", next);
+          setOpen(next);
+          setStatus(next ? `Showing all ${noun}` : `Showing fewer ${noun}`);
+          if (next && firstHidden) {
+            // The revealed items come before this button, so Tab would skip them.
+            const link = firstHidden.querySelector<HTMLElement>("a");
+            if (link) {
+              link.focus();
+            } else {
+              firstHidden.tabIndex = -1;
+              firstHidden.focus();
+              firstHidden.addEventListener("blur", () => firstHidden.removeAttribute("tabindex"), {
+                once: true,
+              });
+            }
+          } else if (!next) {
+            // Closing from below would leave the button far down the page.
+            requestAnimationFrame(() => button.current?.scrollIntoView({ block: "nearest" }));
+          }
+        }}
+      >
+        {open ? "Show fewer" : "Show all"}
+        <span className="sr-only"> {noun}</span>
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {status}
+      </span>
+    </>
   );
 }

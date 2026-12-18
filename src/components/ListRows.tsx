@@ -33,7 +33,7 @@ export function VideoRow({ video, extra }: { video: FeaturedVideo; extra?: boole
         </span>
         <span className="video-text">
           <span className="video-title">{title}</span>
-          <span className="sr-only">,</span>
+          <span className="sr-only">, </span>
           <span className="video-meta">
             {kind}, {context}, {year}
           </span>
@@ -75,7 +75,10 @@ export function StageRow({
             <span className="sr-only">, {heard}</span>
           </a>
         ) : (
-          event
+          <>
+            {year && <span className="sr-only">, </span>}
+            {event}
+          </>
         )}
       </span>
       <span className="stage-kind" aria-hidden={linkOnly}>
@@ -107,10 +110,11 @@ export function ArticleRow({
       <p className="card-kicker">
         <time dateTime={date}>{month}</time>
         <span aria-hidden="true">·</span>
+        <span className="sr-only">, </span>
         {outlet}
       </p>
       <h3 className="card-title">
-        <a className="card-link" href={href}>
+        <a className="card-link" href={href} title={title}>
           {title}
         </a>
       </h3>
@@ -132,7 +136,10 @@ export function RoleRow({
     <li className="xp-row">
       <span className="xp-title">{title}</span>
       <span className="xp-where">
-        <span className="xp-company">{company}</span>
+        <span className="xp-company">
+          <span className="sr-only">, </span>
+          {company}
+        </span>
         <span className="xp-years">
           <span className="sr-only">, </span>
           {years}
@@ -170,11 +177,11 @@ export function QuoteRow({
 
 function PressTitle({ title, href }: { title: string; href?: string }) {
   return href ? (
-    <a className="card-link" href={href}>
+    <a className="card-link" href={href} title={title}>
       {title}
     </a>
   ) : (
-    title
+    <span title={title}>{title}</span>
   );
 }
 

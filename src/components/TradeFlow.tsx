@@ -18,30 +18,35 @@ export function TradeFlow() {
   const [shown, setShown] = useState(flowScenarios[0].steps.length);
   const root = useRef<HTMLElement>(null);
   const timer = useRef(0);
+  const announceFrame = useRef(0);
+  const scenarioRef = useRef(0);
   const reduced = useRef(false);
   // What a screen reader hears: only after a press, never for the autoplay.
   const [said, setSaid] = useState("");
 
   const play = useCallback((index: number, pressed = false) => {
     window.clearTimeout(timer.current);
-    const steps = flowScenarios[index].steps;
-    // Each new step is said as it appears.
-    const say = (count: number) => {
-      if (pressed) setSaid(steps[count - 1].text);
-    };
+    window.cancelAnimationFrame(announceFrame.current);
+    const currentScenario = flowScenarios[index];
+    const steps = currentScenario.steps;
+    scenarioRef.current = index;
     setScenario(index);
+    // Announce the full scenario trace once on press instead of firing rapid
+    // live-region updates every 1.1s that clip mid-sentence in screen readers.
+    if (pressed) {
+      const summary = `${currentScenario.label}. ${steps.map((s) => s.text).join(" ")}`;
+      setSaid("");
+      announceFrame.current = window.requestAnimationFrame(() => setSaid(summary));
+    }
     if (reduced.current) {
       setShown(steps.length);
-      if (pressed) setSaid(steps.map((s) => s.text).join(" "));
       return;
     }
     let count = 1;
     setShown(count);
-    say(count);
     const next = () => {
       count += 1;
       setShown(count);
-      say(count);
       if (count < steps.length) timer.current = window.setTimeout(next, STEP_MS);
     };
     timer.current = window.setTimeout(next, STEP_MS);
@@ -50,23 +55,34 @@ export function TradeFlow() {
   useEffect(() => {
     // Phones show each case whole: playing it step by step would light boxes
     // above the fold while the steps appear below it.
-    reduced.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce), (max-width: 759px)",
-    ).matches;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 759px)");
+    const sync = () => {
+      reduced.current = mq.matches;
+      if (mq.matches) {
+        window.clearTimeout(timer.current);
+        setShown(flowScenarios[scenarioRef.current].steps.length);
+      }
+    };
+    sync();
+    mq.addEventListener("change", sync);
     const el = root.current;
-    if (!el || reduced.current) return;
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        seen.disconnect();
-        play(0);
-      },
-      { threshold: 0.6 },
-    );
-    seen.observe(el);
+    let seen: IntersectionObserver | null = null;
+    if (el && !reduced.current) {
+      seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          seen?.disconnect();
+          play(0);
+        },
+        { threshold: 0.6 },
+      );
+      seen.observe(el);
+    }
     return () => {
-      seen.disconnect();
+      mq.removeEventListener("change", sync);
+      seen?.disconnect();
       window.clearTimeout(timer.current);
+      window.cancelAnimationFrame(announceFrame.current);
     };
   }, [play]);
 
@@ -94,14 +110,26 @@ export function TradeFlow() {
         ))}
       </div>
       <ol className="flow-nodes" aria-label="Parts of the system">
-        {flowNodes.map((n) => (
-          <li key={n.id} className="flow-node" data-node={n.id} data-state={stateOf(n.id)}>
-            <span className="flow-kicker">{n.kicker}</span>
-            <span className="flow-name">{n.name}</span>
-          </li>
-        ))}
+        {flowNodes.map((n) => {
+          const state = stateOf(n.id);
+          return (
+            <li
+              key={n.id}
+              className="flow-node"
+              data-node={n.id}
+              data-state={state}
+              aria-current={state === "active" || state === "blocked" ? "step" : undefined}
+            >
+              <span className="flow-kicker">
+                {n.kicker}
+                <span className="sr-only">: </span>
+              </span>
+              <span className="flow-name">{n.name}</span>
+            </li>
+          );
+        })}
       </ol>
-      <ol className="flow-trace">
+      <ol className="flow-trace" aria-label="Trade steps">
         {steps.map((s, i) => (
           <li key={`${scenario}-${i}`} data-tone={s.tone}>
             <span className="flow-num" aria-hidden="true">

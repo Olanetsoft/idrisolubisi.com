@@ -75,7 +75,7 @@ export function WorkCard({
         <h4 className="work-name">
           <span className="work-name-text">{name}</span>
         </h4>
-        {srExtra && <span className="sr-only">, {srExtra}.</span>}
+        {srExtra && <span className="sr-only">, {srExtra}. </span>}
         <span className="work-line">{line}</span>
       </div>
     </>
