@@ -59,7 +59,7 @@ export const projects: Project[] = [
     detail:
       "Built solo in February 2026: 136 commits in 19 days, 165 unit tests. The agent ran on OpenClaw and could only propose; the backend re-checked every buy at execution time, signed it and swapped through 0x on Base. A backend loop repriced every open position every 30 seconds and enforced stop-losses and staged take-profits even with the agent down, and a -15% daily circuit breaker blocked new buys. Sells retried with rising slippage, counted only once the on-chain receipt confirmed, and closed a position only if it was still open, in one transaction with the trade. After tokens whose only pool was on Uniswap V4 could be bought but not sold, V4-only pools were blocked in the backend. Not running today.",
     tagline: "A Claude trading agent behind a safety layer",
-    image: "/images/work/swoopagent-loop.jpg",
+    image: "/images/work/swoopagent-card.jpg",
     imageAlt:
       "Diagram: a Claude agent proposes trades; the backend checks, signs and executes them; a safety loop reprices open positions every 30 seconds for stop-losses and take-profits",
   },
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     detail:
       "A hosted compiler worked as a verification gate, so assistants returned code that compiles instead of confident wrong code. In 2026 Midnight standardised on two official tools, Kapa MCP and Midnight Expert, and the server was wound down.",
     tagline: "Gave AI agents Midnight code search and a compile check",
-    image: "/images/work/midnight-mcp-repo.jpg",
+    image: "/images/work/midnight-mcp-card.jpg",
   },
   {
     key: "agent-lookout",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     detail:
       "Reads only the named site's public files through a guarded fetcher: public addresses only, checked after DNS and on every redirect, with time and size limits, and a per-visitor rate limit. Nothing is stored.",
     tagline: "See any site the way an AI agent does",
-    image: "/images/work/ai-readiness.jpg",
+    image: "/images/work/ai-readiness-card.jpg",
   },
   {
     key: "create-mn-app",
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     command: "npx create-mn-app@latest my-app",
     detail: "Now maintained in the Midnight GitHub organisation.",
     tagline: "A Midnight app, devnet and deploy scripts in one command",
-    image: "/images/work/create-mn-app.jpg",
+    image: "/images/work/create-mn-app-card.jpg",
   },
   {
     key: "compact-playground",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", url: "https://github.com/Olanetsoft/compact-playground" }],
     githubRepo: "Olanetsoft/compact-playground",
     tagline: "The compile API behind Run buttons, which also powered the MCP server",
-    image: "/images/work/compact-playground.jpg",
+    image: "/images/work/compact-playground-card.jpg",
   },
   {
     key: "foundry-axelar-gmp-example",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     githubRepo: "axelarnetwork/foundry-axelar-gmp-example",
     hideStars: true,
     tagline: "Foundry examples of cross-chain calls with Axelar",
-    image: "/images/work/foundry-axelar-gmp-example.jpg",
+    image: "/images/work/foundry-axelar-gmp-card.jpg",
   },
   {
     key: "giftdice",
@@ -215,7 +215,7 @@ export const projects: Project[] = [
     githubRepo: "midnightntwrk/example-zkloan",
     hideStars: true,
     tagline: "Loans scored on data the lender never sees",
-    image: "/images/work/zk-loan.jpg",
+    image: "/images/work/zk-loan-card.jpg",
   },
   {
     key: "learn-compact",
@@ -244,7 +244,7 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", url: "https://github.com/Olanetsoft/web3terms" }],
     githubRepo: "Olanetsoft/web3terms",
     tagline: "A bot and API that explain Web3 terms",
-    image: "/images/work/web3terms.jpg",
+    image: "/images/work/web3terms-card.jpg",
   },
 ];
 

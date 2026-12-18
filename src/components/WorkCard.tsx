@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 
-/** Three cards to a row in the 960px page column; on phones one row each, the picture 112px wide. */
-const CARD_SIZES = "(max-width: 759px) 112px, (max-width: 1023px) 30vw, 310px";
+/** Three cards to a row in the 1080px page column; on phones one row each, the picture 112px wide. */
+const CARD_SIZES = "(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px";
 
 /** Four small cards to a row, two on phones. */
-const SMALL_CARD_SIZES = "(max-width: 759px) 46vw, (max-width: 1023px) 23vw, 230px";
+const SMALL_CARD_SIZES = "(max-width: 759px) 46vw, (max-width: 1023px) 23vw, 260px";
 
 type WorkCardProps = {
   /** Where the whole card goes. Without it the card is still: no light, no tilt (a private repo). */
