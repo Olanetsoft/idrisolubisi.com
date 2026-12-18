@@ -5,6 +5,7 @@ import { monthYear } from "@/lib/format";
 import { blogPosts } from "@/lib/generated";
 import { ArticleRow } from "./ListRows";
 import { LooseLeafDoor } from "./LooseLeafDoor";
+import { MoreToggle } from "./MoreToggle";
 import { SectionLabel } from "./SectionLabel";
 
 export function Writing() {
@@ -25,7 +26,7 @@ export function Writing() {
             ))}
           </p>
         </div>
-        <ul className="row-list row-list--dated">
+        <ul className="row-list row-list--dated" id="writing-list">
           {list.map((a) => (
             <ArticleRow
               key={a.href}
@@ -39,6 +40,9 @@ export function Writing() {
             </ArticleRow>
           ))}
         </ul>
+        <div className="more-actions mobile-only-toggle">
+          <MoreToggle listId="writing-list" noun="articles" />
+        </div>
         <p className="more-link more-links">
           <a href={site.links.blog}>All posts on blog.idrisolubisi.com</a>
           <a href={site.links.freecodecamp} rel="me">

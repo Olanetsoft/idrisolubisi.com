@@ -2,6 +2,7 @@ import { community, education, experience } from "@/data/experience";
 import { site } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
 import { QuoteRow, RoleRow } from "./ListRows";
+import { MoreToggle } from "./MoreToggle";
 import { SectionLabel } from "./SectionLabel";
 import { WorkCard } from "./WorkCard";
 
@@ -36,7 +37,7 @@ export function Experience() {
           ))}
         </ol>
         <h3 className="group-label">Recommendations</h3>
-        <ul className="quote-grid">
+        <ul className="quote-grid" id="recommendations-list">
           {testimonials.map((t) => (
             <QuoteRow
               key={t.name}
@@ -47,6 +48,9 @@ export function Experience() {
             />
           ))}
         </ul>
+        <div className="more-actions mobile-only-toggle">
+          <MoreToggle listId="recommendations-list" noun="recommendations" />
+        </div>
         <h3 className="group-label">Community</h3>
         <ul className="community-grid">
           {community.map((c) => (
