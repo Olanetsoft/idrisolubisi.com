@@ -2,6 +2,7 @@ import Image from "next/image";
 import { hero, slowSteps } from "@/data/hero";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { BrandWordmark } from "./BrandMark";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { RichText } from "./RichText";
 import { SlowStep } from "./SlowStep";
@@ -21,10 +22,12 @@ export function Hero() {
         <div className="hero-grid">
           <StatusLine />
           <div className="hero-id">
-            <h1 id="hero-title" translate="no">
-              {site.name}
+            <h1 id="hero-title" className="hero-title" translate="no">
+              <BrandWordmark className="hero-wordmark" />
+              <span className="sr-only">{site.name}</span>
             </h1>
             {hero.headline && <p className="headline">{hero.headline}</p>}
+            <p className="hero-tagline">{site.tagline}</p>
           </div>
           <figure className="portrait" data-hint="Flick me">
             <Image

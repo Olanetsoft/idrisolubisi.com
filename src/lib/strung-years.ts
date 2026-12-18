@@ -650,12 +650,12 @@ export const start: StartStage = async (stage) => {
     sun.color.copy(paper ? brand.surface : brand.paper);
     sun.intensity = paper ? 0.8 : 1.3;
     scene.environmentIntensity = paper ? 0.4 : 0.5;
-    brass.envMapIntensity = paper ? 2.2 : 1.4;
-    brass.color.copy(brand.brass).multiplyScalar(paper ? 1.3 : 1);
-    baseSkin.color.copy(paper ? brand.ink : brand.raised.clone().multiplyScalar(2.2));
-    floorSkin.color.copy(paper ? brand.bg.clone().multiplyScalar(0.8) : brand.raised);
-    resin.color.copy(brand.brass).multiplyScalar(0.3);
-    resinGlow.value.copy(brand.brass).multiplyScalar(paper ? 1.9 : 1.6);
+    brass.envMapIntensity = paper ? 2.0 : 1.4;
+    brass.color.copy(brand.brass).multiplyScalar(paper ? 1.12 : 1);
+    baseSkin.color.copy(paper ? brand.ink : brand.raised.clone().multiplyScalar(2.4));
+    floorSkin.color.copy(paper ? brand.bg.clone().multiplyScalar(0.84) : brand.raised);
+    resin.color.copy(brand.brass).multiplyScalar(0.32);
+    resinGlow.value.copy(brand.brass).multiplyScalar(paper ? 1.35 : 1.55);
     glass.color.copy(brand.paper);
     glassRim.value.copy(paper ? brand.amber : brand.paper);
     const tones: Record<Tone, Color> = {

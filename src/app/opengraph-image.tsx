@@ -1,4 +1,11 @@
 import { ImageResponse } from "next/og";
+import {
+  ID_MARK_PATHS,
+  ID_MARK_VIEWBOX,
+  WORDMARK_FIRST_PATHS,
+  WORDMARK_LAST_PATHS,
+  WORDMARK_VIEWBOX,
+} from "@/components/BrandMark";
 import { site } from "@/data/site";
 import { COLORS } from "@/lib/tokens";
 
@@ -6,10 +13,10 @@ export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-type OgFont = { name: string; data: ArrayBuffer; style: "normal"; weight: 400 | 600 };
+type OgFont = { name: string; data: ArrayBuffer; style: "normal"; weight: 400 | 500 | 600 };
 
 // Request the CSS with a legacy UA so Google serves TTF, which next/og can embed.
-async function loadGoogleFont(family: string, weight: 400 | 600): Promise<OgFont | null> {
+async function loadGoogleFont(family: string, weight: 400 | 500 | 600): Promise<OgFont | null> {
   try {
     const cssRes = await fetch(
       `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@${weight}&display=swap`,
@@ -43,9 +50,13 @@ const C = COLORS.dark;
 
 export default async function OpenGraphImage() {
   const fonts = (
-    await Promise.all([loadGoogleFont("IBM Plex Sans", 600), loadGoogleFont("IBM Plex Sans", 400)])
+    await Promise.all([
+      loadGoogleFont("Poppins", 600),
+      loadGoogleFont("Poppins", 500),
+      loadGoogleFont("Poppins", 400),
+    ])
   ).filter((f): f is OgFont => f !== null);
-  const family = fonts.length ? "IBM Plex Sans" : "Helvetica, Arial, sans-serif";
+  const family = fonts.length ? "Poppins" : "Helvetica, Arial, sans-serif";
 
   return new ImageResponse(
     <div
@@ -55,28 +66,40 @@ export default async function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "72px 80px",
-        background: C.bg,
-        backgroundImage: `linear-gradient(${C.grid} 1px, transparent 1px), linear-gradient(90deg, ${C.grid} 1px, transparent 1px)`,
-        backgroundSize: "64px 64px",
+        padding: "70px 80px 64px",
+        backgroundColor: C.bg,
+        backgroundImage: `radial-gradient(62% 72% at 18% 10%, rgba(1, 63, 233, 0.36), transparent 72%), radial-gradient(46% 52% at 88% 85%, rgba(98, 179, 238, 0.14), transparent 70%), linear-gradient(${C.grid} 1px, transparent 1px), linear-gradient(90deg, ${C.grid} 1px, transparent 1px)`,
+        backgroundSize: "100% 100%, 100% 100%, 64px 64px, 64px 64px",
         color: C.text,
         fontFamily: family,
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div style={{ display: "flex", fontSize: 68, fontWeight: 600, letterSpacing: 0 }}>
-          {site.name}
-        </div>
-        <div style={{ display: "flex", fontSize: 32, color: C.text2 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        <svg width="452" height="105" viewBox={WORDMARK_VIEWBOX}>
+          <g fill="#ffffff">
+            {WORDMARK_FIRST_PATHS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </g>
+          <g fill={C.accent}>
+            {WORDMARK_LAST_PATHS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </g>
+        </svg>
+        <div style={{ display: "flex", fontSize: 30, fontWeight: 500, color: C.text }}>
           {site.role} · {site.location}, UK
+        </div>
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 600, color: C.accent }}>
+          {site.tagline}
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 26,
-            color: C.text3,
-            maxWidth: 1000,
-            lineHeight: 1.35,
+            fontSize: 23,
+            color: C.text2,
+            maxWidth: 960,
+            lineHeight: 1.4,
           }}
         >
           Backend engineer turned developer relations engineer and educator, now building AI agents.
@@ -84,10 +107,27 @@ export default async function OpenGraphImage() {
         </div>
       </div>
       <div
-        style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: C.text3 }}
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          fontSize: 23,
+          color: C.text3,
+          borderTop: "1px solid rgba(244, 247, 252, 0.14)",
+          paddingTop: 24,
+        }}
       >
-        <div style={{ display: "flex", color: C.accent }}>idrisolubisi.com</div>
-        <div style={{ display: "flex" }}>@olanetsoft</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <svg width="42" height="20" viewBox={ID_MARK_VIEWBOX}>
+            <g fill="#ffffff">
+              {ID_MARK_PATHS.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </g>
+          </svg>
+          <div style={{ display: "flex", color: C.accent, fontWeight: 500 }}>idrisolubisi.com</div>
+        </div>
+        <div style={{ display: "flex", color: C.text2 }}>@olanetsoft</div>
       </div>
     </div>,
     fonts.length ? { ...size, fonts } : size,
