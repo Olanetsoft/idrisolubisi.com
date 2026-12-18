@@ -47,14 +47,18 @@ export function Hero() {
                     href="#work"
                     role="button"
                     aria-haspopup="dialog"
+                    aria-describedby="slow-step-trigger-hint"
                     data-slow-step
                     data-hint="to play"
                   >
                     {mark}
-                    <span className="sr-only"> (opens an interactive bottleneck demo)</span>
                   </a>
                 )}
               />
+              <span id="slow-step-trigger-hint" className="sr-only">
+                {" "}
+                Opens an interactive bottleneck demo.
+              </span>
             </p>
           </div>
           <div className="actions">
