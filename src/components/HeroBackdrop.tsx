@@ -57,67 +57,88 @@ export function HeroBackdrop() {
     const el = ref.current;
     const hero = el?.closest<HTMLElement>(".hero");
     if (!el || !hero) return;
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stopRoll = reduced ? undefined : loosenPortrait(hero);
-    if (!finePointer || reduced) return stopRoll;
+    let stopAll: (() => void) | undefined;
 
-    let frame = 0;
-    let stopWake: (() => void) | null = null;
-    let cancelled = false;
-    const startWake = () =>
-      import("@/lib/grid-wake").then(({ startGridWake }) => {
-        if (cancelled) return;
-        stopWake = startGridWake(el, hero);
-        if (stopWake) el.dataset.wake = "on";
-      });
-    const idle = window.requestIdleCallback?.(startWake, { timeout: 2000 });
-    const timer = idle === undefined ? window.setTimeout(startWake, 1200) : undefined;
+    const mount = () => {
+      stopAll?.();
+      stopAll = undefined;
+      if (reducedMq.matches) {
+        delete el.dataset.wake;
+        delete el.dataset.glow;
+        return;
+      }
+      const stopRoll = loosenPortrait(hero);
+      if (!finePointer) {
+        stopAll = stopRoll;
+        return;
+      }
 
-    const move = (event: PointerEvent) => {
-      if (stopWake) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const box = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${event.clientX - box.left}px`);
-        el.style.setProperty("--my", `${event.clientY - box.top}px`);
-        el.dataset.glow = "on";
-      });
+      let frame = 0;
+      let stopWake: (() => void) | null = null;
+      let cancelled = false;
+      const startWake = () =>
+        import("@/lib/grid-wake").then(({ startGridWake }) => {
+          if (cancelled) return;
+          stopWake = startGridWake(el, hero);
+          if (stopWake) el.dataset.wake = "on";
+        });
+      const idle = window.requestIdleCallback?.(startWake, { timeout: 2000 });
+      const timer = idle === undefined ? window.setTimeout(startWake, 1200) : undefined;
+
+      const move = (event: PointerEvent) => {
+        if (stopWake) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const box = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${event.clientX - box.left}px`);
+          el.style.setProperty("--my", `${event.clientY - box.top}px`);
+          el.dataset.glow = "on";
+        });
+      };
+      const leave = () => {
+        cancelAnimationFrame(frame);
+        el.dataset.glow = "off";
+      };
+      // Pointing at the status line sends the ring again, at most once per run.
+      const ring = el.querySelector<HTMLElement>(".hero-pulse-ring");
+      const status = hero.querySelector(".status-label");
+      let last = -Infinity;
+      const pulse = () => {
+        const now = performance.now();
+        if (!ring || now - last < 2400) return;
+        last = now;
+        ring.animate(
+          [
+            { transform: "scale(0.02)", opacity: 1 },
+            { opacity: 0.7, offset: 0.7 },
+            { transform: "none", opacity: 0 },
+          ],
+          { duration: 2400, easing: "cubic-bezier(0.3, 0.6, 0.3, 1)" },
+        );
+      };
+      hero.addEventListener("pointermove", move);
+      hero.addEventListener("pointerleave", leave);
+      status?.addEventListener("pointerenter", pulse);
+      stopAll = () => {
+        cancelled = true;
+        if (idle !== undefined) window.cancelIdleCallback(idle);
+        window.clearTimeout(timer);
+        stopWake?.();
+        stopRoll();
+        cancelAnimationFrame(frame);
+        hero.removeEventListener("pointermove", move);
+        hero.removeEventListener("pointerleave", leave);
+        status?.removeEventListener("pointerenter", pulse);
+      };
     };
-    const leave = () => {
-      cancelAnimationFrame(frame);
-      el.dataset.glow = "off";
-    };
-    // Pointing at the status line sends the ring again, at most once per run.
-    const ring = el.querySelector<HTMLElement>(".hero-pulse-ring");
-    const status = hero.querySelector(".status-label");
-    let last = -Infinity;
-    const pulse = () => {
-      const now = performance.now();
-      if (!ring || now - last < 2400) return;
-      last = now;
-      ring.animate(
-        [
-          { transform: "scale(0.02)", opacity: 1 },
-          { opacity: 0.7, offset: 0.7 },
-          { transform: "none", opacity: 0 },
-        ],
-        { duration: 2400, easing: "cubic-bezier(0.3, 0.6, 0.3, 1)" },
-      );
-    };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", leave);
-    status?.addEventListener("pointerenter", pulse);
+
+    mount();
+    reducedMq.addEventListener("change", mount);
     return () => {
-      cancelled = true;
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-      window.clearTimeout(timer);
-      stopWake?.();
-      stopRoll?.();
-      cancelAnimationFrame(frame);
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", leave);
-      status?.removeEventListener("pointerenter", pulse);
+      reducedMq.removeEventListener("change", mount);
+      stopAll?.();
     };
   }, []);
 

@@ -21,28 +21,42 @@ export function Bloom() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let stop: (() => void) | undefined;
+    let seen = false;
     let cancelled = false;
+    const syncSpring = () => {
+      if (reducedMq.matches) {
+        stop?.();
+        stop = undefined;
+        setSprung(false);
+        return;
+      }
+      if (!seen || stop) return;
+      import("@/lib/sprung-flower")
+        .then(({ startSprungFlower }) => {
+          if (cancelled || reducedMq.matches || stop) return;
+          stop = startSprungFlower(el, () => setTurn((t) => t + 1));
+          setSprung(true);
+        })
+        .catch(() => {}); // without the pull it is still a flower that turns
+    };
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
+        seen = true;
         setOpen(true);
         io.disconnect();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        import("@/lib/sprung-flower")
-          .then(({ startSprungFlower }) => {
-            if (cancelled) return;
-            stop = startSprungFlower(el, () => setTurn((t) => t + 1));
-            setSprung(true);
-          })
-          .catch(() => {}); // without the pull it is still a flower that turns
+        syncSpring();
       },
       { threshold: 0.5 },
     );
     io.observe(el);
+    reducedMq.addEventListener("change", syncSpring);
     return () => {
       cancelled = true;
       io.disconnect();
+      reducedMq.removeEventListener("change", syncSpring);
       stop?.();
     };
   }, []);
