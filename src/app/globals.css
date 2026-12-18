@@ -1406,6 +1406,9 @@ html:has(.slow-step[open]) {
   padding: max(env(safe-area-inset-top), 6px) 4px 0 var(--gutter);
   animation: slow-step-fade 240ms linear 120ms backwards;
 }
+.slow-step-close:focus-visible {
+  outline-offset: -3px;
+}
 .slow-step-fixes {
   display: flex;
   align-items: center;
@@ -2431,6 +2434,11 @@ main {
 }
 
 /* Videos play on the page, in a dialog over a dimmed backdrop. */
+html:has(.video-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
 .video-dialog {
   width: min(960px, calc(100vw - 2 * var(--gutter)));
   max-width: none;
@@ -2440,6 +2448,7 @@ main {
   background: var(--bg);
   color: var(--text);
   box-shadow: var(--shadow-overlay);
+  overscroll-behavior: contain;
 }
 .video-dialog[open] {
   animation: dialog-in 260ms var(--ease) both;
@@ -3057,6 +3066,9 @@ main {
   display: flex;
   justify-content: space-between;
   padding: 0.25rem 0.5rem;
+}
+.photo-dialog-foot .video-dialog-close:focus-visible {
+  outline-offset: -3px;
 }
 
 /* Recognition: in every item, who covered or recognised him leads and the

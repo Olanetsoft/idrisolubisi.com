@@ -105,7 +105,7 @@ export function openStage(door: HTMLAnchorElement) {
     <canvas class="three-stage-canvas"></canvas>
     <div class="three-stage-slot"><span class="three-door three-stage-icon"></span></div>
     <div class="three-stage-top">
-      <p class="three-stage-label"></p>
+      <h2 class="three-stage-label"></h2>
       <button type="button" class="video-dialog-close three-stage-close">Close</button>
     </div>
     <div class="three-stage-foot"></div>`;
@@ -190,11 +190,29 @@ export function openStage(door: HTMLAnchorElement) {
     timer = window.setTimeout(end, LEAVE);
   };
 
+  let backdropDown = false;
+  const outside = (x: number, y: number) => {
+    const box = dialog.getBoundingClientRect();
+    return x < box.left || x > box.right || y < box.top || y > box.bottom;
+  };
+
   const onEvent = (event: Event) => {
     switch (event.type) {
-      case "click":
-        if ((event.target as Element).closest(".three-stage-close")) shut();
+      case "pointerdown": {
+        const pe = event as PointerEvent;
+        backdropDown = event.target === dialog && outside(pe.clientX, pe.clientY);
         break;
+      }
+      case "click": {
+        const me = event as MouseEvent;
+        if ((event.target as Element).closest(".three-stage-close")) {
+          shut();
+        } else if (backdropDown && event.target === dialog && outside(me.clientX, me.clientY)) {
+          shut();
+        }
+        backdropDown = false;
+        break;
+      }
       case "keydown": {
         const { key, repeat } = event as KeyboardEvent;
         // A held key presses once, not again on whatever has the focus by now.
@@ -212,7 +230,7 @@ export function openStage(door: HTMLAnchorElement) {
     }
   };
 
-  for (const type of ["click", "keydown", "cancel", "close"])
+  for (const type of ["pointerdown", "click", "keydown", "cancel", "close"])
     dialog.addEventListener(type, onEvent);
   window.addEventListener("popstate", onPop);
   canvas.addEventListener("webglcontextlost", shut);

@@ -550,9 +550,11 @@ function setState(lesson: Lesson, state: "home" | "back" | "changed") {
 }
 
 function rollHash(lesson: Lesson, next: string, dirty: boolean) {
-  const { digits, hash } = lesson.els;
+  const { digits, hash, root } = lesson.els;
   const before = digits.map((d) => d.textContent);
   hash.toggleAttribute("data-dirty", dirty);
+  const srHash = root.querySelector(".three-leaf-hash-text");
+  if (srHash) srHash.textContent = next;
   if (reduced()) {
     digits.forEach((d, i) => {
       d.textContent = next[i];
@@ -591,10 +593,10 @@ export function showHint(lesson: Lesson, restored = false) {
   lesson.card = -1;
   lesson.named = -1;
   lesson.els.message.innerHTML = restored
-    ? `<p class="three-leaf-hint"><b>Same leaves, same root.</b>Change one and only its path to the root moves.</p>`
+    ? `<p class="three-leaf-hint"><b>Same leaves, same root.</b> Change one and only its path to the root moves.</p>`
     : lesson.torn.some(Boolean)
       ? `<p class="three-leaf-hint">Pull another, or tap a page on the floor.</p>`
-      : `<p class="three-leaf-hint"><b>Pull a leaf until the thread snaps.</b>Swipe sideways to spin it.</p>`;
+      : `<p class="three-leaf-hint"><b>Pull a leaf until the thread snaps.</b> Swipe sideways to spin it.</p>`;
 }
 
 export function clearMessage(lesson: Lesson) {
@@ -608,7 +610,7 @@ export function nameLeaf(lesson: Lesson, i: number) {
   lesson.card = -1;
   lesson.named = i;
   window.clearTimeout(lesson.nameTimer);
-  lesson.els.message.innerHTML = `<p class="three-leaf-hint"><b>${esc(title)}</b>${esc(outlet)}, ${esc(date)}. Pull to tear it off.</p>`;
+  lesson.els.message.innerHTML = `<p class="three-leaf-hint"><b>${esc(title)}</b> ${esc(outlet)}, ${esc(date)}. Pull to tear it off.</p>`;
 }
 
 /** The finger has come off a leaf it did not tear: its name stays a moment longer. */
@@ -808,6 +810,18 @@ function wire(lesson: Lesson, signal: AbortSignal) {
     { capture: true, signal },
   );
 
+  // Sync aria-expanded when keyboard focus enters the list directly via Tab.
+  els.list.addEventListener(
+    "focusin",
+    () => {
+      if (!els.list.hasAttribute("data-open")) {
+        els.list.setAttribute("data-open", "");
+        els.all.setAttribute("aria-expanded", "true");
+      }
+    },
+    on,
+  );
+
   dialog.addEventListener(
     "click",
     (event) => {
@@ -924,7 +938,7 @@ function open(slot: HTMLElement) {
   dialog.insertAdjacentHTML(
     "beforeend",
     `<div class="three-leaf-root">
-      <p><span class="sr-only">Root hash: </span><code class="three-leaf-hash"></code></p>
+      <p><span class="sr-only">Root hash: <span class="three-leaf-hash-text" translate="no"></span></span><code class="three-leaf-hash" aria-hidden="true" translate="no"></code></p>
       <p class="three-leaf-state"></p>
     </div>
     <div class="three-leaf-chips" aria-hidden="true"><span></span><span></span><span></span></div>

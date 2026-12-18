@@ -71,7 +71,7 @@ export function Talks() {
               key={p.src}
               className={i === 0 ? "stage-photo stage-photo--lead" : "stage-photo"}
             >
-              <a className="stage-photo-link" href={p.src} data-photo={i}>
+              <a className="stage-photo-link" href={p.src} data-photo={i} aria-haspopup="dialog">
                 <Image
                   src={p.src}
                   alt={p.alt}
@@ -84,6 +84,7 @@ export function Talks() {
                   }
                   style={p.position ? { objectPosition: p.position } : undefined}
                 />
+                <span className="sr-only"> (open full photo)</span>
               </a>
               <figcaption className="stage-tag">{p.tag}</figcaption>
             </figure>
