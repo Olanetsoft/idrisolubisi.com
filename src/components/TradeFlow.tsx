@@ -18,19 +18,25 @@ export function TradeFlow() {
   const [shown, setShown] = useState(flowScenarios[0].steps.length);
   const root = useRef<HTMLElement>(null);
   const timer = useRef(0);
+  const announceFrame = useRef(0);
+  const scenarioRef = useRef(0);
   const reduced = useRef(false);
   // What a screen reader hears: only after a press, never for the autoplay.
   const [said, setSaid] = useState("");
 
   const play = useCallback((index: number, pressed = false) => {
     window.clearTimeout(timer.current);
+    window.cancelAnimationFrame(announceFrame.current);
     const currentScenario = flowScenarios[index];
     const steps = currentScenario.steps;
+    scenarioRef.current = index;
     setScenario(index);
     // Announce the full scenario trace once on press instead of firing rapid
     // live-region updates every 1.1s that clip mid-sentence in screen readers.
     if (pressed) {
-      setSaid(`${currentScenario.label}. ${steps.map((s) => s.text).join(" ")}`);
+      const summary = `${currentScenario.label}. ${steps.map((s) => s.text).join(" ")}`;
+      setSaid("");
+      announceFrame.current = window.requestAnimationFrame(() => setSaid(summary));
     }
     if (reduced.current) {
       setShown(steps.length);
@@ -54,7 +60,7 @@ export function TradeFlow() {
       reduced.current = mq.matches;
       if (mq.matches) {
         window.clearTimeout(timer.current);
-        setShown((n) => Math.max(n, flowScenarios[0].steps.length));
+        setShown(flowScenarios[scenarioRef.current].steps.length);
       }
     };
     sync();
@@ -76,6 +82,7 @@ export function TradeFlow() {
       mq.removeEventListener("change", sync);
       seen?.disconnect();
       window.clearTimeout(timer.current);
+      window.cancelAnimationFrame(announceFrame.current);
     };
   }, [play]);
 
