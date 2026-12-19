@@ -33,6 +33,8 @@ export function Experience() {
               title={r.title}
               company={r.company}
               years={years(r.period)}
+              points={r.points}
+              url={r.url}
             />
           ))}
         </ol>

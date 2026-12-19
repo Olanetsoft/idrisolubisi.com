@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
 import { Bloom } from "./Bloom";
 import { BrandWordmark } from "./BrandMark";
+import { LondonClock } from "./LondonClock";
 
 const SECTIONS = [
   { href: "/#work", label: "Projects" },
@@ -49,6 +50,10 @@ export function SiteFooter() {
           <p className="footer-copy">
             <span>
               <Bloom />© {now.getFullYear()} <span translate="no">{site.name}</span>
+            </span>
+            <span className="footer-origin">
+              Built in London, rooted in Lagos
+              <LondonClock prefix=" · " />
             </span>
             <span>Last updated {updated}</span>
             <a href="/llms.txt" translate="no">

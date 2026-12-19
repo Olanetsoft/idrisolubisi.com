@@ -127,24 +127,66 @@ export function RoleRow({
   title,
   company,
   years,
+  points,
+  url,
 }: {
   title: string;
   company: string;
   years: string;
+  points?: string[];
+  url?: string;
 }) {
+  if (!points?.length) {
+    return (
+      <li className="xp-item">
+        <div className="xp-row">
+          <span className="xp-title">{title}</span>
+          <span className="xp-where">
+            <span className="xp-company">
+              <span className="sr-only">, </span>
+              {company}
+            </span>
+            <span className="xp-years">
+              <span className="sr-only">, </span>
+              {years}
+            </span>
+          </span>
+        </div>
+      </li>
+    );
+  }
   return (
-    <li className="xp-row">
-      <span className="xp-title">{title}</span>
-      <span className="xp-where">
-        <span className="xp-company">
-          <span className="sr-only">, </span>
-          {company}
-        </span>
-        <span className="xp-years">
-          <span className="sr-only">, </span>
-          {years}
-        </span>
-      </span>
+    <li className="xp-item">
+      <details className="xp-details">
+        <summary className="xp-row xp-summary">
+          <span className="xp-title">{title}</span>
+          <span className="xp-where">
+            <span className="xp-company">
+              <span className="sr-only">, </span>
+              {company}
+            </span>
+            <span className="xp-meta">
+              <span className="xp-years">
+                <span className="sr-only">, </span>
+                {years}
+              </span>
+              <span className="xp-toggle" aria-hidden="true" />
+            </span>
+          </span>
+        </summary>
+        <div className="xp-panel">
+          <ul className="xp-points">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          {url && (
+            <p className="xp-link">
+              <a href={url}>{url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>
+            </p>
+          )}
+        </div>
+      </details>
     </li>
   );
 }

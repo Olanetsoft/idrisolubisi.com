@@ -15,6 +15,8 @@ export type Project = {
   oneLine: string;
   /** One line of proof, ideally a number. Not shown on the card (kept clean); /llms.txt and /llms-full.txt carry it. */
   proof?: string;
+  /** Short badge overlaid on live-product thumbnails that do not carry a proof pill in the artwork. */
+  badge?: string;
   stack: string[];
   links: ProjectLink[];
   /** "owner/repo": star count (in /llms-full.txt) and private-link hiding. */
@@ -90,6 +92,7 @@ export const projects: Project[] = [
     oneLine:
       "Local dashboard for the Claude Code and Codex sessions on a machine: shows which need you and what they are asking, and jumps to the right window.",
     proof: "1,100+ npm downloads in its first week",
+    badge: "1,100+ downloads / wk 1",
     stack: ["TypeScript", "React", "Vite", "Node.js", "Electron", "MCP"],
     links: [
       { label: "GitHub", url: "https://github.com/Olanetsoft/agent-lookout" },
@@ -170,6 +173,7 @@ export const projects: Project[] = [
       "Gift exchange and wishlist platform with AI gift ideas, real-time party games and an installable PWA.",
     proof:
       "3,700+ users, 2,200+ of them active in a group, a wishlist or a giveaway. Its giveaways have drawn 2,500+ entries from 2,100+ people, and Dice Duel, its live quiz game, has run 30 games for 200+ players",
+    badge: "3,700+ users",
     stack: ["TypeScript", "Next.js", "Supabase", "Redis", "OpenAI API"],
     links: [{ label: "Site", url: "https://giftdice.com" }],
     tagline: "Gift exchanges and wishlists with AI gift ideas",
@@ -181,6 +185,7 @@ export const projects: Project[] = [
     group: "more",
     oneLine: "AI writing tool that turns a topic into article titles, plus free tools for writers.",
     proof: "60 forks and 10 contributors",
+    badge: "60 forks · 10 contributors",
     stack: ["TypeScript", "Next.js", "Supabase", "OpenAI API", "Tailwind CSS"],
     links: [
       { label: "Site", url: "https://www.articleideagenerator.com" },
@@ -197,6 +202,7 @@ export const projects: Project[] = [
     oneLine:
       "macOS app that fixes quiet video audio with loudness normalisation, without clipping.",
     stack: ["FFmpeg", "macOS"],
+    badge: "macOS · EBU R128",
     links: [{ label: "GitHub", url: "https://github.com/Olanetsoft/audioboost" }],
     githubRepo: "Olanetsoft/audioboost",
     detail: "Two-pass EBU R128 loudness normalisation with lossless video passthrough.",
@@ -224,6 +230,7 @@ export const projects: Project[] = [
     oneLine:
       "Interactive book and exercises that teach Compact, Midnight’s zero-knowledge contract language, with code you compile on the page.",
     proof: "9 chapters and 17 exercises",
+    badge: "9 chapters · 17 exercises",
     stack: ["Compact", "mdBook", "JavaScript", "Netlify"],
     links: [
       { label: "Site", url: "https://learn-compact.netlify.app" },

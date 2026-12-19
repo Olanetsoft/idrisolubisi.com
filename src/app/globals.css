@@ -1011,7 +1011,8 @@ figure {
     "status status"
     "id portrait"
     "pitch portrait"
-    "actions actions";
+    "actions actions"
+    "cred cred";
   column-gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
@@ -1040,6 +1041,36 @@ figure {
 .hero-grid > .actions {
   grid-area: actions;
   margin-top: 2.5rem;
+}
+.hero-cred {
+  grid-area: cred;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.hero-cred-label {
+  font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.hero-cred-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+  letter-spacing: -0.01em;
+}
+.london-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
 }
 
 .status-label {
@@ -1898,9 +1929,19 @@ html:has(.slow-step[open]) {
       "status status"
       "id portrait"
       "pitch pitch"
-      "actions actions";
+      "actions actions"
+      "cred cred";
     column-gap: 1rem;
     align-items: center;
+  }
+  .hero-cred {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    gap: 0.45rem 1rem;
+  }
+  .hero-cred-list {
+    gap: 0.3rem 1.125rem;
+    font-size: var(--fs-chrome);
   }
   .portrait img {
     width: clamp(112px, 36cqi, 168px);
@@ -2326,9 +2367,9 @@ main {
 .work-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9; /* pictures are 16:10, pinned to the top, so only the bottom is trimmed */
+  aspect-ratio: 16 / 10; /* exact match to the 1280x800 card images, zero bottom crop */
   overflow: hidden;
-  border-radius: calc(var(--radius) - 4px); /* concentric with the card */
+  border-radius: calc(var(--radius) - 3px); /* concentric with the card */
   background: var(--well);
 }
 .work-media img {
@@ -2351,17 +2392,29 @@ main {
   left: 8px;
   bottom: 8px;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   max-width: calc(100% - 16px);
-  padding: 3px 5px;
-  border-radius: 3px;
+  padding: 4px 8px;
+  border: 1px solid rgb(98 179 238 / 0.32);
+  border-radius: 999px;
   background: var(--tag-bg);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--tag-ink);
   font: 400 var(--fs-tag)/1.2 var(--font-mono-stack);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-wrap: balance;
+}
+.media-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: #62b3ee;
 }
 @media (prefers-reduced-transparency: reduce) {
   .media-tag {
@@ -2760,10 +2813,19 @@ html:has(.video-dialog[open]) body {
 
 /* ---------- experience ---------- */
 
-/* One hairline row per role: title, then company and years. The CV has the
-   detail. */
+/* One hairline row per role: title, then company, years and an expandable
+   impact drawer showing key outcomes from the CV. */
 .xp-list {
   display: grid;
+}
+.xp-item {
+  border-top: 1px solid var(--line);
+}
+.xp-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.xp-details {
+  display: block;
 }
 .xp-row {
   display: grid;
@@ -2771,10 +2833,27 @@ html:has(.video-dialog[open]) body {
   column-gap: 3rem;
   align-items: baseline;
   padding: 0.875rem 0;
-  border-top: 1px solid var(--line);
 }
-.xp-row:last-child {
-  border-bottom: 1px solid var(--line);
+.xp-summary {
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--dur-1);
+}
+.xp-summary::-webkit-details-marker {
+  display: none;
+}
+.xp-summary:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  .xp-summary:hover .xp-title {
+    color: var(--accent);
+  }
+  .xp-summary:hover .xp-toggle {
+    color: var(--text);
+  }
 }
 .xp-title {
   font-size: var(--fs-body);
@@ -2782,6 +2861,7 @@ html:has(.video-dialog[open]) body {
   line-height: 1.4;
   color: var(--text);
   text-wrap: pretty;
+  transition: color var(--dur-1);
 }
 .xp-where {
   display: flex;
@@ -2795,6 +2875,12 @@ html:has(.video-dialog[open]) body {
   line-height: 1.4;
   color: var(--text-2);
 }
+.xp-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex: none;
+}
 .xp-years {
   flex: none;
   font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
@@ -2803,11 +2889,64 @@ html:has(.video-dialog[open]) body {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.xp-toggle {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--text-3);
+  transition:
+    transform var(--dur-2) var(--ease),
+    color var(--dur-1);
+}
+.xp-toggle::before,
+.xp-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.xp-toggle::before {
+  width: 12px;
+  height: 1.5px;
+}
+.xp-toggle::after {
+  width: 1.5px;
+  height: 12px;
+}
+.xp-details[open] .xp-toggle {
+  color: var(--accent);
+  transform: rotate(45deg);
+}
+.xp-panel {
+  padding: 0 0 1.25rem;
+  max-width: 68ch;
+  animation: rise 220ms var(--ease) both;
+}
+.xp-points {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.125rem;
+  list-style: disc;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.xp-points li::marker {
+  color: var(--accent);
+}
+.xp-link {
+  margin-top: 0.75rem;
+  font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
+  color: var(--accent);
+}
 @media (max-width: 759px) {
   .xp-row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2px;
-    padding: 0.75rem 0;
+    row-gap: 4px;
+    padding: 0.85rem 0;
   }
   .xp-title,
   .xp-company {
@@ -3498,9 +3637,111 @@ html:has(.video-dialog[open]) body {
 
 /* ---------- case study (/work/swoopagent) ---------- */
 
-/* Everything, text included, uses the whole 960px column like the home page. */
+/* Case study (/work/swoopagent): editorial two-column layout on desktop with a
+   sticky left metadata + live section TOC rail; single column under 1024px. */
 .case {
   padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.case-rail {
+  display: none;
+}
+.case-main {
+  min-width: 0;
+}
+.case-section-sub {
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+@media (min-width: 1024px) {
+  .case-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+  .case-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .case-mobile-back,
+  .case-head .case-facts {
+    display: none;
+  }
+  .case-rail-facts {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .case-rail-facts dt {
+    font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+    color: var(--text-3);
+  }
+  .case-rail-facts dd {
+    margin-top: 0.15rem;
+    font-size: var(--fs-chrome);
+    line-height: 1.45;
+    color: var(--text-2);
+  }
+  .case-toc {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .case-toc-list {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .case-toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-block: 0.2rem;
+    font-size: var(--fs-chrome);
+    color: var(--text-3);
+    text-decoration: none;
+    transition: color var(--dur-1);
+  }
+  .case-toc-list a::before {
+    content: "";
+    width: 12px;
+    height: 1.5px;
+    background: var(--line-strong);
+    transition:
+      width var(--dur-2) var(--ease),
+      background-color var(--dur-1);
+  }
+  .case-toc-list a:hover {
+    color: var(--text);
+  }
+  .case-toc-list a[aria-current] {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .case-toc-list a[aria-current]::before {
+    width: 20px;
+    background: var(--accent);
+  }
+  .case-progress {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-3);
+  }
+  .case-progress > span:first-child {
+    color: var(--accent);
+  }
 }
 .case-kicker {
   font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
@@ -4052,6 +4293,9 @@ body:has(.contact-box) .footer-handles {
   align-items: center;
   gap: 0.25rem 1.25rem;
 }
+.footer-origin {
+  color: var(--text-2);
+}
 .footer-meta {
   display: flex;
   flex-wrap: wrap;
@@ -4322,6 +4566,9 @@ body:has(.contact-box) .footer-handles {
   .hero-bg {
     -webkit-mask-image: radial-gradient(130% 440px at 50% 0, #000 30%, transparent 100%);
     mask-image: radial-gradient(130% 440px at 50% 0, #000 30%, transparent 100%);
+  }
+  .footer-origin {
+    color: var(--text-2);
   }
   .footer-meta {
     row-gap: 1.75rem;

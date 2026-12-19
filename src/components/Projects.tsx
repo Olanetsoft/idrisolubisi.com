@@ -47,6 +47,7 @@ function ProjectCard({
         image={project.image}
         alt={primary ? undefined : project.imageAlt}
         eager={lead}
+        tag={project.badge}
         name={project.name}
         line={project.tagline}
         srExtra={primary ? `opens ${OPENS[primary.label] ?? primary.label}` : undefined}
