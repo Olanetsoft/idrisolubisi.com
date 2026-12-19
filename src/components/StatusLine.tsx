@@ -1,9 +1,10 @@
 import { site } from "@/data/site";
+import { LondonClock } from "./LondonClock";
 
 /**
- * "Available now · London · UK Global Talent", shown once, in the hero, short
- * enough for one line on most phones; under 360px the last item wraps onto
- * a line of its own. "No sponsorship needed" lives in Contact.
+ * "Available now · London (time) · UK Global Talent", shown once, in the hero,
+ * short enough for one line on most screens; on narrow phones the last item
+ * wraps onto a line of its own. "No sponsorship needed" lives in Contact.
  * The separators are drawn in CSS, so a wrap never leaves a stray dot.
  */
 export function StatusLine() {
@@ -14,6 +15,7 @@ export function StatusLine() {
       <span className="status-item">
         <span className="sr-only">, </span>
         {site.location}
+        <LondonClock prefix=" · " />
       </span>
       <span className="status-item">
         <span className="sr-only">, </span>

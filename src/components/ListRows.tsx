@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { FeaturedVideo } from "@/data/videos";
 
 /**
@@ -28,8 +28,13 @@ export function VideoRow({ video, extra }: { video: FeaturedVideo; extra?: boole
             alt=""
             width={480}
             height={360}
-            sizes="(max-width: 759px) 112px, (max-width: 1023px) 30vw, 310px"
+            sizes="(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px"
           />
+          <span className="video-play" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+              <path d="M4.5 3.1v9.8L12.7 8 4.5 3.1Z" />
+            </svg>
+          </span>
         </span>
         <span className="video-text">
           <span className="video-title">{title}</span>
@@ -123,28 +128,113 @@ export function ArticleRow({
   );
 }
 
+function splitLead(point: string): { lead?: string; body: string } {
+  const idx = point.indexOf(": ");
+  if (idx > 0 && idx <= 36) {
+    return { lead: point.slice(0, idx), body: point.slice(idx + 2) };
+  }
+  return { body: point };
+}
+
 export function RoleRow({
   title,
   company,
   years,
+  points,
+  url,
+  defaultOpenDesktop,
 }: {
   title: string;
   company: string;
   years: string;
+  points?: string[];
+  url?: string;
+  defaultOpenDesktop?: boolean;
 }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (!defaultOpenDesktop || !detailsRef.current) return;
+    if (window.matchMedia("(min-width: 760px)").matches) {
+      detailsRef.current.open = true;
+    }
+  }, [defaultOpenDesktop]);
+
+  function handleToggle() {
+    const current = detailsRef.current;
+    if (!current?.open) return;
+    const list = current.closest(".xp-list");
+    if (!list) return;
+    list.querySelectorAll<HTMLDetailsElement>("details.xp-details[open]").forEach((el) => {
+      if (el !== current) el.open = false;
+    });
+  }
+
+  if (!points?.length) {
+    return (
+      <li className="xp-item">
+        <div className="xp-row">
+          <span className="xp-title">{title}</span>
+          <span className="xp-where">
+            <span className="xp-company">
+              <span className="sr-only">, </span>
+              {company}
+            </span>
+            <span className="xp-years">
+              <span className="sr-only">, </span>
+              {years}
+            </span>
+          </span>
+        </div>
+      </li>
+    );
+  }
   return (
-    <li className="xp-row">
-      <span className="xp-title">{title}</span>
-      <span className="xp-where">
-        <span className="xp-company">
-          <span className="sr-only">, </span>
-          {company}
-        </span>
-        <span className="xp-years">
-          <span className="sr-only">, </span>
-          {years}
-        </span>
-      </span>
+    <li className="xp-item">
+      <details
+        className="xp-details"
+        name="experience-roles"
+        ref={detailsRef}
+        onToggle={handleToggle}
+      >
+        <summary className="xp-row xp-summary">
+          <span className="xp-title">{title}</span>
+          <span className="xp-where">
+            <span className="xp-company">
+              <span className="sr-only">, </span>
+              {company}
+            </span>
+            <span className="xp-meta">
+              <span className="xp-years">
+                <span className="sr-only">, </span>
+                {years}
+              </span>
+              <span className="xp-toggle" aria-hidden="true" />
+            </span>
+          </span>
+        </summary>
+        <div className="xp-panel">
+          <ul className="xp-points">
+            {points.map((point) => {
+              const { lead, body } = splitLead(point);
+              return (
+                <li key={point}>
+                  {lead && <strong className="xp-point-lead">{lead}: </strong>}
+                  <span>{body}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {url && (
+            <p className="xp-link">
+              <a href={url}>
+                {url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </p>
+          )}
+        </div>
+      </details>
     </li>
   );
 }

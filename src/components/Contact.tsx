@@ -1,8 +1,10 @@
 import { site } from "@/data/site";
 import { githubFollowers } from "@/lib/generated";
+import { ContactForm } from "./ContactForm";
 import { CopyButton } from "./CopyCommand";
 import { BrandIcon, type BrandName } from "./icons";
 import { SectionLabel } from "./SectionLabel";
+import { StatusLine } from "./StatusLine";
 
 /** "1,300+" from the live count, rounded down to the hundred so it never overstates. */
 const roundedDown = (n: number | null) =>
@@ -46,21 +48,21 @@ export function Contact() {
         <div className="section-head">
           <SectionLabel id="contact">Contact</SectionLabel>
           <p className="lede">For roles, speaking or advising.</p>
+          <StatusLine />
         </div>
         <div className="contact-box">
           <div className="contact-main">
-            <p className="availability">{site.availability}</p>
-            <a className="btn btn--primary" href={site.bookingUrl}>
-              Book a 30-min call
-            </a>
+            <ContactForm />
           </div>
           <div className="contact-side">
-            <p className="contact-email">
-              <a className="email" href={`mailto:${site.email}`} translate="no">
-                {site.email}
-              </a>
-              <CopyButton value={site.email} label="Copy email address" />
-            </p>
+            <p className="availability">{site.availability}</p>
+            <a className="btn btn--secondary" href={site.bookingUrl}>
+              <span>Book a 30-min call</span>
+              <span className="btn-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <p className="contact-side-label">Elsewhere</p>
             <ul className="socials" aria-label="Elsewhere">
               {SOCIALS.map((link) => (
                 <li key={link.label}>

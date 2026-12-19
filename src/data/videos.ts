@@ -59,19 +59,19 @@ export const featuredVideos: FeaturedVideo[] = [
     year: "2026",
   },
   {
+    id: "f-rWEHVmfDw",
+    title: "Navigating DevRel in 2025",
+    kind: "Interview",
+    context: "Developer relations",
+    year: "2025",
+  },
+  {
     id: "u9jnQJQITfs",
     title: "Stop copy-pasting code into ChatGPT",
     kind: "Explainer",
     context: "AI tools",
     year: "2026",
     thumb: "hq3",
-  },
-  {
-    id: "f-rWEHVmfDw",
-    title: "Navigating DevRel in 2025",
-    kind: "Interview",
-    context: "Developer relations",
-    year: "2025",
   },
   {
     id: "M6JfvY4-APE",

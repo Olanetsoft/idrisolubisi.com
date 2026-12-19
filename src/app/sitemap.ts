@@ -17,6 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${site.url}/work/midnight-mcp`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
+      url: `${site.url}/work/agent-lookout`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
       url: `${site.url}/how-to-create-react-app`,
       lastModified: new Date("2020-02-15"),
       changeFrequency: "yearly",

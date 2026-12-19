@@ -1,7 +1,7 @@
 export const site = {
   name: "Idris Olubisi",
   handle: "olanetsoft",
-  role: "Senior Developer Relations Engineer",
+  role: "Senior Developer Relations & AI Engineer",
   tagline: "I build it first. Then I teach it.",
   /** Used in /llms.txt and structured data; the page shows `role` as the headline. */
   disciplines: [
@@ -12,9 +12,9 @@ export const site = {
   ],
   /** The hero intro: one paragraph, no employer names. [label](url) renders as a link, ==text== as the one highlight. */
   bio: [
-    "I’m a backend engineer who moved into developer relations and now builds AI agents. For seven years I’ve worked alongside the developers and builders using a product, ==finding the step that actually costs them time== and shipping the fix, whether that’s courses, docs and tutorials, partner integrations and solution architecture, or production code.",
+    "I build AI agent tools, developer platforms, and the technical education that gets engineers shipping with them. With seven years across backend engineering and developer relations, I work alongside builders, ==finding the step that actually costs them time== and shipping the fix, from production code and MCP servers to partner integrations, docs, and courses.",
   ],
-  title: "Idris Olubisi, Senior Developer Relations Engineer",
+  title: "Idris Olubisi, Senior Developer Relations & AI Engineer",
   /** Evergreen, no employer or availability: the search snippet and every social card. The long description feeds structured data. */
   metaDescription:
     "Idris Olubisi (olanetsoft), Senior Developer Relations Engineer and educator who builds AI agents. Built the Midnight MCP server: 10,000+ downloads.",
