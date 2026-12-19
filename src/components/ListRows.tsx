@@ -160,6 +160,16 @@ export function RoleRow({
     }
   }, [defaultOpenDesktop]);
 
+  function handleToggle() {
+    const current = detailsRef.current;
+    if (!current?.open) return;
+    const list = current.closest(".xp-list");
+    if (!list) return;
+    list.querySelectorAll<HTMLDetailsElement>("details.xp-details[open]").forEach((el) => {
+      if (el !== current) el.open = false;
+    });
+  }
+
   if (!points?.length) {
     return (
       <li className="xp-item">
@@ -181,7 +191,12 @@ export function RoleRow({
   }
   return (
     <li className="xp-item">
-      <details className="xp-details" ref={detailsRef}>
+      <details
+        className="xp-details"
+        name="experience-roles"
+        ref={detailsRef}
+        onToggle={handleToggle}
+      >
         <summary className="xp-row xp-summary">
           <span className="xp-title">{title}</span>
           <span className="xp-where">
