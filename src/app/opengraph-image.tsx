@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import {
   ID_MARK_PATHS,
@@ -45,17 +47,27 @@ async function loadGoogleFont(family: string, weight: 400 | 500 | 600): Promise<
   }
 }
 
-// The share image uses the dark theme, the site's default.
+async function loadPortraitDataUrl(): Promise<string> {
+  const bytes = await readFile(join(process.cwd(), "public/images/idris-portrait.jpg"));
+  return `data:image/jpeg;base64,${bytes.toString("base64")}`;
+}
+
 const C = COLORS.dark;
 
+const STATS = [
+  { value: "10,000+", label: "MCP downloads" },
+  { value: "10M+", label: "tutorial reads" },
+  { value: "15,000+", label: "Web3 Afrika" },
+] as const;
+
 export default async function OpenGraphImage() {
-  const fonts = (
-    await Promise.all([
-      loadGoogleFont("Poppins", 600),
-      loadGoogleFont("Poppins", 500),
-      loadGoogleFont("Poppins", 400),
-    ])
-  ).filter((f): f is OgFont => f !== null);
+  const [portraitSrc, ...loadedFonts] = await Promise.all([
+    loadPortraitDataUrl(),
+    loadGoogleFont("Poppins", 600),
+    loadGoogleFont("Poppins", 500),
+    loadGoogleFont("Poppins", 400),
+  ]);
+  const fonts = loadedFonts.filter((f): f is OgFont => f !== null);
   const family = fonts.length ? "Poppins" : "Helvetica, Arial, sans-serif";
 
   return new ImageResponse(
@@ -64,18 +76,64 @@ export default async function OpenGraphImage() {
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "row",
+        alignItems: "center",
         justifyContent: "space-between",
-        padding: "70px 80px 64px",
+        gap: 52,
+        padding: "72px 84px",
         backgroundColor: C.bg,
-        backgroundImage: `radial-gradient(62% 72% at 18% 10%, rgba(1, 63, 233, 0.36), transparent 72%), radial-gradient(46% 52% at 88% 85%, rgba(98, 179, 238, 0.14), transparent 70%), linear-gradient(${C.grid} 1px, transparent 1px), linear-gradient(90deg, ${C.grid} 1px, transparent 1px)`,
+        backgroundImage: `radial-gradient(50% 72% at 80% 50%, rgba(1, 63, 233, 0.44), transparent 72%), radial-gradient(48% 58% at 14% 18%, rgba(1, 63, 233, 0.24), transparent 70%), linear-gradient(${C.grid} 1px, transparent 1px), linear-gradient(90deg, ${C.grid} 1px, transparent 1px)`,
         backgroundSize: "100% 100%, 100% 100%, 64px 64px, 64px 64px",
         color: C.text,
         fontFamily: family,
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-        <svg width="452" height="105" viewBox={WORDMARK_VIEWBOX}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          gap: 24,
+          maxWidth: 660,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            fontSize: 19,
+            color: C.text3,
+          }}
+        >
+          <svg width="32" height="16" viewBox={ID_MARK_VIEWBOX}>
+            <g fill="#ffffff">
+              {ID_MARK_PATHS.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </g>
+          </svg>
+          <div
+            style={{
+              width: 1,
+              height: 16,
+              backgroundColor: "rgba(244, 247, 252, 0.2)",
+            }}
+          />
+          <div
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: 9999,
+              backgroundColor: "#6bd69c",
+            }}
+          />
+          <div style={{ display: "flex", color: C.accent, fontWeight: 500 }}>idrisolubisi.com</div>
+          <div style={{ display: "flex", color: C.text3 }}>·</div>
+          <div style={{ display: "flex", color: C.text2 }}>{site.location}, UK</div>
+        </div>
+
+        <svg width="470" height="109" viewBox={WORDMARK_VIEWBOX}>
           <g fill="#ffffff">
             {WORDMARK_FIRST_PATHS.map((d, i) => (
               <path key={i} d={d} />
@@ -87,47 +145,84 @@ export default async function OpenGraphImage() {
             ))}
           </g>
         </svg>
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 500, color: C.text }}>
-          {site.role} · {site.location}, UK
-        </div>
-        <div style={{ display: "flex", fontSize: 28, fontWeight: 600, color: C.accent }}>
-          {site.tagline}
-        </div>
+
         <div
           style={{
             display: "flex",
-            fontSize: 23,
-            color: C.text2,
-            maxWidth: 960,
-            lineHeight: 1.4,
+            fontSize: 31,
+            fontWeight: 500,
+            color: C.text,
+            lineHeight: 1.25,
           }}
         >
-          Backend engineer turned developer relations engineer and educator, now building AI agents.
-          Founder of Web3 Afrika and freeCodeCamp author.
+          {site.role}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 12,
+            marginTop: 6,
+          }}
+        >
+          {STATS.map((item) => (
+            <div
+              key={item.label}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "10px 16px",
+                borderRadius: 9999,
+                border: "1px solid rgba(98, 179, 238, 0.28)",
+                backgroundColor: "rgba(12, 16, 24, 0.88)",
+                fontSize: 17,
+              }}
+            >
+              <span style={{ color: "#ffffff", fontWeight: 600 }}>{item.value}</span>
+              <span style={{ color: C.text2, fontWeight: 400 }}>{item.label}</span>
+            </div>
+          ))}
         </div>
       </div>
+
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
           alignItems: "center",
-          fontSize: 23,
-          color: C.text3,
-          borderTop: "1px solid rgba(244, 247, 252, 0.14)",
-          paddingTop: 24,
+          justifyContent: "center",
+          width: 332,
+          height: 332,
+          borderRadius: 9999,
+          padding: 4,
+          backgroundImage:
+            "linear-gradient(145deg, rgba(98, 179, 238, 0.62), rgba(1, 63, 233, 0.55), rgba(244, 247, 252, 0.14))",
+          boxShadow: "0 0 84px rgba(1, 63, 233, 0.52)",
+          flexShrink: 0,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <svg width="42" height="20" viewBox={ID_MARK_VIEWBOX}>
-            <g fill="#ffffff">
-              {ID_MARK_PATHS.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
-            </g>
-          </svg>
-          <div style={{ display: "flex", color: C.accent, fontWeight: 500 }}>idrisolubisi.com</div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "center",
+            width: 324,
+            height: 324,
+            borderRadius: 9999,
+            overflow: "hidden",
+            backgroundColor: "#0c1018",
+          }}
+        >
+          <img
+            src={portraitSrc}
+            alt=""
+            width={324}
+            height={368}
+            style={{ width: 324, height: 368 }}
+          />
         </div>
-        <div style={{ display: "flex", color: C.text2 }}>@olanetsoft</div>
       </div>
     </div>,
     fonts.length ? { ...size, fonts } : size,
