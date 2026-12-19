@@ -11,10 +11,10 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# Site images: a returning visitor uses its copy for a day and may keep using
-# it while a fresh one loads for a week. Netlify Image CDN passes these
-# headers on to the resized versions. Rename a file when its picture changes.
+# Site images: cache for 30 days with 1-year stale-while-revalidate. Netlify
+# Image CDN forwards these headers to resized variants; rename a file when its
+# picture changes.
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=31536000"

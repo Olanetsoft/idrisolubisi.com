@@ -671,7 +671,8 @@ figure {
   }
 }
 /* On the home page the name in the header appears once the hero name has
-   scrolled away, and a hairline appears once the page moves. No JS. */
+   scrolled away, and a frosted backdrop + hairline fades in on a GPU-composited
+   pseudo-element once the page moves. No JS, zero non-composited animations. */
 @supports (animation-timeline: scroll()) {
   body:has(.hero) .brand,
   body:has(.hero) .header-live {
@@ -680,9 +681,26 @@ figure {
     animation-range: 140px 240px;
   }
   .site-header {
+    background: transparent;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: color-mix(in oklab, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--line);
     animation: header-line linear both;
     animation-timeline: scroll(root);
     animation-range: 0 24px;
+  }
+  body:has(.menu-button[aria-expanded="true"]) .site-header::before {
+    animation: none;
+    opacity: 1;
+    background: var(--bg);
   }
 }
 /* Home page, scroll-driven, no JS. The hero's live dot hands over to the
@@ -721,7 +739,8 @@ figure {
   /* Desktop only: on phones the nav lives in Menu, so an unlabelled
      progress bar would mean nothing; phones keep the plain hairline. */
   @media (min-width: 760px) {
-    body:has(.hero) .site-header {
+    body:has(.hero) .site-header,
+    body:has(.hero) .site-header::before {
       border-bottom-color: transparent !important;
     }
     body:has(.hero) .trace {
@@ -823,14 +842,9 @@ figure {
 @keyframes brand-in {
   from {
     opacity: 0;
-    pointer-events: none;
-  }
-  1% {
-    pointer-events: auto;
   }
   to {
     opacity: 1;
-    pointer-events: auto;
   }
 }
 @keyframes fade-in {
@@ -848,20 +862,22 @@ figure {
 }
 @keyframes header-line {
   from {
-    background-color: transparent;
-    -webkit-backdrop-filter: blur(0) saturate(1);
-    backdrop-filter: blur(0) saturate(1);
+    opacity: 0;
   }
   to {
-    background-color: color-mix(in oklab, var(--bg) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    border-bottom-color: var(--line);
+    opacity: 1;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .site-header {
+    background: var(--bg);
+  }
+  .site-header::before {
     animation: none;
+    opacity: 1;
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
