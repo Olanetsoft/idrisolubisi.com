@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { FeaturedVideo } from "@/data/videos";
 
 /**
@@ -128,21 +128,38 @@ export function ArticleRow({
   );
 }
 
+function splitLead(point: string): { lead?: string; body: string } {
+  const idx = point.indexOf(": ");
+  if (idx > 0 && idx <= 36) {
+    return { lead: point.slice(0, idx), body: point.slice(idx + 2) };
+  }
+  return { body: point };
+}
+
 export function RoleRow({
   title,
   company,
   years,
   points,
   url,
-  defaultOpen,
+  defaultOpenDesktop,
 }: {
   title: string;
   company: string;
   years: string;
   points?: string[];
   url?: string;
-  defaultOpen?: boolean;
+  defaultOpenDesktop?: boolean;
 }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (!defaultOpenDesktop || !detailsRef.current) return;
+    if (window.matchMedia("(min-width: 760px)").matches) {
+      detailsRef.current.open = true;
+    }
+  }, [defaultOpenDesktop]);
+
   if (!points?.length) {
     return (
       <li className="xp-item">
@@ -164,7 +181,7 @@ export function RoleRow({
   }
   return (
     <li className="xp-item">
-      <details className="xp-details" open={defaultOpen}>
+      <details className="xp-details" ref={detailsRef}>
         <summary className="xp-row xp-summary">
           <span className="xp-title">{title}</span>
           <span className="xp-where">
@@ -183,13 +200,22 @@ export function RoleRow({
         </summary>
         <div className="xp-panel">
           <ul className="xp-points">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
+            {points.map((point) => {
+              const { lead, body } = splitLead(point);
+              return (
+                <li key={point}>
+                  {lead && <strong className="xp-point-lead">{lead}: </strong>}
+                  <span>{body}</span>
+                </li>
+              );
+            })}
           </ul>
           {url && (
             <p className="xp-link">
-              <a href={url}>{url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>
+              <a href={url}>
+                {url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                <span aria-hidden="true"> ↗</span>
+              </a>
             </p>
           )}
         </div>

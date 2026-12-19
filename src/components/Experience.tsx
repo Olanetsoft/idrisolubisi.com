@@ -35,7 +35,7 @@ export function Experience() {
               years={years(r.period)}
               points={r.points}
               url={r.url}
-              defaultOpen={i === 0}
+              defaultOpenDesktop={i === 0}
             />
           ))}
         </ol>

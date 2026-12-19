@@ -853,7 +853,7 @@ figure {
     backdrop-filter: blur(0) saturate(1);
   }
   to {
-    background-color: color-mix(in oklab, var(--bg) 78%, transparent);
+    background-color: color-mix(in oklab, var(--bg) 88%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     backdrop-filter: blur(14px) saturate(1.4);
     border-bottom-color: var(--line);
@@ -3042,26 +3042,81 @@ html:has(.video-dialog[open]) body {
   transform: rotate(45deg);
 }
 .xp-panel {
-  padding: 0 0 1.25rem;
-  max-width: 68ch;
+  margin: 0.25rem 0 1.35rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(244 247 252 / 0.036), rgb(244 247 252 / 0.012));
+  box-shadow: inset 0 1px 0 var(--surface-hi);
   animation: rise 220ms var(--ease) both;
+}
+[data-theme="light"] .xp-panel {
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(1 20 74 / 0.04),
+    0 8px 20px -16px rgb(1 20 74 / 0.1);
 }
 .xp-points {
   display: grid;
-  gap: 0.55rem;
-  padding-left: 1.125rem;
-  list-style: disc;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 2.25rem;
+  list-style: none;
+  padding-left: 0;
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-2);
 }
-.xp-points li::marker {
-  color: var(--accent);
+.xp-points:has(> li:nth-child(odd):last-child) > li:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.xp-points li {
+  position: relative;
+  padding-left: 1rem;
+  text-wrap: pretty;
+}
+.xp-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.xp-point-lead {
+  font-weight: 600;
+  color: var(--text);
 }
 .xp-link {
-  margin-top: 0.75rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
   font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
   color: var(--accent);
+}
+.xp-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+.xp-link a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 899px) {
+  .xp-points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .xp-points:has(> li:nth-child(odd):last-child) > li:first-child {
+    grid-column: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
 }
 @media (max-width: 759px) {
   .xp-row {
@@ -3075,7 +3130,20 @@ html:has(.video-dialog[open]) body {
     font-size: var(--fs-small);
   }
   .xp-panel {
-    padding: 0.25rem 0 1.25rem;
+    margin: 0.15rem 0 1.15rem;
+    padding: 1rem 1.05rem;
+    border-radius: 12px;
+  }
+  .xp-points {
+    gap: 0.8rem;
+    line-height: 1.55;
+  }
+  .xp-points li {
+    padding-left: 0.9rem;
+  }
+  .xp-link {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
   }
 }
 
