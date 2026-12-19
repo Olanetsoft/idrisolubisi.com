@@ -2472,9 +2472,12 @@ main {
   text-decoration-color: var(--live);
 }
 
-/* Phones: one project per row, a small picture beside the name and line,
-   like the talk videos (a screenshot this small is a hint, not something to
-   read); stacked harness rows keep a taller gap for their step headers. */
+.work-badge-inline {
+  display: none;
+}
+/* Phones: the 3 flagship harness cards stay full-width 16:10 so architecture
+   diagrams and metrics stay readable; More builds uses compact rows with a
+   112px thumbnail beside text and any proof badge moved inline into the body. */
 @media (max-width: 759px) {
   .harness,
   .more {
@@ -2482,18 +2485,48 @@ main {
     gap: 12px;
   }
   .harness {
-    row-gap: 1.25rem;
+    row-gap: 1.5rem;
   }
-  :is(.harness, .more) .work-card {
+  .harness .work-body {
+    padding: 12px 8px 8px;
+    gap: 4px;
+  }
+  .harness .work-name {
+    font-size: var(--fs-body);
+  }
+  .harness .work-line {
+    font-size: var(--fs-small);
+  }
+  .more .work-card {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
   }
-  :is(.harness, .more) .work-body {
+  .more .work-media .media-tag {
+    display: none;
+  }
+  .more .work-badge-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font: 400 var(--fs-tag)/1.25 var(--font-mono-stack);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .more .work-badge-inline::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .more .work-body {
     padding: 4px 4px 4px 0;
   }
-  :is(.harness, .more) .work-line {
+  .more .work-line {
     font-size: var(--fs-small);
   }
   .work-body {
@@ -2909,11 +2942,15 @@ html:has(.video-dialog[open]) body {
   .xp-row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
-    padding: 0.85rem 0;
+    min-height: 52px;
+    padding: 0.875rem 0;
   }
   .xp-title,
   .xp-company {
     font-size: var(--fs-small);
+  }
+  .xp-panel {
+    padding: 0.25rem 0 1.25rem;
   }
 }
 
@@ -3387,6 +3424,18 @@ html:has(.video-dialog[open]) body {
   justify-items: start;
   gap: 1rem;
 }
+.contact-side-label {
+  font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+@media (max-width: 759px) {
+  .contact-main .btn--primary {
+    width: 100%;
+    min-height: 48px;
+  }
+}
 /* For organisers: one line until opened, then two bios to copy and the
    photo and Sessionize links. */
 .organisers {
@@ -3620,7 +3669,31 @@ html:has(.video-dialog[open]) body {
   font-size: var(--fs-small);
   color: var(--text-3);
 }
+.case-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.case-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  color: var(--text-2);
+  text-decoration: none;
+}
+.case-jump a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
 @media (min-width: 1024px) {
+  .case-jump {
+    display: none;
+  }
   .case-layout {
     grid-template-columns: 220px minmax(0, 1fr);
     column-gap: 4rem;
@@ -4221,8 +4294,16 @@ html:has(.video-dialog[open]) body {
   color: var(--text-2);
 }
 .footer-origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
   font: 400 var(--fs-meta)/1.5 var(--font-mono-stack);
   color: var(--text-3);
+}
+.footer-origin .london-time {
+  color: var(--text-2);
+  white-space: nowrap;
 }
 .footer-columns {
   display: flex;

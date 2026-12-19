@@ -26,8 +26,8 @@ export function SiteFooter() {
             </a>
             <p className="footer-tagline">{site.tagline}</p>
             <p className="footer-origin">
-              Built in London, rooted in Lagos
-              <LondonClock prefix=" · " />
+              <span>Built in London, rooted in Lagos</span>
+              <LondonClock />
             </p>
           </div>
 

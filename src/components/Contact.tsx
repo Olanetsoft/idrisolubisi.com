@@ -55,12 +55,7 @@ export function Contact() {
             </a>
           </div>
           <div className="contact-side">
-            <p className="contact-email">
-              <a className="email" href={`mailto:${site.email}`} translate="no">
-                {site.email}
-              </a>
-              <CopyButton value={site.email} label="Copy email address" />
-            </p>
+            <p className="contact-side-label">Elsewhere</p>
             <ul className="socials" aria-label="Elsewhere">
               {SOCIALS.map((link) => (
                 <li key={link.label}>

@@ -94,6 +94,13 @@ export default function SwoopAgentCaseStudy() {
               </div>
             ))}
           </dl>
+          <nav className="case-jump" aria-label="Jump to section">
+            {TOC_ITEMS.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </header>
         <section className="case-section" aria-labelledby="case-what">
           <h2 id="case-what">What it did</h2>

@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 
+/** Three flagship cards to a row on desktop; full width on phones so diagrams stay crisp. */
+const FEATURE_CARD_SIZES = "(max-width: 759px) calc(100vw - 32px), (max-width: 1023px) 30vw, 350px";
+
 /** Three cards to a row in the 1080px page column; on phones one row each, the picture 112px wide. */
 const CARD_SIZES = "(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px";
 
@@ -62,7 +65,9 @@ export function WorkCard({
           alt={href ? "" : alt}
           width={1280}
           height={800}
-          sizes={size === "sm" ? SMALL_CARD_SIZES : CARD_SIZES}
+          sizes={
+            size === "sm" ? SMALL_CARD_SIZES : size === "feature" ? FEATURE_CARD_SIZES : CARD_SIZES
+          }
           loading={eager ? "eager" : undefined}
         />
         {tag && (
@@ -77,6 +82,11 @@ export function WorkCard({
         </h4>
         {srExtra && <span className="sr-only">, {srExtra}. </span>}
         <span className="work-line">{line}</span>
+        {tag && (
+          <span className="work-badge-inline" aria-hidden="true">
+            {tag}
+          </span>
+        )}
       </div>
     </>
   );
