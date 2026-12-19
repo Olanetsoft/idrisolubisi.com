@@ -70,7 +70,16 @@ export default function AgentLookoutCaseStudy() {
           {agentLookout.facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+              <dd>
+                {f.href ? (
+                  <a href={f.href}>
+                    {f.value}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                ) : (
+                  f.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>
@@ -88,7 +97,16 @@ export default function AgentLookoutCaseStudy() {
             {agentLookout.facts.map((f) => (
               <div key={f.label}>
                 <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
+                <dd>
+                  {f.href ? (
+                    <a href={f.href}>
+                      {f.value}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -140,6 +158,7 @@ export default function AgentLookoutCaseStudy() {
             <a href={agentLookout.links.site}>Live site</a>
             <a href={agentLookout.links.github}>GitHub repository</a>
             <a href={agentLookout.links.npm}>npm package</a>
+            <a href={agentLookout.links.npmStats}>npm download stats</a>
           </p>
           <div className="case-foot-actions">
             <Link className="btn btn--primary" href="/#contact-form">

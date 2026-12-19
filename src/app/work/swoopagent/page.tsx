@@ -124,7 +124,9 @@ export default function SwoopAgentCaseStudy() {
           </div>
         </section>
         <footer className="case-foot">
-          <p>Built in February 2026. The repo is private.</p>
+          <p>
+            Close to 100 users traded real funds; paused since February 2026. The repo is private.
+          </p>
           <div className="case-foot-actions">
             <a className="btn btn--primary" href={site.bookingUrl}>
               Book a 30-min call

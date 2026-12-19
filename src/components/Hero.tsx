@@ -1,17 +1,9 @@
 import Image from "next/image";
-import { hero, slowSteps } from "@/data/hero";
-import { projects } from "@/data/projects";
+import { hero } from "@/data/hero";
 import { site } from "@/data/site";
 import { BrandWordmark } from "./BrandMark";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { RichText } from "./RichText";
-import { SlowStep } from "./SlowStep";
-
-/** Only what the game shows, so the client code does not pull in the whole of projects.ts. */
-const steps = slowSteps.map(({ key, step }) => {
-  const { name, tagline } = projects.find((project) => project.key === key)!;
-  return { key, step, name, line: tagline };
-});
 
 export function Hero() {
   return (
@@ -39,26 +31,7 @@ export function Hero() {
           </figure>
           <div className="hero-pitch">
             <p className="pitch">
-              <RichText
-                text={hero.intro}
-                wrapMark={(mark) => (
-                  <a
-                    className="slow-step-door"
-                    href="#work"
-                    role="button"
-                    aria-haspopup="dialog"
-                    aria-describedby="slow-step-trigger-hint"
-                    data-slow-step
-                    data-hint="to play"
-                  >
-                    {mark}
-                  </a>
-                )}
-              />
-              <span id="slow-step-trigger-hint" className="sr-only">
-                {" "}
-                Opens an interactive bottleneck demo.
-              </span>
+              <RichText text={hero.intro} />
             </p>
           </div>
           <div className="actions">
@@ -74,7 +47,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <SlowStep steps={steps} />
     </section>
   );
 }

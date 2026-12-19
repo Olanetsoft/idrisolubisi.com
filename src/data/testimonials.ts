@@ -1,6 +1,6 @@
 /**
  * Recommendations from people who worked or studied with him, taken from his
- * public LinkedIn recommendations, newest first. Each quote is whole
+ * public LinkedIn recommendations, direct managers first. Each quote is whole
  * sentences, word for word: to shorten one, pick other sentences, never edit
  * a word. `relation` is LinkedIn's own wording; `date` is when it was
  * written, for /llms-full.txt only.
@@ -12,13 +12,6 @@ export const testimonials: {
   date: string;
   quote: string;
 }[] = [
-  {
-    name: "Tobi Akinpelu",
-    href: "https://www.linkedin.com/in/tobiakinpelu/",
-    relation: "Studied with Idris",
-    date: "2025-07",
-    quote: "Idris speaks with quiet confidence. Their posts don’t shout, but they always land.",
-  },
   {
     name: "Sylvester Amanyi",
     href: "https://www.linkedin.com/in/maisonarmani/",
@@ -42,5 +35,12 @@ export const testimonials: {
     date: "2021-03",
     quote:
       "Olubisi Idris Ayinde is a hands-on Software Developer, he has excellent analytical, communication and design skills. He loves to write clean and scalable code.",
+  },
+  {
+    name: "Tobi Akinpelu",
+    href: "https://www.linkedin.com/in/tobiakinpelu/",
+    relation: "Studied with Idris",
+    date: "2025-07",
+    quote: "Idris speaks with quiet confidence. Their posts don’t shout, but they always land.",
   },
 ];
