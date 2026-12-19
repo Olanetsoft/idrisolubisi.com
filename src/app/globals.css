@@ -1403,7 +1403,7 @@ a.three-door:active {
       --verb: "Click ";
     }
   }
-  @media (min-width: 760px), (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
     .portrait::after {
       content: none;
     }
@@ -1874,9 +1874,15 @@ html:has(.slow-step[open]) {
 
 /* The ring sits inside the box (padding plus border), so it lines up with
    the right edge of everything else instead of sticking out past it. */
+.portrait {
+  position: relative;
+  z-index: 2;
+  touch-action: pan-y pinch-zoom;
+}
 .portrait img {
   width: calc(var(--cell) * 5);
   height: calc(var(--cell) * 5);
+  aspect-ratio: 1 / 1;
   padding: 6px;
   border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--line));
   border-radius: 50%;
@@ -1886,10 +1892,81 @@ html:has(.slow-step[open]) {
   object-fit: cover;
   object-position: 50% 15%;
 }
+@media (min-width: 1180px) {
+  .portrait img {
+    width: calc(var(--cell) * 4);
+    height: calc(var(--cell) * 4);
+  }
+}
 [data-theme="light"] .portrait img {
   background: #ffffff;
   box-shadow: 0 18px 40px -24px rgb(1 63 233 / 0.28);
   filter: none;
+}
+/* The loose wheel (src/lib/portrait-roll.ts): works across desktop and mobile. */
+.hero-id {
+  position: relative;
+}
+.portrait[data-loose] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.portrait[data-loose] img {
+  transition: border-color var(--dur-1);
+}
+.portrait[data-held] img {
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  .portrait[data-loose] {
+    cursor: grab;
+  }
+  .portrait[data-held] {
+    cursor: grabbing;
+  }
+}
+.name-clone {
+  position: absolute;
+  inset: 0;
+  font-weight: 600;
+  pointer-events: none;
+}
+.name-clone span {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 50% 88%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait img {
+    animation: portrait-knock 1500ms 1080ms 1;
+  }
+  @keyframes portrait-knock {
+    0% {
+      rotate: 0deg;
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1);
+    }
+    15% {
+      rotate: 5deg;
+      translate: 5.6px 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    45% {
+      rotate: -2.2deg;
+      translate: -2.5px 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    73% {
+      rotate: 0.8deg;
+      translate: 0.9px 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    100% {
+      rotate: 0deg;
+      translate: 0 0;
+    }
+  }
 }
 
 /* Calls to action: one call and the CV. Email and profiles live in Contact
@@ -1938,79 +2015,6 @@ html:has(.slow-step[open]) {
     width: clamp(112px, 36cqi, 168px);
     height: clamp(112px, 36cqi, 168px);
     padding: 4px;
-  }
-  /* The loose wheel (src/lib/portrait-roll.ts). Vertical swipes on the photo
-     stay with the page. While the wheel is over the name, a clone of it stands
-     in, one span per letter, so the letters can ride the rim. */
-  .hero-id {
-    position: relative;
-  }
-  .portrait {
-    touch-action: pan-y pinch-zoom;
-  }
-  .portrait[data-loose] {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-  }
-  .portrait[data-loose] img {
-    transition: border-color var(--dur-1);
-  }
-  .portrait[data-held] img {
-    border-color: var(--accent);
-  }
-  @media (hover: hover) {
-    .portrait[data-loose] {
-      cursor: grab;
-    }
-    .portrait[data-held] {
-      cursor: grabbing;
-    }
-  }
-  .name-clone {
-    position: absolute;
-    inset: 0;
-    font-weight: 600;
-    pointer-events: none;
-  }
-  .name-clone span {
-    position: absolute;
-    white-space: pre;
-    transform-origin: 50% 88%;
-  }
-  /* The ring that leaves the live dot knocks the photo as it arrives: a small
-     roll and a rock, which says it is loose without a word. `rotate` and
-     `translate` add to the transforms the wheel writes, so they cannot fight. */
-  @media (prefers-reduced-motion: no-preference) {
-    .portrait img {
-      animation: portrait-knock 1500ms 1080ms 1;
-    }
-    @keyframes portrait-knock {
-      0% {
-        rotate: 0deg;
-        translate: 0 0;
-        animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1);
-      }
-      15% {
-        rotate: 5deg;
-        translate: 5.6px 0;
-        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-      }
-      45% {
-        rotate: -2.2deg;
-        translate: -2.5px 0;
-        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-      }
-      73% {
-        rotate: 0.8deg;
-        translate: 0.9px 0;
-        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-      }
-      100% {
-        rotate: 0deg;
-        translate: 0 0;
-      }
-    }
   }
 }
 /* Phones: the call and the CV share one row, the call taking the room. */

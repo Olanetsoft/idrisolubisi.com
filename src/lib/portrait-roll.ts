@@ -270,10 +270,11 @@ export function startPortraitRoll(hero: HTMLElement): () => void {
       v = recent.length > 1 ? ((b.x - a.x) / Math.max(8, b.t - a.t)) * 1000 : 0;
       v = Math.max(-MAX_FLICK, Math.min(MAX_FLICK, v));
     } else if (quick) {
-      // A thumb drifts a little on a tap, which is still a tap. A tap pushes
-      // the wheel away from the finger; dead centre, towards the name.
+      // A thumb drifts a little on a tap, which is still a tap. A tap or click
+      // pushes the wheel away from the pointer; dead centre, towards the name.
       const off = e.clientX - fig.getBoundingClientRect().left - R;
-      const kick = Math.min(560, (home - R - nameEnd + 16) * 8.4); // just reaches the last letter
+      const maxKick = Math.max(560, Math.min(1050, R * 6.2));
+      const kick = Math.min(maxKick, Math.max(360, (home - R - nameEnd + 16) * 8.4));
       v = (Math.abs(dx) > 2 ? Math.sign(dx) : off < -R * 0.35 ? 1 : -1) * kick;
     }
   };
