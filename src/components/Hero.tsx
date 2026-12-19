@@ -14,15 +14,6 @@ const steps = slowSteps.map(({ key, step }) => {
   return { key, step, name, line: tagline };
 });
 
-const CREDIBILITY = [
-  "Midnight",
-  "Axelar",
-  "Web3 Afrika",
-  "freeCodeCamp",
-  "Devcon",
-  "ETHCC",
-] as const;
-
 export function Hero() {
   return (
     <section className="hero" id="about" aria-labelledby="hero-title">
@@ -79,14 +70,6 @@ export function Hero() {
             <a className="btn" href={site.resumeUrl}>
               CV (PDF)
             </a>
-          </div>
-          <div className="hero-cred" aria-label="Built with and featured at">
-            <span className="hero-cred-label">Built with &amp; featured at</span>
-            <ul className="hero-cred-list" translate="no">
-              {CREDIBILITY.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

@@ -1011,8 +1011,7 @@ figure {
     "status status"
     "id portrait"
     "pitch portrait"
-    "actions actions"
-    "cred cred";
+    "actions actions";
   column-gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
@@ -1041,32 +1040,6 @@ figure {
 .hero-grid > .actions {
   grid-area: actions;
   margin-top: 2.5rem;
-}
-.hero-cred {
-  grid-area: cred;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  margin-top: 2.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-.hero-cred-label {
-  font: 400 var(--fs-meta)/1.4 var(--font-mono-stack);
-  color: var(--text-3);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-.hero-cred-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 1.5rem;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--text-2);
-  letter-spacing: -0.01em;
 }
 .london-time {
   font-variant-numeric: tabular-nums;
@@ -1929,19 +1902,9 @@ html:has(.slow-step[open]) {
       "status status"
       "id portrait"
       "pitch pitch"
-      "actions actions"
-      "cred cred";
+      "actions actions";
     column-gap: 1rem;
     align-items: center;
-  }
-  .hero-cred {
-    margin-top: 1.75rem;
-    padding-top: 1rem;
-    gap: 0.45rem 1rem;
-  }
-  .hero-cred-list {
-    gap: 0.3rem 1.125rem;
-    font-size: var(--fs-chrome);
   }
   .portrait img {
     width: clamp(112px, 36cqi, 168px);
@@ -4223,19 +4186,23 @@ html:has(.video-dialog[open]) body {
 /* ---------- footer ---------- */
 
 .site-footer {
-  padding-block: clamp(3rem, 7vw, 5.5rem) 2.5rem;
+  padding-block: clamp(3.5rem, 8vw, 5.5rem) 2.5rem;
   font-size: var(--fs-small);
   color: var(--text-3);
 }
-.footer-brand {
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto;
+  gap: 2.5rem 4rem;
+  align-items: start;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+.footer-identity {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-bottom: 1.75rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 .footer-wordmark-link {
   display: inline-flex;
@@ -4245,7 +4212,7 @@ html:has(.video-dialog[open]) body {
 }
 .footer-wordmark {
   display: block;
-  width: clamp(148px, 24vw, 184px);
+  width: clamp(148px, 22vw, 178px);
   height: auto;
 }
 .footer-tagline {
@@ -4253,55 +4220,89 @@ html:has(.video-dialog[open]) body {
   font-weight: 500;
   color: var(--text-2);
 }
-.footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  margin-bottom: 1.5rem;
+.footer-origin {
+  font: 400 var(--fs-meta)/1.5 var(--font-mono-stack);
+  color: var(--text-3);
 }
-.footer-nav,
-.footer-handles {
+.footer-columns {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 2rem 3.5rem;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.footer-heading {
+  font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.35rem 2rem;
+}
+.footer-links,
+.footer-handles {
+  display: grid;
+  gap: 0.35rem;
 }
 .footer-nav a,
+.footer-links a,
 .footer-handles a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 28px;
   color: var(--text-2);
   text-decoration: none;
+  transition: color var(--dur-1);
 }
 .footer-nav a:hover,
+.footer-links a:hover,
 .footer-handles a:hover {
   color: var(--text);
 }
-.footer-handles a {
-  font: 400 var(--fs-meta)/1 var(--font-mono-stack);
-  letter-spacing: 0.02em;
-}
 /* The Contact box already links these, so the home page leaves them out. */
-body:has(.contact-box) .footer-handles {
+body:has(.contact-box) .footer-col--handles {
   display: none;
-}
-.footer-copy {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-}
-.footer-origin {
-  color: var(--text-2);
 }
 .footer-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.footer-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+}
+.footer-updated {
+  color: var(--text-3);
+}
+.footer-top-link a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+.footer-top-link a:hover {
+  color: var(--text);
+}
+@media (max-width: 759px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .footer-columns {
+    gap: 1.75rem 2.75rem;
+  }
 }
 
 /* The footer flower: a bud until the footer is in view, then it opens petal
@@ -4582,6 +4583,7 @@ body:has(.contact-box) .footer-handles {
     margin-block: -0.875rem;
   }
   .footer-nav a,
+  .footer-links a,
   .footer-handles a {
     min-height: 44px;
   }
