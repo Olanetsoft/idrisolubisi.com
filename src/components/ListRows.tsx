@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 import type { FeaturedVideo } from "@/data/videos";
+import { PressLogo } from "./OutletLogo";
 
 /**
  * The rows of the long lists on the home page. Nothing here needs the browser:
@@ -280,7 +281,14 @@ type PressProps = { by: string; title: string; href?: string };
 export function PressCard({ by, title, href }: PressProps) {
   return (
     <li className="press-card">
-      <p className="press-outlet">{by}</p>
+      <div className="press-card-head">
+        <PressLogo outlet={by} />
+        {href && (
+          <span className="press-card-arrow" aria-hidden="true">
+            ↗
+          </span>
+        )}
+      </div>
       <h4 className="press-headline">
         <PressTitle title={title} href={href} />
       </h4>
