@@ -54,11 +54,11 @@ async function loadPortraitDataUrl(): Promise<string> {
 
 const C = COLORS.dark;
 
-const STATS = [
+const STATS: readonly { value: string; label?: string }[] = [
   { value: "10,000+", label: "MCP downloads" },
   { value: "10M+", label: "tutorial reads" },
-  { value: "15,000+", label: "Web3 Afrika" },
-] as const;
+  { value: "Web3 Afrika" },
+];
 
 export default async function OpenGraphImage() {
   const [portraitSrc, ...loadedFonts] = await Promise.all([
@@ -169,7 +169,7 @@ export default async function OpenGraphImage() {
         >
           {STATS.map((item) => (
             <div
-              key={item.label}
+              key={item.value}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -182,7 +182,7 @@ export default async function OpenGraphImage() {
               }}
             >
               <span style={{ color: "#ffffff", fontWeight: 600 }}>{item.value}</span>
-              <span style={{ color: C.text2, fontWeight: 400 }}>{item.label}</span>
+              {item.label && <span style={{ color: C.text2, fontWeight: 400 }}>{item.label}</span>}
             </div>
           ))}
         </div>
