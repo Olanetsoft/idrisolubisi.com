@@ -18,7 +18,7 @@ export function Hero() {
             </h1>
             {hero.headline && <p className="headline">{hero.headline}</p>}
           </div>
-          <figure className="portrait" data-hint="Flick me">
+          <figure className="portrait">
             <Image
               src="/images/idris-portrait.jpg"
               alt="Idris Olubisi"
@@ -28,6 +28,23 @@ export function Hero() {
               fetchPriority="high"
               sizes="(max-width: 759px) 168px, (max-width: 1023px) 235px, 340px"
             />
+            <span className="portrait-cue" aria-hidden="true">
+              <svg viewBox="0 0 46 28" width="40" height="24" fill="none" focusable="false">
+                <path
+                  d="M40 16C30 24 16 24 6 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M14.5 10.5L6 12L8.5 20"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           </figure>
           <div className="hero-pitch">
             <p className="pitch">
