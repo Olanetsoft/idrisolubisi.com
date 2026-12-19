@@ -27,7 +27,7 @@ export function Experience() {
           <p className="lede">Seven years, backend to developer relations.</p>
         </div>
         <ol className="xp-list">
-          {experience.map((r) => (
+          {experience.map((r, i) => (
             <RoleRow
               key={`${r.company}-${r.period}`}
               title={r.title}
@@ -35,6 +35,7 @@ export function Experience() {
               years={years(r.period)}
               points={r.points}
               url={r.url}
+              defaultOpen={i === 0}
             />
           ))}
         </ol>

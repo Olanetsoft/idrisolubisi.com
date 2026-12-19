@@ -2639,7 +2639,7 @@ main {
   overflow: hidden;
   background: var(--raised);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 12px;
 }
 
 .video-thumb img {
@@ -3093,12 +3093,19 @@ html:has(.video-dialog[open]) body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.125rem;
   width: 100%;
-  padding: 1rem 1.125rem 1.125rem;
+  padding: 1.25rem 1.35rem 1.35rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(244 247 252 / 0.042), rgb(244 247 252 / 0.014));
+  box-shadow: inset 0 1px 0 var(--surface-hi);
+}
+[data-theme="light"] .quote-card {
   background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(1 20 74 / 0.05),
+    0 8px 24px -16px rgb(1 20 74 / 0.1);
 }
 .quote-text {
   margin: 0;
@@ -3467,11 +3474,20 @@ html:has(.video-dialog[open]) body {
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  padding: 1rem 1.125rem 1.125rem;
+  padding: 1.25rem 1.35rem 1.35rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(244 247 252 / 0.042), rgb(244 247 252 / 0.014));
+  box-shadow: inset 0 1px 0 var(--surface-hi);
+  transition:
+    border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+[data-theme="light"] .press-card {
   background: var(--surface);
-  transition: border-color var(--dur-2) var(--ease);
+  box-shadow:
+    0 1px 2px rgb(1 20 74 / 0.05),
+    0 8px 24px -16px rgb(1 20 74 / 0.1);
 }
 .press-outlet {
   font-size: var(--fs-sub);
@@ -3498,11 +3514,12 @@ html:has(.video-dialog[open]) body {
   }
 }
 .press-card .card-link::after {
-  border-radius: var(--radius);
+  border-radius: 14px;
 }
 @media (hover: hover) {
   .press-card:has(.card-link):hover {
-    border-color: var(--line-strong);
+    border-color: color-mix(in oklab, var(--accent) 42%, var(--line-strong));
+    transform: translateY(-2px);
   }
   .press-card:hover .card-link {
     background-size: 100% 1px;

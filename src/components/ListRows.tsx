@@ -134,12 +134,14 @@ export function RoleRow({
   years,
   points,
   url,
+  defaultOpen,
 }: {
   title: string;
   company: string;
   years: string;
   points?: string[];
   url?: string;
+  defaultOpen?: boolean;
 }) {
   if (!points?.length) {
     return (
@@ -162,7 +164,7 @@ export function RoleRow({
   }
   return (
     <li className="xp-item">
-      <details className="xp-details">
+      <details className="xp-details" open={defaultOpen}>
         <summary className="xp-row xp-summary">
           <span className="xp-title">{title}</span>
           <span className="xp-where">

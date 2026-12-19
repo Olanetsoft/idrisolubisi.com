@@ -96,8 +96,9 @@ export const projects: Project[] = [
     badge: "1,100+ downloads / wk 1",
     stack: ["TypeScript", "React", "Vite", "Node.js", "Electron", "MCP"],
     links: [
-      { label: "GitHub", url: "https://github.com/Olanetsoft/agent-lookout" },
+      { label: "Case study", url: "/work/agent-lookout" },
       { label: "Site", url: "https://agent-lookout.vercel.app" },
+      { label: "GitHub", url: "https://github.com/Olanetsoft/agent-lookout" },
       { label: "npm", url: "https://www.npmjs.com/package/agent-lookout" },
     ],
     githubRepo: "Olanetsoft/agent-lookout",
