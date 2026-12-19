@@ -55,7 +55,7 @@ async function loadPortraitDataUrl(): Promise<string> {
 const C = COLORS.dark;
 
 const STATS: readonly { value: string; label?: string }[] = [
-  { value: "10,000+", label: "MCP downloads" },
+  { value: "UK Global Talent" },
   { value: "10M+", label: "tutorial reads" },
   { value: "Web3 Afrika" },
 ];
