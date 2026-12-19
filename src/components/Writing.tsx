@@ -6,6 +6,7 @@ import { blogPosts } from "@/lib/generated";
 import { ArticleRow } from "./ListRows";
 import { LooseLeafDoor } from "./LooseLeafDoor";
 import { MoreToggle } from "./MoreToggle";
+import { WritingOutletBadge } from "./OutletLogo";
 import { SectionLabel } from "./SectionLabel";
 
 const FEATURED_COUNT = 3;
@@ -33,7 +34,9 @@ export function Writing() {
         <ul className="writing-featured" aria-label="Featured articles">
           {featured.map((a) => (
             <li key={a.href} className="writing-card">
-              <p className="writing-card-outlet">{a.outlet}</p>
+              <p className="writing-card-outlet">
+                <WritingOutletBadge outlet={a.outlet} />
+              </p>
               <h3 className="writing-card-title">
                 <a className="card-link" href={a.href}>
                   {a.title}
