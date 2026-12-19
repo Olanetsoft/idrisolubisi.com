@@ -6,7 +6,6 @@ import { BrandWordmark } from "./BrandMark";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { RichText } from "./RichText";
 import { SlowStep } from "./SlowStep";
-import { StatusLine } from "./StatusLine";
 
 /** Only what the game shows, so the client code does not pull in the whole of projects.ts. */
 const steps = slowSteps.map(({ key, step }) => {
@@ -20,7 +19,6 @@ export function Hero() {
       <div className="container hero-inner">
         <HeroBackdrop />
         <div className="hero-grid">
-          <StatusLine />
           <div className="hero-id">
             <h1 id="hero-title" className="hero-title" translate="no">
               <BrandWordmark className="hero-wordmark" />
@@ -64,8 +62,11 @@ export function Hero() {
             </p>
           </div>
           <div className="actions">
-            <a className="btn btn--primary" href={site.bookingUrl}>
-              Book a 30-min call
+            <a className="btn btn--primary" href="#contact-form">
+              <span>Send a message</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
             </a>
             <a className="btn" href={site.resumeUrl}>
               CV (PDF)

@@ -28,8 +28,13 @@ export function VideoRow({ video, extra }: { video: FeaturedVideo; extra?: boole
             alt=""
             width={480}
             height={360}
-            sizes="(max-width: 759px) 112px, (max-width: 1023px) 30vw, 310px"
+            sizes="(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px"
           />
+          <span className="video-play" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+              <path d="M4.5 3.1v9.8L12.7 8 4.5 3.1Z" />
+            </svg>
+          </span>
         </span>
         <span className="video-text">
           <span className="video-title">{title}</span>

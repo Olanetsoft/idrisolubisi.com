@@ -264,41 +264,75 @@ figure {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 1.125rem;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.35rem;
   border: 1px solid var(--border-control);
-  border-radius: var(--radius);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--surface-hi);
   color: var(--text);
   text-decoration: none;
   font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: -0.005em;
   white-space: nowrap;
+  cursor: pointer;
   transition:
-    border-color var(--dur-1),
-    background-color var(--dur-1);
+    border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-2) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+.btn-arrow {
+  display: inline-block;
+  transition: transform var(--dur-1) var(--ease);
 }
 .btn--primary {
   background: var(--brand-blue);
   color: #ffffff;
-  border-color: var(--brand-blue);
+  border-color: rgb(98 179 238 / 0.35);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 12px 28px -12px rgb(1 63 233 / 0.72);
   font-weight: 600;
+}
+.btn--secondary {
+  background: var(--raised);
+  border-color: var(--border-control);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 @media (hover: hover) {
   .btn:hover {
     border-color: var(--accent);
+    background: var(--raised);
+    transform: translateY(-1px);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
   }
   .btn--primary:hover {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 14px 32px -12px rgb(98 179 238 / 0.55);
   }
   [data-theme="light"] .btn--primary:hover {
     background: var(--brand-blue-hover);
     border-color: var(--brand-blue-hover);
     color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 14px 30px -12px rgb(1 63 233 / 0.5);
   }
 }
 .btn:active {
+  transform: translateY(0);
   background: var(--raised);
 }
 .btn--primary:active {
@@ -431,9 +465,10 @@ figure {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
-  padding: 0 0.75rem;
+  padding: 0 0.9rem;
   border: 1px solid var(--border-control);
-  border-radius: var(--radius);
+  border-radius: 999px;
+  background: var(--surface);
   font-size: var(--fs-chrome);
   font-weight: 600;
   text-decoration: none;
@@ -638,7 +673,8 @@ figure {
 /* On the home page the name in the header appears once the hero name has
    scrolled away, and a hairline appears once the page moves. No JS. */
 @supports (animation-timeline: scroll()) {
-  body:has(.hero) .brand {
+  body:has(.hero) .brand,
+  body:has(.hero) .header-live {
     animation: brand-in linear both;
     animation-timeline: scroll(root);
     animation-range: 140px 240px;
@@ -661,17 +697,7 @@ figure {
 @supports (timeline-scope: --a) and (animation-timeline: view()) {
   body:has(.hero) {
     timeline-scope:
-      --status, --sec-work, --sec-talks, --sec-experience, --sec-writing, --sec-recognition,
-      --sec-contact;
-  }
-  .hero .status-label {
-    view-timeline: --status block;
-    view-timeline-inset: var(--header-h) 0;
-  }
-  body:has(.hero) .header-live {
-    animation: dock linear both;
-    animation-timeline: --status;
-    animation-range: exit 10px exit calc(10px + var(--header-h) / 2);
+      --sec-work, --sec-talks, --sec-experience, --sec-writing, --sec-recognition, --sec-contact;
   }
 
   #work {
@@ -1008,23 +1034,19 @@ figure {
   /* The photo is five grid cells wide, so its edges sit on the grid lines. */
   grid-template-columns: minmax(0, 1fr) calc(var(--cell) * 5);
   grid-template-areas:
-    "status status"
     "id portrait"
     "pitch portrait"
     "actions actions";
   column-gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
-.hero-grid > .status-label {
-  grid-area: status;
-}
 .hero-id {
   grid-area: id;
-  margin-top: 1.25rem;
+  margin-top: 0.25rem;
 }
 .portrait {
   grid-area: portrait;
-  margin-top: 1.25rem;
+  margin-top: 0.25rem;
 }
 .hero-pitch {
   grid-area: pitch;
@@ -1857,10 +1879,18 @@ html:has(.slow-step[open]) {
   width: calc(var(--cell) * 5);
   height: calc(var(--cell) * 5);
   padding: 6px;
-  border: 1px solid color-mix(in oklab, var(--accent) 32%, var(--line));
+  border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--line));
   border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgb(1 63 233 / 0.24), rgb(11 16 25 / 0.9));
+  box-shadow: 0 0 54px -16px rgb(1 63 233 / 0.55);
+  filter: brightness(0.93) contrast(1.04);
   object-fit: cover;
   object-position: 50% 15%;
+}
+[data-theme="light"] .portrait img {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -24px rgb(1 63 233 / 0.28);
+  filter: none;
 }
 
 /* Calls to action: one call and the CV. Email and profiles live in Contact
@@ -1899,7 +1929,6 @@ html:has(.slow-step[open]) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "status status"
       "id portrait"
       "pitch pitch"
       "actions actions";
@@ -2552,6 +2581,7 @@ main {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--raised);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
@@ -2559,8 +2589,46 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Crops YouTube's letterbox edge; scale does not animate or fight transform. */
-  scale: 1.01;
+  /* Crops YouTube's 4:3 letterbox edges cleanly; scale does not fight hover transform. */
+  scale: 1.04;
+}
+.video-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.72);
+  border: 1px solid rgb(244 247 252 / 0.28);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+@media (hover: hover) {
+  .video-link:hover .video-play {
+    background: var(--brand-blue);
+    border-color: var(--accent);
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 759px) {
+  .video-play {
+    right: 6px;
+    bottom: 6px;
+    width: 24px;
+    height: 24px;
+  }
+  .video-play svg {
+    width: 9px;
+    height: 9px;
+  }
 }
 .video-text {
   display: grid;
@@ -3409,12 +3477,100 @@ html:has(.video-dialog[open]) body {
   }
 }
 
+/* ---------- writing ---------- */
+
+.writing-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--box-gap);
+  margin-bottom: 1.75rem;
+}
+.writing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--surface-hi);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+.writing-card-outlet {
+  font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.writing-card-title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.writing-card-title .card-link {
+  text-decoration: none;
+}
+.writing-card-title .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.writing-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+  font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+  color: var(--text-3);
+}
+.writing-card-arrow {
+  color: var(--text-2);
+  transition:
+    transform var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+@media (hover: hover) {
+  .writing-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+  .writing-card:hover .writing-card-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+}
+.writing-card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 759px) {
+  .writing-featured {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .writing-card {
+    padding: 1rem 1.125rem;
+    gap: 0.875rem;
+  }
+}
+
 /* ---------- contact ---------- */
 
+#contact .status-label {
+  margin-top: 0.875rem;
+}
 .contact-box {
   display: grid;
-  gap: 1.5rem clamp(2rem, 5vw, 4rem);
-  padding-top: 1.5rem;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  padding-top: 1.75rem;
   border-top: 1px solid var(--line);
 }
 .contact-main,
@@ -3422,16 +3578,90 @@ html:has(.video-dialog[open]) body {
   display: grid;
   align-content: start;
   justify-items: start;
+  gap: 1.125rem;
+}
+.contact-form {
+  width: 100%;
+  display: grid;
   gap: 1rem;
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+.form-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.form-field label {
+  font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--border-control);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  transition:
+    border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
+}
+.form-field input {
+  min-height: 46px;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-3);
+}
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.25rem;
+}
+.form-feedback {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.form-feedback--ok {
+  color: var(--live);
+}
+.form-feedback--err {
+  color: var(--accent);
 }
 .contact-side-label {
+  margin-top: 0.25rem;
   font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-3);
 }
 @media (max-width: 759px) {
-  .contact-main .btn--primary {
+  .form-row-two {
+    grid-template-columns: 1fr;
+  }
+  .form-actions .btn--primary,
+  .contact-side .btn--secondary {
     width: 100%;
     min-height: 48px;
   }
@@ -3668,6 +3898,24 @@ html:has(.video-dialog[open]) body {
   margin-top: 0.35rem;
   font-size: var(--fs-small);
   color: var(--text-3);
+}
+.case-figure {
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--well);
+}
+.case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: var(--fs-small);
 }
 .case-jump {
   display: flex;

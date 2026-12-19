@@ -75,6 +75,7 @@ export const projects: Project[] = [
     proof: "10,000+ downloads, 11,900+ agent tool calls",
     stack: ["TypeScript", "MCP", "Hono", "Cloudflare Workers", "Vectorize", "OpenAI API"],
     links: [
+      { label: "Case study", url: "/work/midnight-mcp" },
       { label: "GitHub", url: "https://github.com/Olanetsoft/midnight-mcp" },
       { label: "npm", url: "https://www.npmjs.com/package/midnight-mcp" },
     ],

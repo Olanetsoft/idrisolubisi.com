@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import { BrandLink, MobileMenu, SiteNav } from "./SiteNav";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,9 +19,9 @@ export function SiteHeader() {
         <div className="site-header-actions">
           <ThemeToggle />
           <MobileMenu blogUrl={site.links.blog} />
-          <a className="header-cta" href={site.bookingUrl}>
-            Book a call
-          </a>
+          <Link className="header-cta" href="/#contact-form">
+            Message
+          </Link>
         </div>
       </div>
       <div className="trace" aria-hidden="true">

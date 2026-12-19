@@ -8,8 +8,12 @@ import { LooseLeafDoor } from "./LooseLeafDoor";
 import { MoreToggle } from "./MoreToggle";
 import { SectionLabel } from "./SectionLabel";
 
+const FEATURED_COUNT = 3;
+
 export function Writing() {
   const list = writingList(blogPosts);
+  const featured = list.slice(0, FEATURED_COUNT);
+  const rest = list.slice(FEATURED_COUNT);
   return (
     <section className="section" id="writing" aria-labelledby="writing-title">
       <div className="container">
@@ -26,8 +30,27 @@ export function Writing() {
             ))}
           </p>
         </div>
+        <ul className="writing-featured" aria-label="Featured articles">
+          {featured.map((a) => (
+            <li key={a.href} className="writing-card">
+              <p className="writing-card-outlet">{a.outlet}</p>
+              <h3 className="writing-card-title">
+                <a className="card-link" href={a.href}>
+                  {a.title}
+                </a>
+              </h3>
+              <p className="writing-card-foot">
+                <time dateTime={a.date}>{monthYear(a.date)}</time>
+                <span className="writing-card-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </p>
+              {a.href === MERKLE_POST && <LooseLeafDoor href={a.href} />}
+            </li>
+          ))}
+        </ul>
         <ul className="row-list row-list--dated" id="writing-list">
-          {list.map((a) => (
+          {rest.map((a) => (
             <ArticleRow
               key={a.href}
               date={a.date}
