@@ -1,39 +1,38 @@
 /**
- * The SwoopAgent case study (/work/swoopagent), the one case study on the
- * site. Every fact is from the private repo (checked on 30 Oct 2026) or the
- * owner. Past tense: it was built in February 2026 and is not running.
- * Owner's rules for this page: name Claude and OpenClaw (no model version),
- * no user count, no trading figures, the V4 lesson without amounts. Never
- * publish wallet, key, auth or endpoint details. No em-dashes.
+ * The SwoopAgent case study (/work/swoopagent).
+ * Every fact is from the private repo, CVs, or the owner. Past tense: built
+ * in February 2026, close to 100 users traded real funds, paused since
+ * February 2026. Never publish wallet, key, auth or endpoint details. No em-dashes.
  */
 
 export const swoopagent = {
   path: "/work/swoopagent",
   title: "SwoopAgent",
   description:
-    "Case study: a Claude trading agent on Base, built solo in February 2026, where the agent could only propose and backend code checked, signed and executed every trade.",
+    "Case study: a Claude trading agent on Base where close to 100 users traded real funds, built solo in February 2026 with backend idempotency, receipt verification, optimistic locking, and an independent safety loop.",
   published: "2026-10-30",
-  lede: "A Claude agent that traded newly launched tokens on Base with real money. I built it alone in under three weeks, around one rule: the agent decides, and plain backend code checks, signs and executes every trade.",
+  lede: "A Claude agent that traded newly launched tokens on Base with real money for close to 100 users before being paused in February 2026. I built it alone in under three weeks around one rule: the agent proposes, and plain backend code checks, signs, and executes every trade.",
   facts: [
     { label: "Role", value: "Sole engineer: backend, agent, dashboard" },
     { label: "Built", value: "February 2026" },
+    { label: "Usage", value: "Close to 100 users trading real funds; paused since February" },
     { label: "Agent", value: "Claude on OpenClaw" },
     { label: "Stack", value: "TypeScript, Next.js, PostgreSQL, Redis, Docker, 0x on Base" },
   ],
-  what: "The agent watched new token launches, scored each one against a checklist and traded the few that passed, within limits set from a web dashboard where you could also chat with it.",
-  how: "The agent could only propose. A buy went to the backend, which ran its own checks again at execution time, signed the trade, swapped through 0x and waited for the on-chain receipt before it recorded anything. The agent never held a key.",
+  what: "The agent watched new token launches, scored each one against a checklist, and traded the few that passed, within risk limits set from a web dashboard and Telegram where users could also chat with it.",
+  how: "The agent could only propose. A buy went to the backend, which ran its own checks again at execution time, enforced Redis idempotency keys, signed the trade, swapped through 0x, and waited for the on-chain receipt before writing anything to PostgreSQL. The agent never held a key.",
   hard: [
     {
+      title: "Stopping duplicate buys with idempotency",
+      body: "When a retry or overlapping trigger proposed the same token twice before the first trade settled, the agent could queue a duplicate buy. I added Redis idempotency keys and pre-execution duplicate checks in the backend so each buy proposal executed once, writing the trade and open position together in a single database transaction.",
+    },
+    {
+      title: "Eliminating phantom sells with receipt checks and optimistic locking",
+      body: "An exit could be recorded before chain confirmation or fired twice when the 30-second safety loop overlapped with a manual or retry sell, leaving phantom closes. Sells skipped buy limits so exits were never blocked, retried with higher slippage on revert, and counted only after the on-chain receipt confirmed, closing a position only if it was still open via an optimistic-lock mutex in the same database transaction.",
+    },
+    {
       title: "Safety could not depend on the model",
-      body: "A loop in the backend repriced every open position every 30 seconds, enforced stop-losses and staged take-profits, and sold anything whose price had gone stale for 30 minutes, even with the agent down. A daily circuit breaker stopped new buys after a bad day.",
-    },
-    {
-      title: "Exits could not fail quietly",
-      body: "Sells skipped the limits so an exit was never blocked, retried with more slippage when a swap reverted, and counted only once the receipt confirmed. A sale closed a position only if it was still open, in the same database transaction as its trade, so two exits could not both be booked.",
-    },
-    {
-      title: "Lessons became code",
-      body: "Early live buys of tokens whose only pool was on Uniswap V4 went through, but every sale reverted: the swap routers could not reach V4. Instead of trusting the agent to remember, I blocked V4-only pools in the backend, filtered them out of the token feed and added the rule to the agent.",
+      body: "A backend loop repriced every open position every 30 seconds, enforced stop-losses and staged take-profits, and sold anything whose price had gone stale for 30 minutes, even with the agent down. A daily -15% circuit breaker stopped new buys after a bad day while keeping exits open.",
     },
   ],
 };
@@ -60,7 +59,7 @@ export const flowScenarios: { id: string; label: string; steps: FlowStep[] }[] =
       { node: "agent", text: "The agent proposes a buy of a new token that passed its checklist." },
       {
         node: "checks",
-        text: "The backend checks it again: position size, open positions, daily spend, duplicates, contract security, the pool and the circuit breaker.",
+        text: "The backend checks it again: Redis idempotency key, position size, open positions, daily spend, contract security, and the circuit breaker.",
         tone: "pass",
       },
       { node: "swap", text: "It signs the trade and swaps USDC for the token through 0x." },
@@ -72,13 +71,16 @@ export const flowScenarios: { id: string; label: string; steps: FlowStep[] }[] =
     ],
   },
   {
-    id: "v4",
-    label: "A token that can’t be sold",
+    id: "dup",
+    label: "A duplicate buy",
     steps: [
-      { node: "agent", text: "The agent proposes a buy. The token’s only pool is on Uniswap V4." },
+      {
+        node: "agent",
+        text: "A retry proposes the same token a second time before the first trade settles.",
+      },
       {
         node: "checks",
-        text: "Blocked: a V4-only token can be bought but not sold through the swap routers. No money moves.",
+        text: "Blocked: the Redis idempotency key and active-position check catch the duplicate buy. No money moves.",
         tone: "block",
       },
     ],
@@ -96,7 +98,7 @@ export const flowScenarios: { id: string; label: string; steps: FlowStep[] }[] =
       { node: "swap", text: "The second attempt goes through." },
       {
         node: "record",
-        text: "The receipt confirms. The position closes only if it is still open, so it cannot be sold twice.",
+        text: "The receipt confirms on-chain. An optimistic-lock mutex closes the position only if it is still open, preventing phantom or double sells.",
         tone: "pass",
       },
     ],

@@ -14,9 +14,13 @@ export const agentLookout = {
   facts: [
     { label: "Role", value: "Creator and sole maintainer" },
     { label: "Shipped", value: "October 2026" },
-    { label: "Adoption", value: "1,100+ npm downloads in week 1" },
+    {
+      label: "Adoption",
+      value: "1,100+ npm downloads in week 1",
+      href: "https://npm-stat.com/charts.html?package=agent-lookout&from=2026-10-06",
+    },
     { label: "Stack", value: "TypeScript, React, Vite, Node.js, Electron, MCP" },
-  ],
+  ] as readonly { label: string; value: string; href?: string }[],
   problem:
     "Running multiple AI coding agents in parallel across editors and terminals breaks flow: one session silently blocks waiting for a shell approval or a clarifying question while you are looking at another window, burning minutes of idle wait time without alerting you.",
   how: "Agent Lookout watches local Claude Code and Codex sessions on the machine and surfaces them on one clean screen, separating working sessions from sessions waiting on human input and exposing the exact prompt or approval request.",
@@ -39,5 +43,6 @@ export const agentLookout = {
     site: "https://agent-lookout.vercel.app",
     github: "https://github.com/Olanetsoft/agent-lookout",
     npm: "https://www.npmjs.com/package/agent-lookout",
+    npmStats: "https://npm-stat.com/charts.html?package=agent-lookout&from=2026-10-06",
   },
 };

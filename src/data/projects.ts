@@ -59,7 +59,7 @@ export const projects: Project[] = [
     ],
     githubRepo: "Olanetsoft/swoopagent-claw",
     detail:
-      "Built solo in February 2026: 136 commits in 19 days, 165 unit tests. The agent ran on OpenClaw and could only propose; the backend re-checked every buy at execution time, signed it and swapped through 0x on Base. A backend loop repriced every open position every 30 seconds and enforced stop-losses and staged take-profits even with the agent down, and a -15% daily circuit breaker blocked new buys. Sells retried with rising slippage, counted only once the on-chain receipt confirmed, and closed a position only if it was still open, in one transaction with the trade. After tokens whose only pool was on Uniswap V4 could be bought but not sold, V4-only pools were blocked in the backend. Not running today.",
+      "Built solo in February 2026 for close to 100 users trading real funds (paused since February 2026): 136 commits in 19 days, 165 unit tests. The agent ran on OpenClaw and could only propose; the backend re-checked every buy at execution time with Redis idempotency keys to block duplicate buys, signed trades, and swapped through 0x on Base. A backend loop repriced every open position every 30 seconds and enforced stop-losses and staged take-profits even with the agent down, and a -15% daily circuit breaker blocked new buys. Sells retried with rising slippage, counted only after the on-chain receipt confirmed, and closed a position only if still open via an optimistic-lock mutex in the same transaction to eliminate phantom and double sells.",
     tagline: "A Claude trading agent behind a safety layer",
     image: "/images/work/swoopagent-card.jpg",
     imageAlt:
@@ -100,6 +100,10 @@ export const projects: Project[] = [
       { label: "Site", url: "https://agent-lookout.vercel.app" },
       { label: "GitHub", url: "https://github.com/Olanetsoft/agent-lookout" },
       { label: "npm", url: "https://www.npmjs.com/package/agent-lookout" },
+      {
+        label: "npm stats",
+        url: "https://npm-stat.com/charts.html?package=agent-lookout&from=2026-10-06",
+      },
     ],
     githubRepo: "Olanetsoft/agent-lookout",
     command: "npx agent-lookout",

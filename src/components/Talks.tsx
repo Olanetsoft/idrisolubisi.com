@@ -114,7 +114,7 @@ export function Talks() {
         </ul>
         <ul className="videos" id="talk-videos">
           {featuredVideos.map((v, i) => (
-            <VideoRow key={v.id} video={v} extra={i >= VIDEOS_SHOWN || undefined} />
+            <VideoRow key={v.id} video={v} extra={i >= VIDEOS_SHOWN || undefined} eager={i < 3} />
           ))}
         </ul>
         <div className="more-actions">

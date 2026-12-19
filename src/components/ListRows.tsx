@@ -12,7 +12,15 @@ import { PressLogo } from "./OutletLogo";
  * HTML, and the markup is sent once, here, rather than again for every row.
  */
 
-export function VideoRow({ video, extra }: { video: FeaturedVideo; extra?: boolean }) {
+export function VideoRow({
+  video,
+  extra,
+  eager,
+}: {
+  video: FeaturedVideo;
+  extra?: boolean;
+  eager?: boolean;
+}) {
   const { id, start, thumb = "hqdefault", title, kind, context, year } = video;
   return (
     <li className="video" data-extra={extra}>
@@ -29,6 +37,7 @@ export function VideoRow({ video, extra }: { video: FeaturedVideo; extra?: boole
             alt=""
             width={480}
             height={360}
+            loading={eager ? "eager" : undefined}
             sizes="(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px"
           />
           <span className="video-play" aria-hidden="true">
