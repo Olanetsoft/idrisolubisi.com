@@ -55,6 +55,7 @@ async function loadPortraitDataUrl(): Promise<string> {
 const C = COLORS.dark;
 
 const STATS: readonly { value: string; label?: string }[] = [
+  { value: "AI Agents" },
   { value: "UK Global Talent" },
   { value: "10M+", label: "tutorial reads" },
   { value: "Web3 Afrika" },
@@ -163,7 +164,7 @@ export default async function OpenGraphImage() {
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
-            gap: 12,
+            gap: 10,
             marginTop: 6,
           }}
         >
@@ -173,12 +174,13 @@ export default async function OpenGraphImage() {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 8,
-                padding: "10px 16px",
+                gap: 7,
+                padding: "9px 14px",
                 borderRadius: 9999,
                 border: "1px solid rgba(98, 179, 238, 0.28)",
                 backgroundColor: "rgba(12, 16, 24, 0.88)",
-                fontSize: 17,
+                fontSize: 15,
+                whiteSpace: "nowrap",
               }}
             >
               <span style={{ color: "#ffffff", fontWeight: 600 }}>{item.value}</span>
