@@ -1352,77 +1352,119 @@ a.three-door:active {
   overflow: visible;
   transform-origin: 50% 0;
 }
-/* The sign on each of the six playful pieces: one amber dot and a few mono
-   words, Tap or Click by pointer. Out of flow, so it moves and wraps nothing;
-   its words are an attribute, so not page text, and its empty alt leaves each
-   control's name alone. It is part of its piece, so a press on it counts. The
-   two in the first screen paint with the page and never animate. A browser
-   without the alt or the query shows no sign, which costs nothing. Doors wait
-   for ThreeDoorOpener to find WebGL; the flower for its pull to load, which
-   never happens under reduced motion. src/lib/played.ts ends each one. */
+/* Text-free visual cues for interactive pieces:
+   - Hero portrait: a fine curved hand-drawn flick arrow tucked beneath the circle
+     that gently nudges left and eases back, dismissing permanently after first flick.
+   - Smaller toys (3D doors & footer flower): a quiet pulsing sonar ring in accent
+     blue that dismisses permanently once played (src/lib/played.ts).
+   All animations use GPU-composited transform and opacity only. */
+.portrait-cue {
+  display: none;
+}
 @media screen and (scripting: enabled) {
-  .portrait::after,
-  .slow-step-door::before,
-  .bloom.is-sprung::after,
-  [data-webgl] a.three-door::after {
-    content: var(--verb, "") attr(data-hint) / "";
-    position: absolute;
-    padding-left: 12px;
-    background: radial-gradient(circle at 3px, var(--accent) 3px, transparent 3.5px);
-    font: 400 var(--fs-meta) / 18px var(--font-mono-stack);
-    color: var(--text-3);
-    white-space: nowrap;
-  }
-  .slow-step-door,
-  .three-door {
-    --verb: "Tap ";
-  }
   .portrait,
-  .hero-pitch,
   .bloom {
     position: relative;
   }
-  .portrait::after {
-    top: 100%;
+  .portrait-cue {
+    position: absolute;
+    top: calc(100% + 10px);
     left: 50%;
     translate: -50%;
-    margin-top: 3px;
+    display: inline-flex;
+    color: var(--accent);
+    pointer-events: none;
+    animation: flick-nudge 2.4s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+    transition: opacity var(--dur-2) var(--ease);
   }
-  .slow-step-door::before {
-    bottom: calc(100% + 4px);
-    left: 0;
+  .portrait-cue svg {
+    display: block;
+    width: 40px;
+    height: 24px;
   }
-  .bloom::after {
-    bottom: calc(100% - 9px);
-    left: 13px;
+  @media (max-width: 759px) {
+    .portrait-cue {
+      top: calc(100% + 6px);
+    }
+    .portrait-cue svg {
+      width: 30px;
+      height: 18px;
+    }
   }
-  /* Under a door's drawing, or beside it where a hairline runs underneath. */
-  a.three-door::after {
-    top: calc(100% - 3px);
-    right: 0;
+  .portrait[data-held] .portrait-cue,
+  [data-played~="wheel"] .portrait-cue {
+    opacity: 0;
+    animation: none;
+    visibility: hidden;
   }
-  .stage-head a.three-door::after {
-    top: 13px;
-    right: 100%;
+  .bloom.is-sprung::after,
+  [data-webgl] a.three-door::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.25px solid var(--accent);
+    pointer-events: none;
+    animation: cue-beacon 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
   }
-  [data-played~="wheel"] .portrait::after,
-  [data-played~="slow-step"] .slow-step-door::before,
+  [data-webgl] a.three-door::after {
+    top: 4px;
+    right: 2px;
+  }
+  .bloom.is-sprung::after {
+    top: 50%;
+    left: 50%;
+    margin: -4px 0 0 -4px;
+  }
+  @media (hover: hover) {
+    a.three-door:hover::after,
+    .bloom:hover::after {
+      opacity: 0;
+      animation: none;
+    }
+  }
   [data-played~="flower"] .bloom::after,
   [data-played~="flipped-phone"] a[data-three="flipped-phone"]::after,
   [data-played~="loose-leaf"] a[data-three="loose-leaf"]::after,
   [data-played~="strung-years"] a[data-three="strung-years"]::after {
     content: none;
   }
-  @media (pointer: fine) {
-    .slow-step-door,
-    .three-door {
-      --verb: "Click ";
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-cue,
+    .bloom.is-sprung::after,
+    [data-webgl] a.three-door::after {
+      display: none;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .portrait::after {
-      content: none;
-    }
+}
+@keyframes flick-nudge {
+  0%,
+  100% {
+    transform: translateX(4px) rotate(3deg);
+    opacity: 0.45;
+  }
+  45% {
+    transform: translateX(-6px) rotate(-5deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-1px) rotate(-1deg);
+    opacity: 0.78;
+  }
+}
+@keyframes cue-beacon {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 @keyframes three-door-buzz {
