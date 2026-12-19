@@ -3,39 +3,26 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Keeps the hero portrait loose while the viewport is under 760px: the wheel
- * (src/lib/portrait-roll.ts) loads once the page is idle, and a rotation past
- * that width stops it or starts it again. Returns a function that stops it.
+ * Keeps the hero portrait loose across desktop and mobile: the wheel
+ * (src/lib/portrait-roll.ts) loads once the page is idle. Returns a function
+ * that stops it.
  */
 function loosenPortrait(hero: HTMLElement) {
-  const phone = window.matchMedia("(max-width: 759px)");
-  let stop: (() => void) | undefined;
-  const sync = () => {
-    stop?.();
-    stop = undefined;
-    if (!phone.matches) return;
-    let stopRoll: (() => void) | undefined;
-    let cancelled = false;
-    const startRoll = () =>
-      import("@/lib/portrait-roll")
-        .then(({ startPortraitRoll }) => {
-          if (!cancelled) stopRoll = startPortraitRoll(hero);
-        })
-        .catch(() => {});
-    const idle = window.requestIdleCallback?.(startRoll, { timeout: 2000 });
-    const timer = idle === undefined ? window.setTimeout(startRoll, 1200) : undefined;
-    stop = () => {
-      cancelled = true;
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-      window.clearTimeout(timer);
-      stopRoll?.();
-    };
-  };
-  sync();
-  phone.addEventListener("change", sync);
+  let stopRoll: (() => void) | undefined;
+  let cancelled = false;
+  const startRoll = () =>
+    import("@/lib/portrait-roll")
+      .then(({ startPortraitRoll }) => {
+        if (!cancelled) stopRoll = startPortraitRoll(hero);
+      })
+      .catch(() => {});
+  const idle = window.requestIdleCallback?.(startRoll, { timeout: 2000 });
+  const timer = idle === undefined ? window.setTimeout(startRoll, 1200) : undefined;
   return () => {
-    phone.removeEventListener("change", sync);
-    stop?.();
+    cancelled = true;
+    if (idle !== undefined) window.cancelIdleCallback(idle);
+    window.clearTimeout(timer);
+    stopRoll?.();
   };
 }
 
