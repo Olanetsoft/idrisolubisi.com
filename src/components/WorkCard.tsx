@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 
-/** Three flagship cards to a row on desktop; full width on phones so diagrams stay crisp. */
-const FEATURE_CARD_SIZES = "(max-width: 759px) calc(100vw - 32px), (max-width: 1023px) 30vw, 350px";
+/** Three flagship cards to a row on desktop; full width on phones minus container gutters and card frame padding. */
+const FEATURE_CARD_SIZES = "(max-width: 759px) calc(100vw - 52px), (max-width: 1023px) 31vw, 390px";
 
-/** Three cards to a row in the 1080px page column; on phones one row each, the picture 120px wide. */
-const CARD_SIZES = "(max-width: 759px) 120px, (max-width: 1023px) 30vw, 350px";
+/** Three cards to a row on desktop; on phones one compact row each, the picture 120px wide. */
+const CARD_SIZES = "(max-width: 759px) 120px, (max-width: 1023px) 31vw, 390px";
 
 /** Four small cards to a row, two on phones. */
-const SMALL_CARD_SIZES = "(max-width: 759px) 46vw, (max-width: 1023px) 23vw, 260px";
+const SMALL_CARD_SIZES = "(max-width: 759px) 46vw, (max-width: 1023px) 23vw, 290px";
 
 type WorkCardProps = {
   /** Where the whole card goes. Without it the card is still: no light, no tilt (a private repo). */
