@@ -91,7 +91,7 @@ npm run cv          # refresh public/Idris-Olubisi-CV.pdf from Google Doc
 
 - **Typography**: `Abnes` (outlined SVG vectors) strictly for the `IDRIS OLUBISI` wordmark and `ID` mark; `Poppins` for headings and body copy; `IBM Plex Mono` for metadata, labels, and code.
 - **Colour & themes**: Dark by default (`#000000` ground, crisp white ink, `#013FE9` royal blue hero glow and primary CTAs, `#62B3EE` sky blue accents) with a remembered light theme (`#000000` ink on cool white paper with `#013FE9` accents) and circular view-transition switch where supported. Live indicators use green.
-- **Layout & surfaces**: Centred `1080px` container, unified matte cards (`16px` flagship work frames, `14px` featured writing, experience drawers, quote cards, and press cards, `12px` talk thumbnails), subtle film grain, scroll-frosted header with a 6-segment scroll trace, pointer spotlight/tilt on desktop cards, reduced-motion support, and dedicated print styles.
+- **Layout & surfaces**: Centred `1240px` container, unified matte cards (`16px` flagship work frames, `14px` featured writing, experience drawers, quote cards, and press cards, `12px` talk thumbnails), subtle film grain, scroll-frosted header with a 6-segment scroll trace, pointer spotlight/tilt on desktop cards, reduced-motion support, and dedicated print styles.
 - **Interactive details**: WebGL hero grid wake (`src/lib/grid-wake.ts`), three-stage 3D toys (`FlippedPhone`, `LooseLeaf`, `StrungYears`), interactive `SlowStep` hero modal, and spring-stem footer `Bloom`.
 
 ## Deploy

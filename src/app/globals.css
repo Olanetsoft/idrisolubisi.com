@@ -60,8 +60,8 @@
   --fs-chrome: 0.875rem; /* header nav and header call only */
   --fs-meta: 0.8125rem; /* mono labels, dates, card lines */
   --fs-tag: 0.6875rem; /* tags over pictures: the smallest text */
-  --container: 1080px; /* one centred column: every section shares both edges */
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --container: 1240px; /* one centred column: every section shares both edges */
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
   --radius: 6px;
   --box-gap: clamp(0.875rem, 1.6vw, 1.25rem);
   --header-h: 56px;
@@ -1031,7 +1031,7 @@ figure {
 }
 .hero-grid {
   display: grid;
-  /* The photo is five grid cells wide, so its edges sit on the grid lines. */
+  /* The photo aligns to the hero grid lines and stays balanced on wide screens. */
   grid-template-columns: minmax(0, 1fr) calc(var(--cell) * 5);
   grid-template-areas:
     "id portrait"
@@ -1039,6 +1039,11 @@ figure {
     "actions actions";
   column-gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
+}
+@media (min-width: 1180px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) calc(var(--cell) * 4);
+  }
 }
 .hero-id {
   grid-area: id;
@@ -1051,13 +1056,7 @@ figure {
 .hero-pitch {
   grid-area: pitch;
   margin-top: 1.75rem;
-  max-width: 62ch;
-}
-/* Desktop: the intro spreads across the column beside the photo. */
-@media (min-width: 1024px) {
-  .hero-pitch {
-    max-width: none;
-  }
+  max-width: 64ch;
 }
 .hero-grid > .actions {
   grid-area: actions;
