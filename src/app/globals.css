@@ -2199,13 +2199,14 @@ main {
 
 /* Only the picture cards are raised; everything else sits on the page. */
 .work-card {
-  background: var(--surface);
+  background: linear-gradient(180deg, rgb(244 247 252 / 0.048), rgb(244 247 252 / 0.018));
   box-shadow: inset 0 1px 0 var(--surface-hi);
 }
 [data-theme="light"] .work-card {
+  background: var(--surface);
   box-shadow:
-    0 1px 0 rgb(1 20 74 / 0.04),
-    0 1px 3px rgb(1 20 74 / 0.06);
+    0 1px 2px rgb(1 20 74 / 0.05),
+    0 8px 24px -16px rgb(1 20 74 / 0.12);
 }
 
 /* Cards that lean toward the pointer and lift forward (see Spotlight.tsx):
@@ -2350,19 +2351,29 @@ main {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 4px;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 16px;
   color: inherit;
   text-decoration: none;
+}
+.work-card--feature {
+  padding: 12px;
+}
+.work-card--sm {
+  padding: 8px;
+  border-radius: 14px;
 }
 .work-media {
   position: relative;
   display: block;
   aspect-ratio: 16 / 10; /* exact match to the 1280x800 card images, zero bottom crop */
   overflow: hidden;
-  border-radius: calc(var(--radius) - 3px); /* concentric with the card */
+  border-radius: 10px; /* concentric with the 16px card frame */
   background: var(--well);
+}
+.work-card--sm .work-media {
+  border-radius: 8px;
 }
 .work-media img {
   display: block;
@@ -2420,8 +2431,19 @@ main {
   display: grid;
   flex: 1 0 auto;
   align-content: start;
-  gap: 3px;
-  padding: 10px 6px 6px;
+  gap: 5px;
+  padding: 14px 6px 4px;
+}
+.work-card--minimal .work-body {
+  align-content: center;
+  padding: 13px 6px 4px;
+}
+.work-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
 }
 .work-name {
   min-width: 0;
@@ -2430,7 +2452,25 @@ main {
   line-height: 1.35;
 }
 .work-card--feature .work-name {
+  font-size: var(--fs-body);
   line-height: 1.3;
+}
+.work-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  font: 400 var(--fs-tag)/1.3 var(--font-mono-stack);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  transition: color var(--dur-1) var(--ease);
+}
+.work-arrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: transform var(--dur-1) var(--ease);
 }
 .work-name-text {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -2464,12 +2504,21 @@ main {
       transform 600ms var(--ease),
       filter 300ms var(--ease);
   }
+  a.work-card:is(:hover, :focus-visible) {
+    border-color: color-mix(in oklab, var(--accent) 42%, var(--line-strong));
+  }
   a.work-card:is(:hover, :focus-visible) .work-media img {
     filter: none;
-    transform: scale(1.025);
+    transform: scale(1.02);
   }
   a.work-card:hover .work-name-text {
     background-size: 100% 1px;
+  }
+  a.work-card:hover .work-kind {
+    color: var(--accent);
+  }
+  a.work-card:hover .work-arrow {
+    transform: translate(2px, -2px);
   }
 }
 .copy-button {
@@ -2516,30 +2565,40 @@ main {
   .harness {
     row-gap: 1.5rem;
   }
+  .harness .work-card {
+    padding: 10px;
+  }
   .harness .work-body {
-    padding: 12px 8px 8px;
+    padding: 12px 6px 4px;
     gap: 4px;
   }
   .harness .work-name {
     font-size: var(--fs-body);
   }
-  .harness .work-line {
-    font-size: var(--fs-small);
-  }
   .more .work-card {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 12px;
-    align-items: start;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .more .work-media {
+    border-radius: 8px;
   }
   .more .work-media .media-tag {
     display: none;
+  }
+  .more .work-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
   .more .work-badge-inline {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    margin-top: 4px;
+    margin-top: 2px;
     font: 400 var(--fs-tag)/1.25 var(--font-mono-stack);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -2553,13 +2612,11 @@ main {
     background: var(--accent);
   }
   .more .work-body {
-    padding: 4px 4px 4px 0;
-  }
-  .more .work-line {
-    font-size: var(--fs-small);
+    padding: 2px 4px 2px 0;
+    gap: 4px;
   }
   .work-body {
-    padding: 8px 4px 4px;
+    padding: 10px 4px 4px;
   }
 }
 
@@ -3491,14 +3548,20 @@ html:has(.video-dialog[open]) body {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.25rem 1.25rem 1.125rem;
+  padding: 1.4rem 1.4rem 1.2rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgb(244 247 252 / 0.045), rgb(244 247 252 / 0.015));
   box-shadow: inset 0 1px 0 var(--surface-hi);
   transition:
     border-color var(--dur-1) var(--ease),
     transform var(--dur-2) var(--ease);
+}
+[data-theme="light"] .writing-card {
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(1 20 74 / 0.05),
+    0 8px 24px -16px rgb(1 20 74 / 0.1);
 }
 .writing-card-outlet {
   font: 400 var(--fs-meta)/1.3 var(--font-mono-stack);

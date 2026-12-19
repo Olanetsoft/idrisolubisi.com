@@ -5,8 +5,8 @@ import Image from "next/image";
 /** Three flagship cards to a row on desktop; full width on phones so diagrams stay crisp. */
 const FEATURE_CARD_SIZES = "(max-width: 759px) calc(100vw - 32px), (max-width: 1023px) 30vw, 350px";
 
-/** Three cards to a row in the 1080px page column; on phones one row each, the picture 112px wide. */
-const CARD_SIZES = "(max-width: 759px) 112px, (max-width: 1023px) 30vw, 350px";
+/** Three cards to a row in the 1080px page column; on phones one row each, the picture 120px wide. */
+const CARD_SIZES = "(max-width: 759px) 120px, (max-width: 1023px) 30vw, 350px";
 
 /** Four small cards to a row, two on phones. */
 const SMALL_CARD_SIZES = "(max-width: 759px) 46vw, (max-width: 1023px) 23vw, 260px";
@@ -20,21 +20,22 @@ type WorkCardProps = {
   alt?: string;
   /** On the first screen: load at once (the lead harness card; the portrait has the high priority). */
   eager?: boolean;
-  /** A short mono tag on the image: a community role. */
+  /** A short mono tag on the image: a proof metric or community role. */
   tag?: string;
   name: string;
-  line: string;
-  /** Extra words for screen readers, such as where the link goes. */
+  /** Optional short line under the title (used on Community cards; omitted on title-only Project cards). */
+  line?: string;
+  /** Compact mono kind/destination label beside the title (e.g. "Case study", "Live tool", "GitHub"). */
+  kind?: string;
+  /** Extra words for screen readers, such as a summary and destination. */
   srExtra?: string;
   size?: "feature" | "default" | "sm";
 };
 
 /**
- * One card for projects, more builds and community: a 16:10 screenshot,
- * shown 16:9 with its top kept, just inside the raised card, then a name and
- * one line. The whole card is a single link, with nothing
- * interactive inside it. A client component only so that the page's inline
- * data carries its props and not its markup, as in ListRows.tsx.
+ * Gallery-framed card for projects, more builds and community: a generously
+ * padded 16:10 visual frame with concentric corners and a crisp caption bar.
+ * The whole card is a single link.
  */
 export function WorkCard({
   href,
@@ -45,6 +46,7 @@ export function WorkCard({
   tag,
   name,
   line,
+  kind,
   srExtra,
   size = "default",
 }: WorkCardProps) {
@@ -52,11 +54,13 @@ export function WorkCard({
     "work-card",
     size === "feature" && "work-card--feature",
     size === "sm" && "work-card--sm",
+    !line && "work-card--minimal",
     href && "spot",
     href && "tilt",
   ]
     .filter(Boolean)
     .join(" ");
+
   const body = (
     <>
       <span className="work-media">
@@ -77,11 +81,19 @@ export function WorkCard({
         )}
       </span>
       <div className="work-body">
-        <h4 className="work-name">
-          <span className="work-name-text">{name}</span>
-        </h4>
+        <div className="work-head">
+          <h4 className="work-name">
+            <span className="work-name-text">{name}</span>
+          </h4>
+          {(kind || href) && (
+            <span className="work-kind" aria-hidden="true">
+              {kind && <span>{kind}</span>}
+              {href && <span className="work-arrow">↗</span>}
+            </span>
+          )}
+        </div>
         {srExtra && <span className="sr-only">, {srExtra}. </span>}
-        <span className="work-line">{line}</span>
+        {line && <span className="work-line">{line}</span>}
         {tag && (
           <span className="work-badge-inline" aria-hidden="true">
             {tag}
@@ -90,6 +102,7 @@ export function WorkCard({
       </div>
     </>
   );
+
   return href ? (
     <a className={className} href={href} rel={rel}>
       {body}

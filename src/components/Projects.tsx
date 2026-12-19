@@ -18,7 +18,15 @@ const OPENS: Record<string, string> = {
 /** More builds shows one row of cards; a button reveals the rest. */
 const MORE_SHOWN = 3;
 
-/** A project as a card: its picture, name and a few words; the card opens the project. Its numbers live in /llms.txt and /llms-full.txt. */
+/** Clean destination label shown quietly beside the project title. */
+const KIND_LABEL: Record<string, string> = {
+  "Case study": "Case study",
+  Tool: "Live tool",
+  Site: "Live site",
+  GitHub: "Open source",
+};
+
+/** A project as a clean gallery card: generous 16:10 visual frame + title and destination. */
 function ProjectCard({
   project,
   feature,
@@ -35,6 +43,7 @@ function ProjectCard({
   extra?: boolean;
 }) {
   const [primary] = publicLinks(project);
+  const opens = primary ? `opens ${OPENS[primary.label] ?? primary.label}` : undefined;
   return (
     <li id={project.key} data-extra={extra || undefined}>
       {step && project.layer && (
@@ -49,8 +58,8 @@ function ProjectCard({
         eager={lead}
         tag={project.badge}
         name={project.name}
-        line={project.tagline}
-        srExtra={primary ? `opens ${OPENS[primary.label] ?? primary.label}` : undefined}
+        kind={primary ? (KIND_LABEL[primary.label] ?? primary.label) : undefined}
+        srExtra={[project.tagline, opens].filter(Boolean).join(", ")}
         size={feature ? "feature" : "default"}
       />
     </li>
