@@ -24,9 +24,10 @@ export function SiteFooter() {
             <a href="#top" className="footer-wordmark-link" aria-label={site.name}>
               <BrandWordmark className="footer-wordmark" />
             </a>
-            <p className="footer-tagline">{site.tagline}</p>
+            <p className="footer-tagline">{site.role}</p>
             <p className="footer-origin">
               <span>Built in London, rooted in Lagos</span>
+              <span aria-hidden="true">·</span>
               <LondonClock />
             </p>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CasePager } from "@/components/CasePager";
 import { CaseToc } from "@/components/CaseToc";
 import { agentLookout } from "@/data/agent-lookout";
 import { site } from "@/data/site";
@@ -153,6 +154,7 @@ export default function AgentLookoutCaseStudy() {
           </div>
         </section>
 
+        <CasePager current="agent-lookout" />
         <footer className="case-foot">
           <p className="case-ext-links">
             <a href={agentLookout.links.site}>Live site</a>
@@ -168,7 +170,7 @@ export default function AgentLookoutCaseStudy() {
               </span>
             </Link>
             <p className="more-link">
-              <Link href="/#work">More projects</Link>
+              <Link href="/#work">All projects</Link>
             </p>
           </div>
         </footer>

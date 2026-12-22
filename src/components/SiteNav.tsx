@@ -54,7 +54,12 @@ export function SiteNav({ blogUrl }: { blogUrl: string }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const base = onHome ? "" : "/";
-  const active = useActiveSection(onHome);
+  const scrolled = useActiveSection(onHome);
+  const active = onHome
+    ? scrolled
+    : pathname.startsWith("/work") || pathname.startsWith("/tools")
+      ? "work"
+      : null;
   const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   useGlideIndicator(active, navRef, barRef);
@@ -132,7 +137,12 @@ export function MobileMenu({ blogUrl }: { blogUrl: string }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const base = onHome ? "" : "/";
-  const active = useActiveSection(onHome);
+  const scrolled = useActiveSection(onHome);
+  const active = onHome
+    ? scrolled
+    : pathname.startsWith("/work") || pathname.startsWith("/tools")
+      ? "work"
+      : null;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);

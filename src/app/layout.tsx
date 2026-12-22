@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Poppins } from "next/font/google";
 import { AgentTools } from "@/components/AgentTools";
 import { Analytics } from "@/components/Analytics";
+import { CommandPalette } from "@/components/CommandPalette";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StructuredData } from "@/components/StructuredData";
@@ -123,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <StructuredData />
         <AgentTools />
+        <CommandPalette />
         {process.env.NODE_ENV === "production" && <Analytics gaId={site.gaId} />}
       </body>
     </html>
