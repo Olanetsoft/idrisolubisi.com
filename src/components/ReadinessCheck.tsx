@@ -6,6 +6,13 @@ import { CopyButton } from "./CopyCommand";
 
 const LABEL: Record<Status, string> = { pass: "Pass", warn: "Worth a look", fail: "Needs work" };
 const SAMPLE_SITE = "idrisolubisi.com";
+const CHECK_PREVIEW = [
+  { name: "llms.txt", note: "Machine-readable site map" },
+  { name: "No-JS HTML", note: "Content visible before scripts" },
+  { name: "Structured data", note: "JSON-LD entities & schema" },
+  { name: "AI crawlers", note: "robots.txt agent access" },
+  { name: "Sitemap", note: "XML discovery index" },
+] as const;
 
 type State =
   | { kind: "idle" }
@@ -150,6 +157,23 @@ export function ReadinessCheck() {
           </p>
         )}
       </div>
+
+      {state.kind === "idle" && (
+        <div className="readiness-preview" aria-label="What this tool checks">
+          <p className="readiness-preview-label">Five live checks</p>
+          <ul className="readiness-preview-grid">
+            {CHECK_PREVIEW.map((item, i) => (
+              <li key={item.name} className="readiness-preview-item">
+                <span className="readiness-preview-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="readiness-preview-name">{item.name}</span>
+                <span className="readiness-preview-note">{item.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {state.kind === "done" && (
         <section className="readiness-results" aria-labelledby="readiness-summary">

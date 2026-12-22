@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { CommandTrigger } from "./CommandPalette";
 import { BrandLink, MobileMenu, SiteNav } from "./SiteNav";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -17,6 +18,7 @@ export function SiteHeader() {
         {/* Passed in so the client nav does not pull the whole site data into the bundle. */}
         <SiteNav blogUrl={site.links.blog} />
         <div className="site-header-actions">
+          <CommandTrigger />
           <ThemeToggle />
           <MobileMenu blogUrl={site.links.blog} />
           <Link className="header-cta" href="/#contact-form">

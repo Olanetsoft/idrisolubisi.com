@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CasePager } from "@/components/CasePager";
 import { CaseToc } from "@/components/CaseToc";
 import { midnightMcp } from "@/data/midnight-mcp";
 import { site } from "@/data/site";
@@ -135,6 +136,7 @@ export default function MidnightMcpCaseStudy() {
           </div>
         </section>
 
+        <CasePager current="midnight-mcp" />
         <footer className="case-foot">
           <p className="case-ext-links">
             <a href={midnightMcp.links.github}>GitHub repository</a>
@@ -149,7 +151,7 @@ export default function MidnightMcpCaseStudy() {
               </span>
             </Link>
             <p className="more-link">
-              <Link href="/#work">More projects</Link>
+              <Link href="/#work">All projects</Link>
             </p>
           </div>
         </footer>

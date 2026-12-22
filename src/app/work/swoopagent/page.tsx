@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CasePager } from "@/components/CasePager";
 import { CaseToc } from "@/components/CaseToc";
 import { TradeFlow } from "@/components/TradeFlow";
 import { site } from "@/data/site";
@@ -123,16 +124,20 @@ export default function SwoopAgentCaseStudy() {
             ))}
           </div>
         </section>
+        <CasePager current="swoopagent" />
         <footer className="case-foot">
           <p>
             Close to 100 users traded real funds; paused since February 2026. The repo is private.
           </p>
           <div className="case-foot-actions">
-            <a className="btn btn--primary" href={site.bookingUrl}>
-              Book a 30-min call
-            </a>
+            <Link className="btn btn--primary" href="/#contact-form">
+              <span>Send a message</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
             <p className="more-link">
-              <Link href="/#work">More projects</Link>
+              <Link href="/#work">All projects</Link>
             </p>
           </div>
         </footer>
