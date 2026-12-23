@@ -53,9 +53,9 @@ async function loadPortraitDataUrl(): Promise<string> {
 const C = COLORS.dark;
 
 const PILLS: readonly { value: string; label?: string }[] = [
-  { value: "AI Agents & MCP" },
   { value: "10M+", label: "reads" },
   { value: "Web3 Afrika" },
+  { value: "AI & DevRel" },
   { value: "Bios & Headshots" },
 ];
 
@@ -131,7 +131,7 @@ export default async function SpeakerOpenGraphImage() {
             idrisolubisi.com/speaker
           </div>
           <div style={{ display: "flex", color: C.text3 }}>·</div>
-          <div style={{ display: "flex", color: C.text2 }}>{site.location}, UK</div>
+          <div style={{ display: "flex", color: C.text2 }}>United Kingdom</div>
         </div>
 
         <div
@@ -169,7 +169,7 @@ export default async function SpeakerOpenGraphImage() {
             lineHeight: 1.28,
           }}
         >
-          Keynotes · Workshops · AI Agents · DevRel
+          Keynotes · Workshops · Engineering · AI · DevRel
         </div>
 
         <div

@@ -7,9 +7,9 @@ import { CopyButton } from "./CopyCommand";
 type BioTabId = SpeakerBio["id"] | "all";
 
 /**
- * Interactive length picker for speaker bios so event organisers can grab the
- * exact length they need (programme, website, press, or MC stage intro) in one
- * click, or view all bios together. Print styles always show every bio cleanly.
+ * Interactive length picker for speaker bios so event organisers see one clean
+ * bio at a time and copy the exact length they need in one click. Print styles
+ * expand all bios cleanly on paper/PDF.
  */
 export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
   const [selected, setSelected] = useState<BioTabId>("short");
@@ -46,7 +46,7 @@ export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
           data-active={selected === "all" || undefined}
           onClick={() => setSelected("all")}
         >
-          <span>All lengths</span>
+          <span>All</span>
         </button>
       </div>
 
@@ -66,7 +66,7 @@ export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
             >
               <div className="speaker-card-head">
                 <div className="speaker-card-title-group">
-                  <span className="speaker-bio-badge">{bio.badge}</span>
+                  <h3 className="speaker-card-title">{bio.label}</h3>
                   <p className="speaker-card-meta">
                     <span>{words} words</span>
                     <span aria-hidden="true">·</span>

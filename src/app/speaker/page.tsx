@@ -12,12 +12,11 @@ import { KIND, eventName, stagePhotos, talkCity, talks } from "@/data/talks";
 import { featuredVideos } from "@/data/videos";
 
 const TOC_ITEMS = [
-  { id: "speaker-overview", label: "At a glance" },
-  { id: "speaker-bios", label: "Biography" },
-  { id: "speaker-talks", label: "Speaking themes" },
+  { id: "speaker-bios", label: "Bios" },
   { id: "speaker-media", label: "Headshots & photos" },
-  { id: "speaker-press", label: "Press & honours" },
-  { id: "speaker-contact", label: "Book & contact" },
+  { id: "speaker-talks", label: "Speaking & clips" },
+  { id: "speaker-links", label: "Links & press" },
+  { id: "speaker-contact", label: "Contact" },
 ] as const;
 
 const SELECTED_EVENTS = new Set([
@@ -33,15 +32,6 @@ const selectedTalks = talks.filter((t) => SELECTED_EVENTS.has(t.event));
 const sampleVideos = speaker.sampleVideoIds
   .map((id) => featuredVideos.find((video) => video.id === id))
   .filter((video): video is (typeof featuredVideos)[number] => Boolean(video));
-
-const QUICK_SOCIALS = [
-  { label: "LinkedIn", href: site.links.linkedin },
-  { label: "X", href: site.links.x },
-  { label: "GitHub", href: site.links.github },
-  { label: "YouTube", href: site.links.youtubeChannel },
-  { label: "Sessionize", href: site.links.sessionize },
-  { label: "Blog", href: site.links.blog },
-] as const;
 
 export const metadata: Metadata = {
   title: speaker.pageTitle,
@@ -120,35 +110,20 @@ export default function SpeakerProfilePage() {
           <p className="case-lede">{speaker.intro}</p>
 
           <div className="speaker-head-actions">
-            <a className="btn btn--primary" href="#speaker-contact">
-              <span>Book to speak</span>
+            <a className="btn btn--primary" href={speaker.headshotDriveUrl}>
+              <span>Download headshot</span>
               <span className="btn-arrow" aria-hidden="true">
-                ↓
+                ↗
               </span>
-            </a>
-            <a className="btn btn--secondary" href="#speaker-bios">
-              <span>Bios</span>
-            </a>
-            <a className="btn btn--secondary" href="#speaker-media">
-              <span>Headshots</span>
             </a>
             <CopyButton
               value={speaker.url}
               label="Copy speaker profile URL"
-              text="Copy link"
+              text="Copy page link"
               className="btn btn--secondary speaker-btn-action"
             />
             <SpeakerPrintButton className="btn btn--secondary speaker-btn-action speaker-mobile-print" />
           </div>
-
-          <dl className="speaker-metrics" aria-label="Impact highlights">
-            {speaker.metrics.map((metric) => (
-              <div key={metric.label} className="speaker-metric">
-                <dt>{metric.value}</dt>
-                <dd>{metric.label}</dd>
-              </div>
-            ))}
-          </dl>
 
           <dl className="case-facts">
             {speaker.facts.map((fact) => (
@@ -168,79 +143,17 @@ export default function SpeakerProfilePage() {
           </nav>
         </header>
 
-        <section className="case-section" aria-labelledby="speaker-overview">
-          <h2 id="speaker-overview" className="sr-only">
-            At a glance &amp; quick links
-          </h2>
-          <div className="speaker-overview-grid">
-            <div className="speaker-card speaker-glance-card">
-              <p className="speaker-card-kicker">At a glance</p>
-              <ul className="speaker-glance-list">
-                {speaker.atAGlance.map((item) => (
-                  <li key={item.text}>
-                    {item.href ? (
-                      <a href={item.href}>
-                        {item.text}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    ) : (
-                      item.text
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="speaker-card speaker-socials-card">
-              <p className="speaker-card-kicker">Bookings &amp; press</p>
-              <p className="speaker-socials-lead">
-                Direct speaking requests, panel invitations, and media enquiries.
-              </p>
-              <div className="speaker-socials-ctas">
-                <Link className="btn btn--primary" href="/#contact-form">
-                  <span>Send an invite</span>
-                  <span className="btn-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-                <a className="btn btn--secondary" href={site.bookingUrl}>
-                  <span>30-min call</span>
-                  <span className="btn-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </div>
-              <div className="speaker-socials-group">
-                <p className="speaker-card-kicker">Follow &amp; tag</p>
-                <div className="speaker-social-pills">
-                  {QUICK_SOCIALS.map((social) => (
-                    <a key={social.label} href={social.href} rel="me">
-                      {social.label}
-                      <span aria-hidden="true"> ↗</span>
-                    </a>
-                  ))}
-                  <a href="#speaker-links">All links ↓</a>
-                </div>
-                <p className="speaker-handle-note">
-                  Handle on all platforms: <strong translate="no">@{site.handle}</strong>
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="case-section" aria-labelledby="speaker-bios">
-          <h2 id="speaker-bios">Biography</h2>
+          <h2 id="speaker-bios">Bios &amp; title</h2>
           <p className="case-section-sub">
-            From a one-line speaker banner to a full press profile and a ready-to-read MC stage
-            introduction.
+            One-click copy for event programmes, websites, press notes, and MC introductions.
           </p>
 
           <div className="speaker-quick-grid">
             <div className="speaker-card speaker-quick-card">
               <div className="speaker-card-head">
                 <div className="speaker-card-title-group">
-                  <span className="speaker-bio-badge">SPEAKER TITLE</span>
+                  <p className="speaker-card-kicker">Speaker title</p>
                 </div>
                 <CopyButton value={speaker.speakerTitle} label="Copy speaker title" />
               </div>
@@ -250,9 +163,9 @@ export default function SpeakerProfilePage() {
             <div className="speaker-card speaker-quick-card">
               <div className="speaker-card-head">
                 <div className="speaker-card-title-group">
-                  <span className="speaker-bio-badge">TAGLINE · {oneLinerWords}W</span>
+                  <p className="speaker-card-kicker">One-liner · {oneLinerWords} words</p>
                 </div>
-                <CopyButton value={speaker.oneLiner} label="Copy tagline bio" />
+                <CopyButton value={speaker.oneLiner} label="Copy one-liner bio" />
               </div>
               <p className="speaker-quick-value">{speaker.oneLiner}</p>
             </div>
@@ -261,128 +174,10 @@ export default function SpeakerProfilePage() {
           <SpeakerBioTabs bios={speaker.bios} />
         </section>
 
-        <section className="case-section" aria-labelledby="speaker-talks">
-          <h2 id="speaker-talks">Speaking themes &amp; sessions</h2>
-          <p className="case-section-sub">
-            Every talk and workshop is tailored to your audience, technical depth, and event goals.
-          </p>
-
-          <div className="speaker-themes-grid">
-            {speaker.themes.map((theme) => (
-              <div key={theme.num} className="speaker-card speaker-theme-card">
-                <div className="speaker-card-head">
-                  <div className="speaker-card-title-group">
-                    <p className="speaker-theme-kicker">
-                      <span className="speaker-theme-num">{theme.num}</span>
-                      <span>{theme.format}</span>
-                    </p>
-                    <h3 className="speaker-theme-title">{theme.title}</h3>
-                  </div>
-                  <CopyButton
-                    value={`${theme.title}\n\n${theme.thesis}\n\nSample titles:\n- ${theme.sampleTitles.join("\n- ")}`}
-                    label={`Copy abstract for ${theme.title}`}
-                  />
-                </div>
-                <p className="speaker-session-abstract">{theme.thesis}</p>
-                <div className="speaker-sample-talks">
-                  <p className="speaker-sample-label">Sample session titles</p>
-                  <ul>
-                    {theme.sampleTitles.map((sample) => (
-                      <li key={sample}>{sample}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="speaker-session-audience">Ideal for: {theme.idealFor}</p>
-              </div>
-            ))}
-          </div>
-
-          <h3 className="speaker-subhead">What your audience walks away with</h3>
-          <div className="speaker-takeaways-grid">
-            {speaker.takeaways.map((item) => (
-              <div key={item.title} className="speaker-takeaway-card">
-                <h4>{item.title}</h4>
-                <p>{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="speaker-stages-split">
-            <div className="speaker-card speaker-split-card">
-              <p className="speaker-card-kicker">Where I speak</p>
-              <ul className="speaker-glance-list">
-                {speaker.stages.map((stage) => (
-                  <li key={stage}>{stage}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="speaker-card speaker-split-card">
-              <p className="speaker-card-kicker">How I show up</p>
-              <ul className="speaker-format-pills">
-                {speaker.formats.map((format) => (
-                  <li key={format}>{format}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {sampleVideos.length > 0 && (
-            <div className="speaker-clips">
-              <div className="speaker-clips-head">
-                <h3 className="speaker-subhead">Speaking clips (organiser preview)</h3>
-                <p className="speaker-clips-note">
-                  Two quick recordings to preview delivery style before booking.
-                </p>
-              </div>
-              <VideoDialog />
-              <ul className="videos speaker-videos">
-                {sampleVideos.map((video) => (
-                  <VideoRow key={video.id} video={video} eager />
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <h3 className="speaker-subhead">Selected platforms &amp; appearances</h3>
-          <ul className="row-list speaker-talk-list">
-            {selectedTalks.map((talk) => {
-              const city = talkCity(talk);
-              const meta = [KIND[talk.kind], city].filter(Boolean).join(" · ");
-              return (
-                <li key={`${talk.event}-${talk.year}`} className="speaker-talk-row">
-                  <span className="speaker-talk-year">{talk.year}</span>
-                  <div className="speaker-talk-main">
-                    <p className="speaker-talk-event">
-                      {talk.href ? (
-                        <a href={talk.href}>
-                          {eventName(talk)}
-                          <span aria-hidden="true"> ↗</span>
-                        </a>
-                      ) : (
-                        eventName(talk)
-                      )}
-                    </p>
-                    {talk.title && <p className="speaker-talk-title">{talk.title}</p>}
-                  </div>
-                  <span className="speaker-talk-kind">{meta}</span>
-                </li>
-              );
-            })}
-          </ul>
-
-          <p className="more-link more-links speaker-talk-more">
-            <Link href="/#talks">Full talks archive</Link>
-            <a href={site.links.youtubeChannel}>YouTube (@olanetsoft) ↗</a>
-            <a href={site.links.youtube}>Talks playlist ↗</a>
-            <a href={site.links.sessionize}>Sessionize ↗</a>
-          </p>
-        </section>
-
         <section className="case-section" aria-labelledby="speaker-media">
           <h2 id="speaker-media">Headshots &amp; stage photos</h2>
           <p className="case-section-sub">
-            High-resolution photos cleared for conference banners, schedules, social cards, and
-            press articles.
+            Cleared for conference banners, schedules, social announcements, and press articles.
           </p>
 
           <div className="speaker-card speaker-headshot-card">
@@ -452,37 +247,104 @@ export default function SpeakerProfilePage() {
           </div>
         </section>
 
-        <section className="case-section" aria-labelledby="speaker-press">
-          <h2 id="speaker-press">Selected press &amp; recognitions</h2>
-          <p className="case-section-sub">
-            Independent features, honours, and global recognition for editorial and programme use.
-          </p>
+        <section className="case-section" aria-labelledby="speaker-talks">
+          <h2 id="speaker-talks">Speaking &amp; sample clips</h2>
+          <p className="case-section-sub">{speaker.logisticsSummary}</p>
 
-          <ul className="speaker-recognition-grid">
-            {speaker.recognitions.map((item) => (
-              <li key={item.title} className="speaker-recognition-card">
-                <p className="speaker-recognition-meta">
-                  <span>{item.by}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.kind}</span>
-                </p>
-                <p className="speaker-recognition-title">
-                  {item.href ? (
-                    <a href={item.href}>
-                      {item.title}
-                      <span aria-hidden="true"> ↗</span>
-                    </a>
-                  ) : (
-                    item.title
-                  )}
-                </p>
-              </li>
+          <ul className="speaker-topics" aria-label="Speaking topics">
+            {speaker.topics.map((topic) => (
+              <li key={topic}>{topic}</li>
             ))}
           </ul>
 
-          <h3 id="speaker-links" className="speaker-subhead">
-            Official links &amp; handles (one-click URL copy)
-          </h3>
+          {sampleVideos.length > 0 && (
+            <div className="speaker-clips">
+              <p className="speaker-subhead">Sample clips (organiser preview)</p>
+              <VideoDialog />
+              <ul className="videos speaker-videos">
+                {sampleVideos.map((video) => (
+                  <VideoRow key={video.id} video={video} eager />
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="speaker-drawers">
+            <details className="speaker-drawer">
+              <summary>
+                <span>Ready-to-book talk abstracts</span>
+                <span className="speaker-drawer-meta">{speaker.sessions.length} sessions</span>
+              </summary>
+              <div className="speaker-drawer-body">
+                <div className="speaker-sessions-grid">
+                  {speaker.sessions.map((session) => (
+                    <div key={session.title} className="speaker-subcard">
+                      <div className="speaker-card-head">
+                        <div className="speaker-card-title-group">
+                          <p className="speaker-card-kicker">{session.format}</p>
+                          <h3 className="speaker-session-title">{session.title}</h3>
+                        </div>
+                        <CopyButton
+                          value={`${session.title}\n\n${session.abstract}`}
+                          label={`Copy abstract for ${session.title}`}
+                        />
+                      </div>
+                      <p className="speaker-session-abstract">{session.abstract}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </details>
+
+            <details className="speaker-drawer">
+              <summary>
+                <span>Selected past appearances</span>
+                <span className="speaker-drawer-meta">{selectedTalks.length} highlights</span>
+              </summary>
+              <div className="speaker-drawer-body">
+                <ul className="row-list speaker-talk-list">
+                  {selectedTalks.map((talk) => {
+                    const city = talkCity(talk);
+                    const meta = [KIND[talk.kind], city].filter(Boolean).join(" · ");
+                    return (
+                      <li key={`${talk.event}-${talk.year}`} className="speaker-talk-row">
+                        <span className="speaker-talk-year">{talk.year}</span>
+                        <div className="speaker-talk-main">
+                          <p className="speaker-talk-event">
+                            {talk.href ? (
+                              <a href={talk.href}>
+                                {eventName(talk)}
+                                <span aria-hidden="true"> ↗</span>
+                              </a>
+                            ) : (
+                              eventName(talk)
+                            )}
+                          </p>
+                          {talk.title && <p className="speaker-talk-title">{talk.title}</p>}
+                        </div>
+                        <span className="speaker-talk-kind">{meta}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="more-link more-links speaker-talk-more">
+                  <Link href="/#talks">Full talks archive</Link>
+                  <a href={site.links.youtubeChannel}>YouTube (@olanetsoft) ↗</a>
+                  <a href={site.links.youtube}>Talks playlist ↗</a>
+                  <a href={site.links.sessionize}>Sessionize ↗</a>
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section className="case-section" aria-labelledby="speaker-links">
+          <h2 id="speaker-links">Links &amp; press</h2>
+          <p className="case-section-sub">
+            Official profiles with one-click URL copy. Handle across platforms:{" "}
+            <strong translate="no">@{site.handle}</strong>.
+          </p>
+
           <ul className="speaker-links-grid">
             {speaker.links.map((item) => (
               <li key={item.category} className="speaker-link-card">
@@ -497,29 +359,51 @@ export default function SpeakerProfilePage() {
               </li>
             ))}
           </ul>
+
+          <div className="speaker-drawers">
+            <details className="speaker-drawer">
+              <summary>
+                <span>Selected press, awards &amp; nominations</span>
+                <span className="speaker-drawer-meta">{speaker.recognitions.length} items</span>
+              </summary>
+              <div className="speaker-drawer-body">
+                <ul className="speaker-recognition-grid">
+                  {speaker.recognitions.map((item) => (
+                    <li key={item.title} className="speaker-recognition-card">
+                      <p className="speaker-recognition-meta">
+                        <span>{item.by}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{item.kind}</span>
+                      </p>
+                      <p className="speaker-recognition-title">
+                        {item.href ? (
+                          <a href={item.href}>
+                            {item.title}
+                            <span aria-hidden="true"> ↗</span>
+                          </a>
+                        ) : (
+                          item.title
+                        )}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </div>
         </section>
 
         <section className="case-section" aria-labelledby="speaker-contact">
-          <h2 id="speaker-contact">Bring this conversation to your stage</h2>
+          <h2 id="speaker-contact">Organiser contact</h2>
           <p className="case-section-sub">
-            Share your event, audience, and dates, and Idris will recommend the strongest angle and
-            format for your room.
+            For speaking invitations, event logistics, and backstage speaker groups.
           </p>
-
-          <dl className="speaker-logistics-grid">
-            {speaker.logistics.map((item) => (
-              <div key={item.label} className="speaker-logistics-item">
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
 
           <div className="speaker-card speaker-contact-card">
             <div className="speaker-contact-primary">
               <p>
-                Inviting Idris for a keynote, live-coding workshop, panel, or guest lecture? Send
-                your event brief via the contact form or book a quick 30-minute alignment call.
+                Inviting Idris to speak, run a workshop, or join a panel? Send your event details or
+                book a quick 30-minute call.
               </p>
               <div className="speaker-contact-ctas">
                 <Link className="btn btn--primary" href="/#contact-form">
