@@ -5238,9 +5238,7 @@ html:has(.video-dialog[open]) body {
 /* ---------- speaker profile (/speaker) ---------- */
 
 .speaker-page .case-section {
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-  padding-top: clamp(2.25rem, 4vw, 3rem);
-  border-top: 1px solid var(--line);
+  margin-top: clamp(4.25rem, 8vw, 6rem);
 }
 .speaker-page .case-section-sub {
   margin-top: 0.65rem;
