@@ -9,8 +9,16 @@ export type SpeakerBio = {
 
 export type SpeakerSession = {
   title: string;
+  area: string;
   format: string;
   abstract: string;
+};
+
+export type SpeakerStageItem = {
+  event: string;
+  year: string;
+  role: string;
+  href?: string;
 };
 
 export type SpeakerRecognitionItem = {
@@ -42,12 +50,12 @@ export const speaker = {
   url: `${site.url}/speaker`,
   pageTitle: "Speaker profile",
   description:
-    "Official speaker profile, copy-ready bios, headshots, speaking clips, and organiser links for Idris Olubisi (@olanetsoft).",
+    "Official speaker profile, copy-ready bios, talk abstracts, sample clips, headshots, and organiser links for Idris Olubisi (@olanetsoft).",
   intro:
-    "Official bios, headshots, speaking details, and links for event organisers and media. Copy what fits your programme.",
-  speakerTitle: "Senior Developer Relations & AI Engineer · Founder, Web3 Afrika",
+    "Official bios, headshots, talk abstracts, and links for event organisers and media. Copy the version that fits your programme.",
+  speakerTitle: "Software Engineer & Developer Relations Lead · Founder, Web3 Afrika",
   oneLiner:
-    "UK-based Senior Developer Relations & AI Engineer, technical educator (10M+ reads), and Founder of Web3 Afrika, bridging software engineering, AI, Web3, and developer ecosystems.",
+    "Idris Olubisi is a UK-based software engineer and developer educator whose 40+ tutorials have been read over 10 million times.",
   /** Original full-resolution headshot linked in the speaker profile doc. */
   headshotDriveUrl:
     "https://drive.google.com/file/d/1EAExJarDf13Y7cjYIflXU97izVeVu4ZR/view?usp=sharing",
@@ -58,7 +66,7 @@ export const speaker = {
     { label: "Pronouns", value: site.profile.pronouns },
     { label: "Based in", value: "United Kingdom" },
     { label: "Handle", value: `@${site.handle}` },
-    { label: "Status", value: site.status },
+    { label: "Formats", value: "Keynotes, talks & workshops" },
   ],
   bios: [
     {
@@ -66,7 +74,7 @@ export const speaker = {
       label: "Short bio",
       usage: "Event programmes, CFPs & speaker cards",
       paragraphs: [
-        "Idris Olubisi is a UK-based Senior Developer Relations and AI Engineer, technical writer (10M+ reads), and Founder of Web3 Afrika. Across software engineering, AI, open source, and Web3 infrastructure, he builds developer tools, AI agents, and education programmes that help engineers ship real products and grow global careers.",
+        "Idris Olubisi is a UK-based software engineer and developer relations lead with seven years across backend systems, Web3 infrastructure and AI agent tooling. His 40+ technical tutorials have passed 10 million reads, he has given 100+ talks and workshops, and he founded Web3 Afrika, a developer community of 15,000+ builders.",
       ],
     },
     {
@@ -74,9 +82,9 @@ export const speaker = {
       label: "Summarised bio",
       usage: "Conference websites & partner spotlights",
       paragraphs: [
-        "Idris Olubisi is a UK-based Senior Developer Relations and AI Engineer, technical educator, and Founder of Web3 Afrika, working across backend engineering, developer tooling, AI agents, Model Context Protocol (MCP), open source, and distributed infrastructure.",
-        "Over seven years in engineering and developer relations, Idris has helped scale adoption for developer platforms worldwide. His tutorials, documentation, and hands-on courses have reached over 10 million readers across freeCodeCamp, LogRocket, Dev.to, Hashnode, and leading technical publications.",
-        "He founded Web3 Afrika, growing a community with 15,000+ global social reach, and previously served as Backend Lead at SheCodeAfrica (50,000+ women in tech). Known for clear keynotes and practical live-coding workshops, he helps builders and teams ship faster on a global stage.",
+        "Idris Olubisi is a UK-based software engineer and developer relations lead. Over seven years he has built backend systems, including a multi-tenant payment service used by 50,000+ people, and led developer adoption for blockchain infrastructure, where he was the first developer relations hire at a cross-chain protocol and supported 100,000+ developers.",
+        "His 40+ technical tutorials have been read more than 10 million times, and he has given 100+ talks and workshops at events including Devcon, ETHCC, CityJS and DevFest. His recent work is on AI agents that take real actions: an open-source MCP server that passed 10,000 downloads, and Agent Lookout, a dashboard for coding agents.",
+        "He founded Web3 Afrika, a developer community of 15,000+ builders that connects African talent with the wider industry.",
       ],
     },
     {
@@ -84,10 +92,11 @@ export const speaker = {
       label: "Full bio",
       usage: "Keynote features, podcasts & press releases",
       paragraphs: [
-        "Idris Olubisi is a UK-based Senior Developer Relations and AI Engineer, technical educator, and Founder of Web3 Afrika. With seven years spanning backend engineering, developer experience, open source, Web3, and AI, he helps engineering teams turn complex infrastructure into tools developers can adopt and ship with confidence.",
-        "His technical writing, documentation, and courses have generated over 10 million reads across freeCodeCamp, LogRocket, Dev.to, Hashnode, and major developer platforms, earning recognition as a four-time freeCodeCamp Top Contributor. Alongside his education work, Idris builds developer tooling, AI agent systems, and open-source Model Context Protocol (MCP) infrastructure used by thousands of builders.",
-        "Deeply committed to developer communities, Idris founded Web3 Afrika, building a global reach of 15,000+ across social and community channels, and previously served as Backend Lead at SheCodeAfrica, supporting over 50,000 women in tech. Endorsed under the UK Global Talent visa for exceptional talent in digital technology, he regularly bridges community feedback with product strategy and partner ecosystems.",
-        "An international keynote speaker, live-coding workshop instructor, hackathon judge, and guest lecturer, Idris has spoken across global conferences and universities, helping developers turn open source, technical writing, and community leadership into lasting careers.",
+        "Idris Olubisi is a UK-based software engineer and developer relations lead. He learned to code on a phone while studying electrical engineering, and has since spent seven years building software and teaching developers how to use it.",
+        "On the engineering side, he has built a multi-tenant payment service used by 50,000+ people and run an AI agent platform that traded real funds for close to 100 users. His open-source work includes an MCP server that passed 10,000 downloads and Agent Lookout, a local dashboard for Claude Code and Codex sessions.",
+        "In developer relations, he was the first hire in the function at a cross-chain protocol, where he supported 100,000+ developers and cut integration setup time by 55% with one reference implementation. He later launched a developer academy from zero that enrolled 1,576 builders and certified more than 1,120 of them.",
+        "His 40+ technical tutorials have been read more than 10 million times. He has given 100+ talks and workshops, at Devcon, ETHCC, CityJS, OsmoCon in Paris, DevFest events across Africa and the University of Zurich summer school.",
+        "He founded Web3 Afrika, a developer community of 15,000+ builders, is an Open Source Community Africa (OSCA) Hero, and is a member of the Developer DAO Editorial Guild.",
       ],
     },
     {
@@ -95,48 +104,97 @@ export const speaker = {
       label: "Stage intro (MC)",
       usage: "Ready to read aloud when introducing Idris onstage",
       paragraphs: [
-        "Our next speaker is an engineer who builds first and teaches from the code up. Idris Olubisi is a UK-based Senior Developer Relations and AI Engineer and the Founder of Web3 Afrika. Across software engineering, AI, open source, and Web3, he builds developer tooling, AI agents, and technical education read more than 10 million times by developers around the world. Please join me in welcoming Idris Olubisi.",
+        "Our next speaker learned to code on a phone while he was at university. Since then, he has spent seven years building backend systems and teaching developers new technology. His tutorials have been read more than ten million times. He has spoken on stages from Devcon to DevFest, founded a developer community of fifteen thousand builders, and today builds tools for AI agents that take real actions. Please welcome Idris Olubisi.",
       ],
     },
   ] satisfies readonly SpeakerBio[],
   topics: [
-    "AI & AI agents",
-    "MCP & developer tooling",
-    "Developer relations & education",
+    "AI agents & harnesses",
+    "Developer relations & adoption",
+    "Engineering & open source",
     "Backend & Web3 infrastructure",
-    "Open source & technical writing",
+    "Technical writing & education",
     "Global tech careers",
   ],
   sessions: [
     {
-      title: "Build Your First AI Agent: From Prompt to Autonomous Action",
+      title: "Your AI Agent Isn’t Dumb. It’s Missing a Harness.",
+      area: "AI agents",
+      format: "Talk · 30–40 min",
+      abstract:
+        "Most agent failures come from what surrounds the model, not the model itself. Drawing on an agent platform that traded real funds and an MCP server that passed 10,000 downloads, Idris shows the parts of a harness (tools, limits, verification and human approval) and how to add each one to your own agent.",
+    },
+    {
+      title: "From First Call to First Deploy: Measuring Developer Adoption",
+      area: "Developer relations",
+      format: "Talk · 25–30 min",
+      abstract:
+        "Developer relations is judged by what developers ship, not by impressions or follower counts. Idris shows how one reference implementation cut integration setup time by 55%, and how reading 784 questions developers asked a docs assistant decided which docs, tutorials and videos to build next.",
+    },
+    {
+      title: "Build the Tool You Keep Explaining",
+      area: "Engineering & open source",
       format: "Workshop · 60–90 min",
       abstract:
-        "A hands-on coding workshop taking developers past chat prompts into working autonomous software, covering structured tool calling, guardrails, and failure recovery.",
+        "Many useful open-source tools start as an answer someone gave a hundred times. This workshop follows a repeated support question that became an MCP server in a weekend, and covers how to scope, ship, document, measure and eventually retire a developer tool.",
     },
     {
-      title: "Beyond the Prompt: Reliable AI Agent Systems & MCP Tooling",
-      format: "Keynote / Talk · 30–40 min",
+      title: "Building a Global Tech Career from Anywhere",
+      area: "Careers",
+      format: "Keynote / talk · 20–30 min",
       abstract:
-        "A practical breakdown of what makes AI agents dependable in production, from Model Context Protocol (MCP) servers and verification gates to idempotency and observability.",
-    },
-    {
-      title: "Developer Relations That Actually Ships Adoption",
-      format: "Talk / Workshop · 30–45 min",
-      abstract:
-        "Lessons from 10M+ tutorial reads, open-source tooling, and developer communities on turning real engineering friction into docs, samples, and ecosystem growth.",
-    },
-    {
-      title: "Building a Global Tech Career Through Open Source, Content & Community",
-      format: "Keynote · 30–45 min",
-      abstract:
-        "A tactical keynote on using open-source contributions, consistent technical writing, and community leadership to build a global career from anywhere.",
+        "Engineers outside the usual tech hubs can work on global teams, and the route is more practical than most people are told. From learning to code on a phone to seven years of international roles, Idris covers the proof of work, writing, community and interview habits that get developers hired across borders.",
     },
   ] satisfies readonly SpeakerSession[],
   /** Two curated recordings from `src/data/videos.ts` (NIGHT vs DUST tutorial + live Axelar developer workshop). */
   sampleVideoIds: ["CPquHr_p5Y0", "j6KF0qWJw08"] as const,
   logisticsSummary:
-    "Keynotes, technical talks, live-coding workshops, panels, fireside chats & university lectures · In-person & virtual · English & Yoruba · Slides shared in advance.",
+    "100+ talks and workshops · Keynotes, technical talks, live-coding workshops, panels & university lectures · In-person & virtual · English & Yoruba.",
+  selectedStages: [
+    {
+      event: "DevFest Abuja",
+      year: "2026",
+      role: "Speaker · “Your AI Agent Isn’t Dumb. It’s Missing a Harness.”",
+    },
+    {
+      event: "University of Zurich International Summer School",
+      year: "2026",
+      role: "Guest lecture",
+    },
+    {
+      event: "ETHCC",
+      year: "2025",
+      role: "Speaker",
+    },
+    {
+      event: "Blockfest Africa",
+      year: "2025",
+      role: "Keynote · “Beyond H-1B: building global tech careers from Africa”",
+      href: "https://businessday.ng/news/article/blockfest-africa-2025-draws-12000-participants-strengthens-africas-web3-voice/",
+    },
+    {
+      event: "Devcon",
+      year: "2024",
+      role: "Speaker",
+    },
+    {
+      event: "OsmoCon, Paris",
+      year: "2023",
+      role: "Speaker · Cross-chain interoperability",
+      href: "https://www.youtube.com/watch?v=MyhX9-F51V4",
+    },
+    {
+      event: "CityJS Conference",
+      year: "2022",
+      role: "Speaker · Scalable full-stack JavaScript",
+      href: "https://x.com/olanetsoft/status/1580091101293477888",
+    },
+    {
+      event: "DevFest Lagos, Nairobi, Ilorin & OSCAFEST",
+      year: "2022–26",
+      role: "Speaker & workshop instructor",
+    },
+  ] satisfies readonly SpeakerStageItem[],
   recognitions: [
     {
       by: "Business Insider Africa",
@@ -153,15 +211,21 @@ export const speaker = {
       href: "https://businessday.ng/bd-weekender/article/the-builder-who-teaches-inside-the-mind-of-the-engineer-shaping-africas-web3-future/",
     },
     {
-      by: "Tech Nation / UK Home Office",
-      title: "UK Global Talent visa, endorsed for exceptional talent in digital technology",
-      kind: "Endorsement",
-    },
-    {
       by: "freeCodeCamp",
       title: "Named a Top Open Source Contributor four times (2021, 2022, 2023 & 2025)",
       kind: "Award",
       href: "https://www.freecodecamp.org/news/freecodecamp-top-open-source-contributors-2025/",
+    },
+    {
+      by: "Open Source Community Africa",
+      title: "OSCA Hero Award for open-source leadership and community contribution",
+      kind: "Honour",
+      href: "https://oscafrica.org/",
+    },
+    {
+      by: "Developer DAO",
+      title: "Member of the Developer DAO Editorial Guild",
+      kind: "Honour",
     },
     {
       by: "GitHub Stars",
@@ -174,12 +238,6 @@ export const speaker = {
       title: "Top 10 Writer and Top Reader awards among 50,000+ active community members",
       kind: "Awards",
       href: "https://blog.idrisolubisi.com/2021-in-review-the-good-the-bad-and-the-ugly",
-    },
-    {
-      by: "Open Source Community Africa",
-      title: "OSCA Hero Award for open-source leadership and community contribution",
-      kind: "Honour",
-      href: "https://oscafrica.org/",
     },
     {
       by: "Technext",

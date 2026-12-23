@@ -8,7 +8,7 @@ import { SpeakerBioTabs, SpeakerPrintButton } from "@/components/SpeakerBioTabs"
 import { VideoDialog } from "@/components/VideoDialog";
 import { site } from "@/data/site";
 import { countWords, speaker } from "@/data/speaker";
-import { KIND, eventName, stagePhotos, talkCity, talks } from "@/data/talks";
+import { stagePhotos } from "@/data/talks";
 import { featuredVideos } from "@/data/videos";
 
 const TOC_ITEMS = [
@@ -19,16 +19,6 @@ const TOC_ITEMS = [
   { id: "speaker-contact", label: "Contact" },
 ] as const;
 
-const SELECTED_EVENTS = new Set([
-  "Blockfest Africa 2025",
-  "University of Zurich International Summer School",
-  "Blockfest Africa 2026",
-  "ETH Enugu 2025",
-  "Osmocon",
-  "DevFest Lagos 2023",
-]);
-
-const selectedTalks = talks.filter((t) => SELECTED_EVENTS.has(t.event));
 const sampleVideos = speaker.sampleVideoIds
   .map((id) => featuredVideos.find((video) => video.id === id))
   .filter((video): video is (typeof featuredVideos)[number] => Boolean(video));
@@ -281,7 +271,9 @@ export default function SpeakerProfilePage() {
                     <div key={session.title} className="speaker-subcard">
                       <div className="speaker-card-head">
                         <div className="speaker-card-title-group">
-                          <p className="speaker-card-kicker">{session.format}</p>
+                          <p className="speaker-card-kicker">
+                            {session.area} · {session.format}
+                          </p>
                           <h3 className="speaker-session-title">{session.title}</h3>
                         </div>
                         <CopyButton
@@ -298,34 +290,31 @@ export default function SpeakerProfilePage() {
 
             <details className="speaker-drawer">
               <summary>
-                <span>Selected past appearances</span>
-                <span className="speaker-drawer-meta">{selectedTalks.length} highlights</span>
+                <span>Selected stages</span>
+                <span className="speaker-drawer-meta">
+                  {speaker.selectedStages.length} highlights
+                </span>
               </summary>
               <div className="speaker-drawer-body">
                 <ul className="row-list speaker-talk-list">
-                  {selectedTalks.map((talk) => {
-                    const city = talkCity(talk);
-                    const meta = [KIND[talk.kind], city].filter(Boolean).join(" · ");
-                    return (
-                      <li key={`${talk.event}-${talk.year}`} className="speaker-talk-row">
-                        <span className="speaker-talk-year">{talk.year}</span>
-                        <div className="speaker-talk-main">
-                          <p className="speaker-talk-event">
-                            {talk.href ? (
-                              <a href={talk.href}>
-                                {eventName(talk)}
-                                <span aria-hidden="true"> ↗</span>
-                              </a>
-                            ) : (
-                              eventName(talk)
-                            )}
-                          </p>
-                          {talk.title && <p className="speaker-talk-title">{talk.title}</p>}
-                        </div>
-                        <span className="speaker-talk-kind">{meta}</span>
-                      </li>
-                    );
-                  })}
+                  {speaker.selectedStages.map((stage) => (
+                    <li key={`${stage.event}-${stage.year}`} className="speaker-talk-row">
+                      <span className="speaker-talk-year">{stage.year}</span>
+                      <div className="speaker-talk-main">
+                        <p className="speaker-talk-event">
+                          {stage.href ? (
+                            <a href={stage.href}>
+                              {stage.event}
+                              <span aria-hidden="true"> ↗</span>
+                            </a>
+                          ) : (
+                            stage.event
+                          )}
+                        </p>
+                        <p className="speaker-talk-title">{stage.role}</p>
+                      </div>
+                    </li>
+                  ))}
                 </ul>
                 <p className="more-link more-links speaker-talk-more">
                   <Link href="/#talks">Full talks archive</Link>

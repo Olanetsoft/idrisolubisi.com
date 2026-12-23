@@ -5725,7 +5725,7 @@ html:has(.video-dialog[open]) body {
 }
 .speaker-talk-row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
   align-items: baseline;
   gap: 0.25rem 1.25rem;
   padding-block: 0.85rem;

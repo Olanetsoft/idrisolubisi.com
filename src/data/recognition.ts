@@ -72,6 +72,12 @@ export const recognition: Recognition[] = [
     kind: "award",
   },
   {
+    title: "Member of the Developer DAO Editorial Guild",
+    by: "Developer DAO",
+    date: "2023",
+    kind: "endorsement",
+  },
+  {
     title: "Country Ambassador for global hackathons and developer programmes",
     by: "AngelHack",
     date: "2021",

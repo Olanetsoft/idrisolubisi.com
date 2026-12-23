@@ -54,8 +54,8 @@ const C = COLORS.dark;
 
 const PILLS: readonly { value: string; label?: string }[] = [
   { value: "10M+", label: "reads" },
+  { value: "100+", label: "talks" },
   { value: "Web3 Afrika" },
-  { value: "AI & DevRel" },
   { value: "Bios & Headshots" },
 ];
 
