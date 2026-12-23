@@ -55,7 +55,7 @@ export const speaker = {
     "Official bios, headshots, talk abstracts, and links for event organisers and media. Copy the version that fits your programme.",
   speakerTitle: "Software & AI Engineer · Developer Relations Lead · Founder, Web3 Afrika",
   oneLiner:
-    "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK, whose 40+ tutorials have been read over 10 million times.",
+    "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK whose tutorials and content have over 10 million reach.",
   /** Original full-resolution headshot linked in the speaker profile doc. */
   headshotDriveUrl:
     "https://drive.google.com/file/d/1EAExJarDf13Y7cjYIflXU97izVeVu4ZR/view?usp=sharing",
@@ -74,7 +74,7 @@ export const speaker = {
       label: "Short bio",
       usage: "Event programmes, CFPs & speaker cards",
       paragraphs: [
-        "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK, with seven years across backend systems, Web3 infrastructure and AI agent tooling. His 40+ technical tutorials have passed 10 million reads, he has given 100+ talks and workshops, and he founded Web3 Afrika, a developer community of 15,000+ builders.",
+        "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK, with seven years across backend systems, Web3 infrastructure and AI agent tooling. His tutorials and content have over 10 million reach, he has given 100+ talks and workshops, and he founded Web3 Afrika, a developer community with 15,000+ reach.",
       ],
     },
     {
@@ -83,8 +83,8 @@ export const speaker = {
       usage: "Conference websites & partner spotlights",
       paragraphs: [
         "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK. Over seven years he has built backend systems, including a multi-tenant payment service used by 50,000+ people, and led developer adoption for blockchain infrastructure, where he was the first developer relations hire at a cross-chain protocol and supported 100,000+ developers.",
-        "His 40+ technical tutorials have been read more than 10 million times, and he has given 100+ talks and workshops at events including Devcon, ETHCC, CityJS and DevFest. His recent work is on AI agents that take real actions: an open-source MCP server that passed 10,000 downloads, and Agent Lookout, a dashboard for coding agents.",
-        "He founded Web3 Afrika, a developer community of 15,000+ builders that connects African talent with the wider industry.",
+        "His tutorials and content have over 10 million reach, and he has given 100+ talks and workshops at events including Devcon, ETHCC, CityJS and DevFest. His recent work is on AI agents that take real actions: an open-source MCP server that passed 10,000 downloads, and Agent Lookout, a dashboard for coding agents.",
+        "He founded Web3 Afrika, a developer community with 15,000+ reach that connects African talent with the wider industry.",
       ],
     },
     {
@@ -95,8 +95,8 @@ export const speaker = {
         "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK. He learned to code on a phone while studying electrical engineering, and has since spent seven years building software and teaching developers how to use it.",
         "On the engineering side, he has built a multi-tenant payment service used by 50,000+ people and run an AI agent platform that traded real funds for close to 100 users. His open-source work includes an MCP server that passed 10,000 downloads and Agent Lookout, a local dashboard for Claude Code and Codex sessions.",
         "In developer relations, he was the first hire in the function at a cross-chain protocol, where he supported 100,000+ developers and cut integration setup time by 55% with one reference implementation. He later launched a developer academy from zero that enrolled 1,576 builders and certified more than 1,120 of them.",
-        "His 40+ technical tutorials have been read more than 10 million times. He has given 100+ talks and workshops, at Devcon, ETHCC, CityJS, OsmoCon in Paris, DevFest events across Africa and the University of Zurich summer school.",
-        "He founded Web3 Afrika, a developer community of 15,000+ builders, is an Open Source Community Africa (OSCA) Hero, and is a member of the Developer DAO Editorial Guild.",
+        "His tutorials and content have over 10 million reach. He has given 100+ talks and workshops, at Devcon, ETHCC, CityJS, OsmoCon in Paris, DevFest events across Africa and the University of Zurich summer school.",
+        "He founded Web3 Afrika, a developer community with 15,000+ reach, is an Open Source Community Africa (OSCA) Hero, and is a member of the Developer DAO Editorial Guild.",
       ],
     },
     {
@@ -104,7 +104,7 @@ export const speaker = {
       label: "Stage intro (MC)",
       usage: "Ready to read aloud when introducing Idris onstage",
       paragraphs: [
-        "Our next speaker learned to code on a phone while he was at university. Since then, he has spent seven years building backend systems and teaching developers new technology. His tutorials have been read more than ten million times. He has spoken on stages from Devcon to DevFest, founded a developer community of fifteen thousand builders, and today builds tools for AI agents that take real actions. Please welcome Idris Olubisi.",
+        "Our next speaker learned to code on a phone while he was at university. Since then, he has spent seven years building backend systems and teaching developers new technology. His tutorials and content have over ten million reach. He has given over a hundred talks and workshops from Devcon to DevFest, founded a developer community with fifteen thousand reach, and today builds tools for AI agents that take real actions. Please welcome Idris Olubisi.",
       ],
     },
   ] satisfies readonly SpeakerBio[],

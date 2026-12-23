@@ -53,7 +53,7 @@ async function loadPortraitDataUrl(): Promise<string> {
 const C = COLORS.dark;
 
 const PILLS: readonly { value: string; label?: string }[] = [
-  { value: "10M+", label: "reads" },
+  { value: "10M+", label: "reach" },
   { value: "100+", label: "talks" },
   { value: "Web3 Afrika" },
   { value: "Bios & Headshots" },
