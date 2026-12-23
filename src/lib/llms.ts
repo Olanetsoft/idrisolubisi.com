@@ -74,7 +74,8 @@ export function renderLlmsTxt(): string {
   push(`- [Dev.to](${site.links.devto})`);
   push(`- [LogRocket author page](${site.links.logrocket})`);
   push(`- [Medium](${site.links.medium})`);
-  push(`- [Talks and workshops on YouTube](${site.links.youtube})`);
+  push(`- [YouTube channel](${site.links.youtubeChannel})`);
+  push(`- [Talks and workshops playlist on YouTube](${site.links.youtube})`);
   push(`- [Speaker profile & press kit](${site.url}/speaker)`);
   push(`- [Sessionize speaker profile](${site.links.sessionize})`);
   push("");

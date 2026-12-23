@@ -280,7 +280,8 @@ export default function SpeakerProfilePage() {
 
           <p className="more-link more-links speaker-talk-more">
             <Link href="/#talks">Full talks archive</Link>
-            <a href={site.links.youtube}>YouTube playlist ↗</a>
+            <a href={site.links.youtubeChannel}>YouTube (@olanetsoft) ↗</a>
+            <a href={site.links.youtube}>Talks playlist ↗</a>
             <a href={site.links.sessionize}>Sessionize ↗</a>
           </p>
         </section>
@@ -363,6 +364,7 @@ export default function SpeakerProfilePage() {
         <footer className="case-foot">
           <p className="case-ext-links">
             <Link href="/#talks">Talks &amp; workshops</Link>
+            <a href={site.links.youtubeChannel}>YouTube</a>
             <a href={site.resumeUrl}>CV (PDF)</a>
             <a href={site.links.sessionize}>Sessionize</a>
             <a href={speaker.headshotGalleryUrl}>Headshot gallery</a>

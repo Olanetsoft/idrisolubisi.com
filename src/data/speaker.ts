@@ -104,9 +104,19 @@ export const speaker = {
       href: site.links.github,
     },
     {
+      category: "YouTube",
+      display: "youtube.com/@olanetsoft",
+      href: site.links.youtubeChannel,
+    },
+    {
       category: "Sessionize",
       display: "sessionize.com/olanetsoft",
       href: site.links.sessionize,
+    },
+    {
+      category: "Technical Blog",
+      display: "blog.idrisolubisi.com",
+      href: site.links.blog,
     },
     {
       category: "Linktree / Publications",

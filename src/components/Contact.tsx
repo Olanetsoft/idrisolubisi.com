@@ -27,7 +27,7 @@ const SOCIALS: { label: string; href: string; icon: BrandName; note?: string }[]
     note: followers(roundedDown(githubFollowers)),
   },
   { label: "X", href: site.links.x, icon: "x", note: followers(site.profile.xFollowers) },
-  { label: "YouTube", href: site.links.youtube, icon: "youtube" },
+  { label: "YouTube", href: site.links.youtubeChannel, icon: "youtube" },
   {
     label: "Blog",
     href: site.links.blog,
