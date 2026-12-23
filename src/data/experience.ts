@@ -19,7 +19,7 @@ export const experience: Role[] = [
       "AI tooling: Built and open-sourced the Midnight MCP server over a weekend from a support pattern, adding a hosted compiler verification gate (10,000+ downloads, 11,900+ agent tool calls).",
       "AI docs & support insights: Led the AI-retrieval docs overhaul (SSR, llms.txt), ran the docs AI assistant, and used 784 queries (15% unanswered) to drive tutorials and videos.",
       "Production reliability: Kept example repos production-current with SDK migration audits, CI on every repo, release monitoring, on-call rotation, and a 48-hour triage-to-ship runbook landing upstream fixes.",
-      "Partner engineering: Led end-to-end partner integrations with engineering leads, fed reproducible findings to Product and Engineering, built create-mn-app (9,000+ npm downloads), and taught at University of Zurich.",
+      "Partner engineering: Led end-to-end partner integrations with engineering leads, fed reproducible findings to Product and Engineering, built create-mn-app (9,000+ npm downloads), and taught at Imperial College London and University of Zurich.",
       "Education programmes: Launched Midnight Academy (1,576 enrolled, 1,120+ certified), Compact Playground, a 12-part video series, and two compile-gated content-bounty cohorts (20 tutorials published).",
     ],
     period: "Sep 2025–Sep 2026",

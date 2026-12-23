@@ -2904,7 +2904,7 @@ html:has(.video-dialog[open]) body {
    They leave the On stage list below, so nothing shows twice. */
 .highlights {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--box-gap);
   margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
@@ -2955,6 +2955,11 @@ html:has(.video-dialog[open]) body {
   font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--text-3);
+}
+@media (max-width: 1023px) {
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 759px) {
   .highlights {
@@ -3490,8 +3495,7 @@ html:has(.video-dialog[open]) body {
    width, the other two side by side under it with their captions below. */
 .stage-photos {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--box-gap);
   margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
@@ -3500,21 +3504,15 @@ html:has(.video-dialog[open]) body {
   display: grid;
   margin: 0;
 }
-.stage-photo--lead {
-  grid-row: 1 / -1;
-}
 .stage-photo-link {
   position: relative;
   display: block;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   min-height: 0;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--well);
   cursor: zoom-in;
-}
-.stage-photo--lead .stage-photo-link {
-  aspect-ratio: 3 / 2;
 }
 .stage-photo-link img {
   position: absolute;
@@ -3566,21 +3564,13 @@ html:has(.video-dialog[open]) body {
 @media (max-width: 759px) {
   .stage-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
     gap: 1rem 0.75rem;
-  }
-  .stage-photo--lead {
-    grid-column: 1 / -1;
-    grid-row: auto;
   }
   .stage-photo {
     align-content: start;
     gap: 0.5rem;
   }
   .stage-photo-link {
-    height: auto;
-  }
-  .stage-photo:not(.stage-photo--lead) .stage-photo-link {
     aspect-ratio: 4 / 3;
   }
   /* Phones: every caption goes under its picture, in the text face. */
@@ -5505,7 +5495,7 @@ html:has(.video-dialog[open]) body {
 }
 .speaker-stage-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
