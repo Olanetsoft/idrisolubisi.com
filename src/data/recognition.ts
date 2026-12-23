@@ -51,6 +51,34 @@ export const recognition: Recognition[] = [
     detail: "On freeCodeCamp’s top contributor lists for 2021, 2022, 2023 and 2025",
   },
   {
+    title: "Nominated as a GitHub Star for open-source and community impact",
+    by: "GitHub Stars",
+    date: "2021-08",
+    href: "https://x.com/olanetsoft/status/1431212394894827522",
+    kind: "award",
+  },
+  {
+    title: "Top 10 Writer and Top Reader awards (50,000+ active community)",
+    by: "Hashnode",
+    date: "2021-12",
+    href: "https://blog.idrisolubisi.com/2021-in-review-the-good-the-bad-and-the-ugly",
+    kind: "award",
+  },
+  {
+    title: "OSCA Hero Award for open-source leadership and community contribution",
+    by: "Open Source Community Africa",
+    date: "2021",
+    href: "https://oscafrica.org/",
+    kind: "award",
+  },
+  {
+    title: "Country Ambassador for global hackathons and developer programmes",
+    by: "AngelHack",
+    date: "2021",
+    href: "https://blog.idrisolubisi.com/2021-in-review-the-good-the-bad-and-the-ugly",
+    kind: "endorsement",
+  },
+  {
     title: "Interview: Web3 Afrika, empowering African Web3 builders",
     by: "Developer DAO / DevNTell",
     date: "2024-11-08",
@@ -70,6 +98,13 @@ export const recognition: Recognition[] = [
     date: "2024-06-24",
     href: "https://creators.spotify.com/pod/profile/paloma0842/episodes/Building-communities-and-cross-chain-dapps-wIdris-Olubisi-e2l7oq5",
     kind: "podcast",
+  },
+  {
+    title: "How Idris Olubisi built a global career in Web3 from Nigeria",
+    by: "Accrue",
+    date: "2023",
+    href: "https://blog.useaccrue.com/how-idris-olubisi-built-a-global-web3-career-from-nigeria",
+    kind: "press",
   },
   {
     title: "Idris Olubisi’s journey from coding on a phone to building developer communities",

@@ -97,7 +97,9 @@ export const speaker = {
       href: site.links.freecodecamp,
     },
     { text: "Former Backend Lead at SheCodeAfrica (50,000+ women in tech)" },
-    { text: "Global keynote speaker, live-coding instructor & UK Global Talent endorsee" },
+    {
+      text: "International keynote speaker, hackathon judge & UK Global Talent endorsee",
+    },
   ] as readonly { text: string; href?: string }[],
   bios: [
     {
@@ -259,16 +261,28 @@ export const speaker = {
       href: "https://www.freecodecamp.org/news/freecodecamp-top-open-source-contributors-2025/",
     },
     {
-      by: "Technext",
-      title: "Idris Olubisi is championing Web3 inclusion in Africa beyond limits",
-      kind: "Founder spotlight",
-      href: "https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/",
+      by: "GitHub Stars",
+      title: "Nominated as a GitHub Star for open-source and developer community impact",
+      kind: "Nomination",
+      href: "https://x.com/olanetsoft/status/1431212394894827522",
+    },
+    {
+      by: "Hashnode",
+      title: "Top 10 Writer and Top Reader awards among 50,000+ active community members",
+      kind: "Awards",
+      href: "https://blog.idrisolubisi.com/2021-in-review-the-good-the-bad-and-the-ugly",
     },
     {
       by: "Open Source Community Africa",
       title: "OSCA Hero Award for open-source leadership and community contribution",
       kind: "Honour",
       href: "https://oscafrica.org/",
+    },
+    {
+      by: "Technext",
+      title: "Idris Olubisi is championing Web3 inclusion in Africa beyond limits",
+      kind: "Founder spotlight",
+      href: "https://technext24.com/founders-spotlight/idris-olubisi-championing-web3-africa/",
     },
   ] satisfies readonly SpeakerRecognitionItem[],
   logistics: [
