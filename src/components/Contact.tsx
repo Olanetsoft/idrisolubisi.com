@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import { githubFollowers } from "@/lib/generated";
 import { ContactForm } from "./ContactForm";
@@ -26,7 +27,7 @@ const SOCIALS: { label: string; href: string; icon: BrandName; note?: string }[]
     note: followers(roundedDown(githubFollowers)),
   },
   { label: "X", href: site.links.x, icon: "x", note: followers(site.profile.xFollowers) },
-  { label: "YouTube", href: site.links.youtube, icon: "youtube" },
+  { label: "YouTube", href: site.links.youtubeChannel, icon: "youtube" },
   {
     label: "Blog",
     href: site.links.blog,
@@ -90,6 +91,7 @@ export function Contact() {
                   </div>
                 ))}
                 <p className="organisers-links">
+                  <Link href="/speaker">Full speaker profile &amp; kit</Link>
                   <a href={site.links.photos}>Headshots and photos</a>
                   <a href={site.links.sessionize}>Speaker profile on Sessionize</a>
                 </p>

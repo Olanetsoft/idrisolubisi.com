@@ -59,7 +59,9 @@ export function SiteNav({ blogUrl }: { blogUrl: string }) {
     ? scrolled
     : pathname.startsWith("/work") || pathname.startsWith("/tools")
       ? "work"
-      : null;
+      : pathname.startsWith("/speaker")
+        ? "talks"
+        : null;
   const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   useGlideIndicator(active, navRef, barRef);
@@ -142,7 +144,9 @@ export function MobileMenu({ blogUrl }: { blogUrl: string }) {
     ? scrolled
     : pathname.startsWith("/work") || pathname.startsWith("/tools")
       ? "work"
-      : null;
+      : pathname.startsWith("/speaker")
+        ? "talks"
+        : null;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);

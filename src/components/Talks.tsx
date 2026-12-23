@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/data/site";
 import {
   KIND,
@@ -122,6 +123,7 @@ export function Talks() {
             <MoreToggle listId="talk-videos" noun="talk videos" />
           )}
           <p className="more-link more-links">
+            <Link href="/speaker">Speaker profile &amp; kit</Link>
             <a href={site.links.youtube}>All talks on YouTube</a>
             <a href={site.links.sessionize}>Speaker profile on Sessionize</a>
           </p>
