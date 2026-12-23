@@ -133,8 +133,8 @@ export const speaker = {
         "A tactical keynote on using open-source contributions, consistent technical writing, and community leadership to build a global career from anywhere.",
     },
   ] satisfies readonly SpeakerSession[],
-  /** Two curated recordings from `src/data/videos.ts` (studio explainer + live technical workshop). */
-  sampleVideoIds: ["oGDSMDejUkE", "j6KF0qWJw08"] as const,
+  /** Two curated recordings from `src/data/videos.ts` (NIGHT vs DUST tutorial + live Axelar developer workshop). */
+  sampleVideoIds: ["CPquHr_p5Y0", "j6KF0qWJw08"] as const,
   logisticsSummary:
     "Keynotes, technical talks, live-coding workshops, panels, fireside chats & university lectures · In-person & virtual · English & Yoruba · Slides shared in advance.",
   recognitions: [
