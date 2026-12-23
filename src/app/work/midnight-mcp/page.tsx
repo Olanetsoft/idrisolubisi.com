@@ -9,6 +9,7 @@ import { site } from "@/data/site";
 const { path, title, description, published } = midnightMcp;
 const pageTitle = `${title} case study`;
 const image = "/images/work/midnight-mcp-card.jpg";
+const ogImage = `${path}/opengraph-image`;
 
 const TOC_ITEMS = [
   { id: "mcp-problem", label: "The bottleneck" },
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     title: pageTitle,
     description,
     publishedTime: published,
-    images: [{ url: image, width: 1280, height: 800 }],
+    images: [{ url: ogImage, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     creator: `@${site.handle}`,
     title: pageTitle,
     description,
-    images: [image],
+    images: [ogImage],
   },
 };
 
@@ -48,7 +49,7 @@ const jsonLd = {
   datePublished: published,
   url: `${site.url}${path}`,
   mainEntityOfPage: `${site.url}${path}`,
-  image: `${site.url}${image}`,
+  image: `${site.url}${ogImage}`,
   author: { "@id": `${site.url}/#person` },
   about: {
     "@type": "SoftwareApplication",
