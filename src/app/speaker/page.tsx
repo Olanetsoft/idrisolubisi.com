@@ -3,15 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaseToc } from "@/components/CaseToc";
 import { CopyButton } from "@/components/CopyCommand";
+import { VideoRow } from "@/components/ListRows";
 import { SpeakerBioTabs, SpeakerPrintButton } from "@/components/SpeakerBioTabs";
+import { VideoDialog } from "@/components/VideoDialog";
 import { site } from "@/data/site";
 import { countWords, speaker } from "@/data/speaker";
 import { KIND, eventName, stagePhotos, talkCity, talks } from "@/data/talks";
+import { featuredVideos } from "@/data/videos";
 
 const TOC_ITEMS = [
   { id: "speaker-bios", label: "Bios" },
   { id: "speaker-media", label: "Headshots & photos" },
-  { id: "speaker-talks", label: "Topics & talks" },
+  { id: "speaker-talks", label: "Topics & abstracts" },
   { id: "speaker-links", label: "Links & handles" },
   { id: "speaker-contact", label: "Organiser contact" },
 ] as const;
@@ -26,6 +29,9 @@ const SELECTED_EVENTS = new Set([
 ]);
 
 const selectedTalks = talks.filter((t) => SELECTED_EVENTS.has(t.event));
+const sampleVideos = speaker.sampleVideoIds
+  .map((id) => featuredVideos.find((video) => video.id === id))
+  .filter((video): video is (typeof featuredVideos)[number] => Boolean(video));
 
 export const metadata: Metadata = {
   title: speaker.pageTitle,
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     title: `${speaker.pageTitle} · ${site.name}`,
     description: speaker.description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/speaker/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -46,7 +52,7 @@ export const metadata: Metadata = {
     creator: `@${site.handle}`,
     title: `${speaker.pageTitle} · ${site.name}`,
     description: speaker.description,
-    images: ["/opengraph-image"],
+    images: ["/speaker/opengraph-image"],
   },
 };
 
@@ -241,9 +247,10 @@ export default function SpeakerProfilePage() {
         </section>
 
         <section className="case-section" aria-labelledby="speaker-talks">
-          <h2 id="speaker-talks">Topics &amp; selected talks</h2>
+          <h2 id="speaker-talks">Topics, ready-to-book talks &amp; clips</h2>
           <p className="case-section-sub">
-            Keynotes, live-coding workshops, technical deep dives, panels, and university lectures.
+            Available for keynotes, technical talks, live-coding workshops, panels, and university
+            guest lectures.
           </p>
 
           <ul className="speaker-topics" aria-label="Speaking topics">
@@ -252,6 +259,44 @@ export default function SpeakerProfilePage() {
             ))}
           </ul>
 
+          <h3 className="speaker-subhead">Ready-to-deliver sessions</h3>
+          <div className="speaker-sessions-grid">
+            {speaker.sessions.map((session) => (
+              <div key={session.title} className="speaker-card speaker-session-card">
+                <div className="speaker-card-head">
+                  <div className="speaker-card-title-group">
+                    <p className="speaker-card-kicker">{session.format}</p>
+                    <h4 className="speaker-session-title">{session.title}</h4>
+                  </div>
+                  <CopyButton
+                    value={`${session.title}\n\n${session.abstract}`}
+                    label={`Copy abstract for ${session.title}`}
+                  />
+                </div>
+                <p className="speaker-session-abstract">{session.abstract}</p>
+                <p className="speaker-session-audience">Audience: {session.audience}</p>
+              </div>
+            ))}
+          </div>
+
+          {sampleVideos.length > 0 && (
+            <div className="speaker-clips">
+              <div className="speaker-clips-head">
+                <h3 className="speaker-subhead">Speaking clips (organiser preview)</h3>
+                <p className="speaker-clips-note">
+                  Two quick recordings to preview delivery style before booking.
+                </p>
+              </div>
+              <VideoDialog />
+              <ul className="videos speaker-videos">
+                {sampleVideos.map((video) => (
+                  <VideoRow key={video.id} video={video} eager />
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <h3 className="speaker-subhead">Selected past appearances</h3>
           <ul className="row-list speaker-talk-list">
             {selectedTalks.map((talk) => {
               const city = talkCity(talk);
@@ -309,10 +354,19 @@ export default function SpeakerProfilePage() {
         </section>
 
         <section className="case-section" aria-labelledby="speaker-contact">
-          <h2 id="speaker-contact">Organiser contact</h2>
+          <h2 id="speaker-contact">Organiser contact &amp; logistics</h2>
           <p className="case-section-sub">
             For speaking invitations, event logistics, and backstage speaker groups.
           </p>
+
+          <dl className="speaker-logistics-grid">
+            {speaker.logistics.map((item) => (
+              <div key={item.label} className="speaker-logistics-item">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
 
           <div className="speaker-card speaker-contact-card">
             <div className="speaker-contact-primary">
