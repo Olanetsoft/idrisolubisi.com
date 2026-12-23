@@ -95,7 +95,7 @@ export const speaker = {
         "Idris Olubisi is a software and AI engineer and developer relations lead based in the UK. He learned to code on a phone while studying electrical engineering, and has since spent seven years building software and teaching developers how to use it.",
         "On the engineering side, he has built a multi-tenant payment service used by 50,000+ people and run an AI agent platform that traded real funds for close to 100 users. His open-source work includes an MCP server that passed 10,000 downloads and Agent Lookout, a local dashboard for Claude Code and Codex sessions.",
         "In developer relations, he was the first hire in the function at a cross-chain protocol, where he supported 100,000+ developers and cut integration setup time by 55% with one reference implementation. He later launched a developer academy from zero that enrolled 1,576 builders and certified more than 1,120 of them.",
-        "His tutorials and content have over 10 million reach. He has given 100+ talks and workshops, at Devcon, ETHCC, CityJS, OsmoCon in Paris, DevFest events across Africa and the University of Zurich summer school.",
+        "His tutorials and content have over 10 million reach. He has given 100+ talks and workshops, at Devcon, ETHCC, CityJS, OsmoCon in Paris, Imperial College London, DevFest events across Africa and the University of Zurich summer school.",
         "He founded Web3 Afrika, a developer community with 15,000+ reach, is an Open Source Community Africa (OSCA) Hero, and is a member of the Developer DAO Editorial Guild.",
       ],
     },
@@ -159,7 +159,14 @@ export const speaker = {
     {
       event: "University of Zurich International Summer School",
       year: "2026",
-      role: "Guest lecture",
+      role: "Guest lecture · “How a public blockchain keeps secrets, with Midnight”",
+      href: "https://www.linkedin.com/posts/idris-olubisi_midnight-zeroknowledge-blockchain-activity-7483847149529624576-rScf",
+    },
+    {
+      event: "Imperial College London (UK AI Agent Hack)",
+      year: "2025",
+      role: "Workshop · Building privacy-preserving apps with ZK proofs (400+ builders)",
+      href: "https://www.linkedin.com/posts/idris-olubisi_flew-to-london-gave-a-workshop-at-imperial-activity-7405279282857529344-tn2N",
     },
     {
       event: "ETHCC",

@@ -20,7 +20,7 @@ export type Talk = {
   href?: string;
   note?: string;
   /** Shown as a card at the top of Talks instead of in the On stage list. */
-  highlight?: "Keynote" | "Guest lecture";
+  highlight?: "Keynote" | "Guest lecture" | "Workshop";
   /**
    * The event's last day (ISO). Give every new talk one: until that day it is
    * marked upcoming, and once it has passed the newest dated talk becomes the
@@ -95,10 +95,14 @@ export const talks: Talk[] = [
   },
   {
     event: "University of Zurich International Summer School",
-    title: "On Midnight",
+    title: "How a public blockchain keeps secrets, with Midnight",
     year: "2026",
+    location: "Zurich",
     kind: "Lecture",
+    note: "Deep Dive into Blockchain 2026",
     highlight: "Guest lecture",
+    date: "2026-07-17",
+    href: "https://www.linkedin.com/posts/idris-olubisi_midnight-zeroknowledge-blockchain-activity-7483847149529624576-rScf",
   },
   {
     event: "Midnight",
@@ -106,6 +110,18 @@ export const talks: Talk[] = [
       "Bi-weekly fireside chats on AI-assisted developer tooling, including a demo of the Midnight MCP server",
     year: "2025–26",
     kind: "Fireside chat",
+  },
+  {
+    event: "Imperial College London (UK AI Agent Hack)",
+    title: "Building privacy-preserving applications with zero-knowledge proofs",
+    year: "2025",
+    location: "London",
+    kind: "Workshop",
+    note: "400+ builders · Imperial Blockchain & AI Groups",
+    highlight: "Workshop",
+    date: "2025-12-12",
+    photo: "/images/talks/imperial-college-workshop.jpg",
+    href: "https://www.linkedin.com/posts/idris-olubisi_flew-to-london-gave-a-workshop-at-imperial-activity-7405279282857529344-tn2N",
   },
   {
     event: "Blockfest Africa 2025",
@@ -317,6 +333,14 @@ export const stagePhotos: StagePhoto[] = [
     alt: "Idris at a clear lectern, speaking to a full hall at Blockfest Africa",
     tag: "Keynote · Blockfest Africa · Lagos 2025",
     position: "70% 50%",
+  },
+  {
+    src: "/images/talks/imperial-college-workshop.jpg",
+    width: 960,
+    height: 640,
+    alt: "Idris teaching a live workshop at Imperial College London during the UK AI Agent Hack, with Compact code on dual lecture-hall screens",
+    tag: "Workshop · Imperial College London · 2025",
+    position: "48% 50%",
   },
   {
     src: "/images/talks/mara-roadshow-stage.jpg",

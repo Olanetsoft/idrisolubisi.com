@@ -68,21 +68,14 @@ export function Talks() {
         <PhotoDialog photos={stagePhotos} />
         <div className="stage-photos">
           {stagePhotos.map((p, i) => (
-            <figure
-              key={p.src}
-              className={i === 0 ? "stage-photo stage-photo--lead" : "stage-photo"}
-            >
+            <figure key={p.src} className="stage-photo">
               <a className="stage-photo-link" href={p.src} data-photo={i} aria-haspopup="dialog">
                 <Image
                   src={p.src}
                   alt={p.alt}
                   width={p.width}
                   height={p.height}
-                  sizes={
-                    i === 0
-                      ? "(max-width: 759px) calc(100vw - 32px), (max-width: 1023px) 62vw, 640px"
-                      : "(max-width: 759px) 46vw, (max-width: 1023px) 31vw, 320px"
-                  }
+                  sizes="(max-width: 759px) 46vw, (max-width: 1023px) 46vw, 590px"
                   style={p.position ? { objectPosition: p.position } : undefined}
                 />
                 <span className="sr-only"> (open full photo)</span>
