@@ -53,6 +53,9 @@ export function renderLlmsTxt(): string {
   push(
     `- [Full profile](${site.url}/llms-full.txt): every role with its results, all projects with stacks and links, talks, writing, skills and recognition`,
   );
+  push(
+    `- [Speaker profile & press kit](${site.url}/speaker): copy-ready bios, headshots, stage photos, speaking topics and organiser links`,
+  );
   push(`- [CV (PDF)](${site.url}${site.resumeUrl})`);
   push("");
 
@@ -72,7 +75,8 @@ export function renderLlmsTxt(): string {
   push(`- [LogRocket author page](${site.links.logrocket})`);
   push(`- [Medium](${site.links.medium})`);
   push(`- [Talks and workshops on YouTube](${site.links.youtube})`);
-  push(`- [Speaker profile](${site.links.sessionize})`);
+  push(`- [Speaker profile & press kit](${site.url}/speaker)`);
+  push(`- [Sessionize speaker profile](${site.links.sessionize})`);
   push("");
 
   push("## Optional", "");

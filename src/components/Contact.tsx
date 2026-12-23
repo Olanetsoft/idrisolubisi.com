@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import { githubFollowers } from "@/lib/generated";
 import { ContactForm } from "./ContactForm";
@@ -90,6 +91,7 @@ export function Contact() {
                   </div>
                 ))}
                 <p className="organisers-links">
+                  <Link href="/speaker">Full speaker profile &amp; kit</Link>
                   <a href={site.links.photos}>Headshots and photos</a>
                   <a href={site.links.sessionize}>Speaker profile on Sessionize</a>
                 </p>

@@ -54,6 +54,14 @@ const COMMANDS: readonly Command[] = [
     action: { kind: "route", href: "/tools/ai-readiness" },
   },
   {
+    id: "speaker-profile",
+    group: "Case studies & tools",
+    label: "Speaker profile & press kit",
+    hint: "/speaker",
+    keywords: "speaker profile bio headshot press kit organisers conference talks",
+    action: { kind: "route", href: "/speaker" },
+  },
+  {
     id: "work",
     group: "Navigate",
     label: "Projects",
@@ -132,6 +140,18 @@ const COMMANDS: readonly Command[] = [
     hint: "idrisolubisi.com",
     keywords: "copy url link share portfolio",
     action: { kind: "copy", text: site.url, notice: "Copied idrisolubisi.com" },
+  },
+  {
+    id: "copy-speaker-url",
+    group: "Actions",
+    label: "Copy speaker profile URL",
+    hint: "idrisolubisi.com/speaker",
+    keywords: "copy speaker url link share press kit organisers",
+    action: {
+      kind: "copy",
+      text: `${site.url}/speaker`,
+      notice: "Copied idrisolubisi.com/speaker",
+    },
   },
   {
     id: "copy-bio",

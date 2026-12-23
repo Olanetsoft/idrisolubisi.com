@@ -55,21 +55,31 @@ function useCopyState(): [CopyState, (next: "copied" | "failed") => void] {
 }
 
 /** A small "Copy" button for a value shown next to it, such as an email address. */
-export function CopyButton({ value, label }: { value: string; label: string }) {
+export function CopyButton({
+  value,
+  label,
+  text = "Copy",
+  className = "copy-button",
+}: {
+  value: string;
+  label: string;
+  text?: string;
+  className?: string;
+}) {
   const [state, flash] = useCopyState();
   const copied = state === "copied";
   return (
     <>
       <button
         type="button"
-        className="copy-button"
+        className={className}
         data-copied={copied || undefined}
         aria-label={label}
         onClick={async () => {
           flash((await copyText(value)) ? "copied" : "failed");
         }}
       >
-        {copied ? "Copied" : state === "failed" ? "Copy failed" : "Copy"}
+        {copied ? "Copied" : state === "failed" ? "Copy failed" : text}
       </button>
       <span className="sr-only" aria-live="polite">
         {copied ? "Copied to clipboard" : state === "failed" ? "Could not copy to clipboard" : ""}

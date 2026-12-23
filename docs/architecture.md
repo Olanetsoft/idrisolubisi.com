@@ -23,6 +23,7 @@ Single-page portfolio with supporting case-study and tool routes, ordered as:
 | The slow step (hero interactive clause): steps, dialog, physics, drawing          | `src/data/hero.ts`; `src/components/SlowStep.tsx`; `src/lib/slow-step.ts`                                                   |
 | Projects: Agent Harness and More builds                                           | `src/data/projects.ts`                                                                                                      |
 | Case studies (`/work/swoopagent`, `/work/midnight-mcp`, `/work/agent-lookout`)    | `src/data/swoopagent.ts`, `src/data/midnight-mcp.ts`, `src/data/agent-lookout.ts`; `src/app/work/*/page.tsx`; `CaseToc.tsx` |
+| Speaker profile & press kit (`/speaker`)                                          | `src/data/speaker.ts`; `src/app/speaker/page.tsx`; `src/components/SpeakerBioTabs.tsx`                                      |
 | AI readiness check (`/tools/ai-readiness`): fetcher, checks, Netlify Function API | `src/lib/ai-readiness.ts`; `netlify/functions/ai-check.mts`                                                                 |
 | Talks (Latest card is newest dated talk), speaking topics                         | `src/data/talks.ts`                                                                                                         |
 | Videos under Talks and workshops                                                  | `src/data/videos.ts`                                                                                                        |

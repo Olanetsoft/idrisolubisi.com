@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import { Bloom } from "./Bloom";
 import { BrandWordmark } from "./BrandMark";
@@ -47,6 +48,7 @@ export function SiteFooter() {
             <div className="footer-col">
               <p className="footer-heading">Resources</p>
               <div className="footer-links">
+                <Link href="/speaker">Speaker profile</Link>
                 <a href={site.resumeUrl}>CV (PDF)</a>
                 <a href="/llms.txt" translate="no">
                   llms.txt
