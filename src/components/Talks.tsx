@@ -48,7 +48,6 @@ export function Talks() {
       <div className="container">
         <div className="section-head">
           <SectionLabel id="talks">Talks and workshops</SectionLabel>
-          <p className="lede">On stage and on camera.</p>
           <ThreeDoor stage="flipped-phone" href="#talks" label="Turn the phone over">
             <g transform="rotate(14 22 22)">
               <rect x="13.5" y="4.5" width="17" height="35" rx="3.5" />
@@ -148,7 +147,7 @@ export function Talks() {
                 year={t.year}
                 event={eventName(t)}
                 href={t.href}
-                kind={shownKind.join(" · ")}
+                kind={shownKind.join(", ")}
                 heard={t.href ? [...kind, t.year].join(", ") : undefined}
                 extra={i >= STAGES_SHOWN || undefined}
               />

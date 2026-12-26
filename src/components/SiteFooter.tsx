@@ -2,7 +2,6 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Bloom } from "./Bloom";
 import { BrandWordmark } from "./BrandMark";
-import { LondonClock } from "./LondonClock";
 
 const SECTIONS = [
   { href: "/#work", label: "Projects" },
@@ -13,10 +12,9 @@ const SECTIONS = [
   { href: "/#contact", label: "Contact" },
 ];
 
-/** Brand identity, tidy grouped navigation, and a minimal bottom sign-off. */
+/** Brand identity, grouped navigation, and a quiet bottom sign-off. */
 export function SiteFooter() {
-  const now = new Date();
-  const updated = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(now);
+  const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
       <div className="container">
@@ -26,11 +24,7 @@ export function SiteFooter() {
               <BrandWordmark className="footer-wordmark" />
             </a>
             <p className="footer-tagline">{site.role}</p>
-            <p className="footer-origin">
-              <span>Built in London, rooted in Lagos</span>
-              <span aria-hidden="true">·</span>
-              <LondonClock />
-            </p>
+            <p className="footer-origin">Built in London, rooted in Lagos</p>
           </div>
 
           <div className="footer-columns">
@@ -80,9 +74,8 @@ export function SiteFooter() {
         <div className="footer-meta">
           <p className="footer-copy">
             <span>
-              <Bloom />© {now.getFullYear()} <span translate="no">{site.name}</span>
+              <Bloom />© {year} <span translate="no">{site.name}</span>
             </span>
-            <span className="footer-updated">Updated {updated}</span>
           </p>
           <p className="footer-top-link">
             <a href="#top">Back to top ↑</a>

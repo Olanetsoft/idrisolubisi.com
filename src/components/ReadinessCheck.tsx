@@ -126,27 +126,23 @@ export function ReadinessCheck() {
             type="submit"
             aria-disabled={state.kind === "checking" ? true : undefined}
           >
-            {state.kind === "checking" ? "Checking…" : "Check"}
+            {state.kind === "checking" ? "Checking…" : "Check site"}
           </button>
         </div>
-        <p id="readiness-note" className="readiness-note">
-          Reads only public files from the one site you name. Nothing is stored.
-          {state.kind === "idle" && (
-            <>
-              {" "}
-              <button
-                type="button"
-                className="readiness-sample"
-                onClick={() => {
-                  setValue(SAMPLE_SITE);
-                  run(SAMPLE_SITE);
-                }}
-              >
-                Try <span translate="no">{SAMPLE_SITE}</span>
-              </button>
-            </>
-          )}
-        </p>
+        {state.kind === "idle" && (
+          <p id="readiness-note" className="readiness-note">
+            <button
+              type="button"
+              className="readiness-sample"
+              onClick={() => {
+                setValue(SAMPLE_SITE);
+                run(SAMPLE_SITE);
+              }}
+            >
+              Try <span translate="no">{SAMPLE_SITE}</span>
+            </button>
+          </p>
+        )}
       </form>
 
       <div aria-live="polite" className="readiness-status">
@@ -160,13 +156,10 @@ export function ReadinessCheck() {
 
       {state.kind === "idle" && (
         <div className="readiness-preview" aria-label="What this tool checks">
-          <p className="readiness-preview-label">Five live checks</p>
+          <p className="readiness-preview-label">Checks included</p>
           <ul className="readiness-preview-grid">
-            {CHECK_PREVIEW.map((item, i) => (
+            {CHECK_PREVIEW.map((item) => (
               <li key={item.name} className="readiness-preview-item">
-                <span className="readiness-preview-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="readiness-preview-name">{item.name}</span>
                 <span className="readiness-preview-note">{item.note}</span>
               </li>

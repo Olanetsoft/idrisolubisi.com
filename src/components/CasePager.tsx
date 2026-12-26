@@ -3,21 +3,18 @@ import Link from "next/link";
 const STUDIES = [
   {
     key: "swoopagent",
-    step: "01 Act",
     title: "SwoopAgent",
     href: "/work/swoopagent",
     note: "Claude trading agent behind a backend safety layer",
   },
   {
     key: "midnight-mcp",
-    step: "02 Verify",
     title: "Midnight MCP server",
     href: "/work/midnight-mcp",
     note: "Code search and compile gate for AI coding assistants",
   },
   {
     key: "agent-lookout",
-    step: "03 Observe",
     title: "Agent Lookout",
     href: "/work/agent-lookout",
     note: "Local observability dashboard for parallel AI agents",
@@ -26,7 +23,7 @@ const STUDIES = [
 
 export type StudyKey = (typeof STUDIES)[number]["key"];
 
-/** Guided Previous / Next navigation across the 3-act Agent Harness case studies. */
+/** Previous / Next navigation across the three flagship case studies. */
 export function CasePager({ current }: { current: StudyKey }) {
   const index = STUDIES.findIndex((s) => s.key === current);
   const prev = index > 0 ? STUDIES[index - 1] : null;
@@ -40,7 +37,7 @@ export function CasePager({ current }: { current: StudyKey }) {
             <span className="case-pager-arrow" aria-hidden="true">
               ←
             </span>{" "}
-            Previous · {prev.step}
+            Previous
           </span>
           <span className="case-pager-title">{prev.title}</span>
           <span className="case-pager-note">{prev.note}</span>
@@ -51,7 +48,7 @@ export function CasePager({ current }: { current: StudyKey }) {
       {next && (
         <Link className="case-pager-card case-pager-card--next" href={next.href}>
           <span className="case-pager-dir">
-            Next · {next.step}{" "}
+            Next{" "}
             <span className="case-pager-arrow" aria-hidden="true">
               →
             </span>

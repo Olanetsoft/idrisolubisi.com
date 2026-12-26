@@ -53,7 +53,7 @@ export function Hero() {
           </div>
           <div className="actions">
             <a className="btn btn--primary" href="#contact-form">
-              <span>Send a message</span>
+              <span>Send message</span>
               <span className="btn-arrow" aria-hidden="true">
                 →
               </span>

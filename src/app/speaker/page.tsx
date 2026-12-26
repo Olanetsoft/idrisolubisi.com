@@ -7,7 +7,7 @@ import { VideoRow } from "@/components/ListRows";
 import { SpeakerBioTabs, SpeakerPrintButton } from "@/components/SpeakerBioTabs";
 import { VideoDialog } from "@/components/VideoDialog";
 import { site } from "@/data/site";
-import { countWords, speaker } from "@/data/speaker";
+import { speaker } from "@/data/speaker";
 import { stagePhotos } from "@/data/talks";
 import { featuredVideos } from "@/data/videos";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: speaker.url,
     siteName: site.name,
     locale: "en_GB",
-    title: `${speaker.pageTitle} · ${site.name}`,
+    title: `${speaker.pageTitle}, ${site.name}`,
     description: speaker.description,
     images: [{ url: "/speaker/opengraph-image", width: 1200, height: 630 }],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: `@${site.handle}`,
     creator: `@${site.handle}`,
-    title: `${speaker.pageTitle} · ${site.name}`,
+    title: `${speaker.pageTitle}, ${site.name}`,
     description: speaker.description,
     images: ["/speaker/opengraph-image"],
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  name: `${speaker.pageTitle} · ${site.name}`,
+  name: `${speaker.pageTitle}, ${site.name}`,
   description: speaker.description,
   url: speaker.url,
   mainEntity: {
@@ -58,8 +58,6 @@ const jsonLd = {
 };
 
 export default function SpeakerProfilePage() {
-  const oneLinerWords = countWords([speaker.oneLiner]);
-
   return (
     <article className="container case case-layout speaker-page">
       <aside className="case-rail" aria-label="Speaker profile overview">
@@ -70,22 +68,15 @@ export default function SpeakerProfilePage() {
           {speaker.facts.map((fact) => (
             <div key={fact.label}>
               <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd
+                className={fact.mono ? "mono-value" : undefined}
+                translate={fact.mono ? "no" : undefined}
+              >
+                {fact.value}
+              </dd>
             </div>
           ))}
         </dl>
-        <div className="speaker-rail-actions">
-          <div className="speaker-rail-share">
-            <span className="speaker-rail-label">Shareable URL</span>
-            <CopyButton value={speaker.url} label="Copy speaker profile URL" />
-          </div>
-          <p className="speaker-rail-url" translate="no">
-            idrisolubisi.com/speaker
-          </p>
-          <div className="speaker-rail-print">
-            <SpeakerPrintButton className="speaker-rail-btn" />
-          </div>
-        </div>
         <CaseToc items={TOC_ITEMS} />
       </aside>
 
@@ -95,7 +86,7 @@ export default function SpeakerProfilePage() {
         </Link>
 
         <header className="case-head">
-          <p className="case-kicker">Speaker profile &amp; press kit</p>
+          <p className="case-kicker">Speaker profile</p>
           <h1>{site.name}</h1>
           <p className="case-lede">{speaker.intro}</p>
 
@@ -109,17 +100,22 @@ export default function SpeakerProfilePage() {
             <CopyButton
               value={speaker.url}
               label="Copy speaker profile URL"
-              text="Copy page link"
+              text="Copy link"
               className="btn btn--secondary speaker-btn-action"
             />
-            <SpeakerPrintButton className="btn btn--secondary speaker-btn-action speaker-mobile-print" />
+            <SpeakerPrintButton className="btn btn--secondary speaker-btn-action" />
           </div>
 
           <dl className="case-facts">
             {speaker.facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
+                <dd
+                  className={fact.mono ? "mono-value" : undefined}
+                  translate={fact.mono ? "no" : undefined}
+                >
+                  {fact.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -135,30 +131,13 @@ export default function SpeakerProfilePage() {
 
         <section className="case-section" aria-labelledby="speaker-bios">
           <h2 id="speaker-bios">Bios &amp; title</h2>
-          <p className="case-section-sub">
-            One-click copy for event programmes, websites, press notes, and MC introductions.
-          </p>
 
-          <div className="speaker-quick-grid">
-            <div className="speaker-card speaker-quick-card">
-              <div className="speaker-card-head">
-                <div className="speaker-card-title-group">
-                  <p className="speaker-card-kicker">Speaker title</p>
-                </div>
-                <CopyButton value={speaker.speakerTitle} label="Copy speaker title" />
-              </div>
+          <div className="speaker-card speaker-title-bar">
+            <div className="speaker-card-title-group">
+              <p className="speaker-card-kicker">Speaker title</p>
               <p className="speaker-quick-value">{speaker.speakerTitle}</p>
             </div>
-
-            <div className="speaker-card speaker-quick-card">
-              <div className="speaker-card-head">
-                <div className="speaker-card-title-group">
-                  <p className="speaker-card-kicker">One-liner · {oneLinerWords} words</p>
-                </div>
-                <CopyButton value={speaker.oneLiner} label="Copy one-liner bio" />
-              </div>
-              <p className="speaker-quick-value">{speaker.oneLiner}</p>
-            </div>
+            <CopyButton value={speaker.speakerTitle} label="Copy speaker title" />
           </div>
 
           <SpeakerBioTabs bios={speaker.bios} />
@@ -182,15 +161,15 @@ export default function SpeakerProfilePage() {
               />
             </div>
             <div className="speaker-headshot-body">
-              <p className="speaker-card-kicker">Primary headshot</p>
               <h3>Official studio portrait</h3>
               <p>
-                Full-resolution original ({speaker.headshotFileName}) on Google Drive for print and
-                stage screens, plus a web-ready JPG and the full press gallery.
+                Full-resolution original (
+                <span className="mono-value">{speaker.headshotFileName}</span>) on Google Drive for
+                print and stage screens, plus a web-ready JPG and press gallery.
               </p>
               <div className="speaker-headshot-links">
                 <a className="btn btn--secondary" href={speaker.headshotDriveUrl}>
-                  <span>{speaker.headshotFileName} (Full-res)</span>
+                  <span>Open full-res JPG</span>
                   <span className="btn-arrow" aria-hidden="true">
                     ↗
                   </span>
@@ -221,14 +200,14 @@ export default function SpeakerProfilePage() {
                       width={photo.width}
                       height={photo.height}
                       loading="eager"
-                      sizes="(max-width: 759px) calc(100vw - 32px), 260px"
+                      sizes="(max-width: 759px) calc(100vw - 32px), 440px"
                       style={photo.position ? { objectPosition: photo.position } : undefined}
                     />
                   </div>
                   <figcaption className="speaker-stage-cap">
                     <span>{photo.tag}</span>
                     <a href={photo.src} download={`idris-olubisi-${filename}`}>
-                      JPG ↓
+                      Download ↓
                     </a>
                   </figcaption>
                 </figure>
@@ -249,7 +228,7 @@ export default function SpeakerProfilePage() {
 
           {sampleVideos.length > 0 && (
             <div className="speaker-clips">
-              <p className="speaker-subhead">Sample clips (organiser preview)</p>
+              <p className="speaker-subhead">Sample clips</p>
               <VideoDialog />
               <ul className="videos speaker-videos">
                 {sampleVideos.map((video) => (
@@ -271,8 +250,9 @@ export default function SpeakerProfilePage() {
                     <div key={session.title} className="speaker-subcard">
                       <div className="speaker-card-head">
                         <div className="speaker-card-title-group">
-                          <p className="speaker-card-kicker">
-                            {session.area} · {session.format}
+                          <p className="speaker-card-meta">
+                            <span>{session.area}</span>
+                            <span>{session.format}</span>
                           </p>
                           <h3 className="speaker-session-title">{session.title}</h3>
                         </div>
@@ -330,8 +310,11 @@ export default function SpeakerProfilePage() {
         <section className="case-section" aria-labelledby="speaker-links">
           <h2 id="speaker-links">Links &amp; press</h2>
           <p className="case-section-sub">
-            Official profiles with one-click URL copy. Handle across platforms:{" "}
-            <strong translate="no">@{site.handle}</strong>.
+            Official profiles with one-click copy. Handle across platforms:{" "}
+            <strong className="mono-value" translate="no">
+              @{site.handle}
+            </strong>
+            .
           </p>
 
           <ul className="speaker-links-grid">
@@ -361,7 +344,6 @@ export default function SpeakerProfilePage() {
                     <li key={item.title} className="speaker-recognition-card">
                       <p className="speaker-recognition-meta">
                         <span>{item.by}</span>
-                        <span aria-hidden="true">·</span>
                         <span>{item.kind}</span>
                       </p>
                       <p className="speaker-recognition-title">
@@ -384,25 +366,22 @@ export default function SpeakerProfilePage() {
 
         <section className="case-section" aria-labelledby="speaker-contact">
           <h2 id="speaker-contact">Organiser contact</h2>
-          <p className="case-section-sub">
-            For speaking invitations, event logistics, and backstage speaker groups.
-          </p>
 
           <div className="speaker-card speaker-contact-card">
             <div className="speaker-contact-primary">
               <p>
                 Inviting Idris to speak, run a workshop, or join a panel? Send your event details or
-                book a quick 30-minute call.
+                book a 30-minute call.
               </p>
               <div className="speaker-contact-ctas">
                 <Link className="btn btn--primary" href="/#contact-form">
-                  <span>Send an invite</span>
+                  <span>Send invite</span>
                   <span className="btn-arrow" aria-hidden="true">
                     →
                   </span>
                 </Link>
                 <a className="btn btn--secondary" href={site.bookingUrl}>
-                  <span>Book a 30-min call</span>
+                  <span>Book 30-min call</span>
                   <span className="btn-arrow" aria-hidden="true">
                     ↗
                   </span>
@@ -411,18 +390,18 @@ export default function SpeakerProfilePage() {
             </div>
 
             <div className="speaker-contact-handles">
-              <p className="speaker-card-kicker">Direct handles (organiser coordination)</p>
+              <p className="speaker-card-kicker">Organiser coordination</p>
               <ul className="speaker-handle-list">
                 {speaker.organiserHandles.map((item) => (
                   <li key={item.platform} className="speaker-handle-row">
                     <div>
                       <span className="speaker-handle-platform">{item.platform}</span>
                       {item.href ? (
-                        <a href={item.href} className="speaker-handle-value">
+                        <a href={item.href} className="speaker-handle-value mono-value">
                           {item.handle} ↗
                         </a>
                       ) : (
-                        <span className="speaker-handle-value" translate="no">
+                        <span className="speaker-handle-value mono-value" translate="no">
                           {item.handle}
                         </span>
                       )}

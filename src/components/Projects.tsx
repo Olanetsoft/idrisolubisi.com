@@ -46,11 +46,7 @@ function ProjectCard({
   const opens = primary ? `opens ${OPENS[primary.label] ?? primary.label}` : undefined;
   return (
     <li id={project.key} data-extra={extra || undefined}>
-      {step && project.layer && (
-        <p className="step">
-          <span className="step-num">{String(step).padStart(2, "0")}</span> {project.layer}
-        </p>
-      )}
+      {step && project.layer && <p className="step">{project.layer}</p>}
       <WorkCard
         href={primary?.url}
         image={project.image}

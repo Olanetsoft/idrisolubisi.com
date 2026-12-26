@@ -1,18 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { countWords, type SpeakerBio } from "@/data/speaker";
 import { CopyButton } from "./CopyCommand";
 
 type BioTabId = SpeakerBio["id"] | "all";
 
+const VALID_TABS: readonly BioTabId[] = ["oneliner", "short", "medium", "full", "stage", "all"];
+
 /**
- * Interactive length picker for speaker bios so event organisers see one clean
- * bio at a time and copy the exact length they need in one click. Print styles
- * expand all bios cleanly on paper/PDF.
+ * URL-synced length picker (?bio=short|medium|full|stage|all) so organisers
+ * see one clean bio at a time, can copy it in one click, and can share a direct
+ * link to any bio tier. Print styles expand all bios cleanly on paper/PDF.
  */
 export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
   const [selected, setSelected] = useState<BioTabId>("short");
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("bio") as BioTabId | null;
+    if (param && VALID_TABS.includes(param)) {
+      const frame = requestAnimationFrame(() => setSelected(param));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, []);
+
+  function selectTab(next: BioTabId) {
+    setSelected(next);
+    const url = new URL(window.location.href);
+    if (next === "short") url.searchParams.delete("bio");
+    else url.searchParams.set("bio", next);
+    window.history.replaceState(null, "", url);
+  }
 
   return (
     <div className="speaker-bios">
@@ -30,7 +48,7 @@ export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
               aria-controls={`panel-bio-${bio.id}`}
               className="speaker-bio-tab"
               data-active={isActive || undefined}
-              onClick={() => setSelected(bio.id)}
+              onClick={() => selectTab(bio.id)}
             >
               <span>{bio.label}</span>
               <span className="speaker-bio-count">{words}w</span>
@@ -44,7 +62,7 @@ export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
           aria-selected={selected === "all"}
           className="speaker-bio-tab"
           data-active={selected === "all" || undefined}
-          onClick={() => setSelected("all")}
+          onClick={() => selectTab("all")}
         >
           <span>All</span>
         </button>
@@ -69,7 +87,6 @@ export function SpeakerBioTabs({ bios }: { bios: readonly SpeakerBio[] }) {
                   <h3 className="speaker-card-title">{bio.label}</h3>
                   <p className="speaker-card-meta">
                     <span>{words} words</span>
-                    <span aria-hidden="true">·</span>
                     <span>{bio.usage}</span>
                   </p>
                 </div>

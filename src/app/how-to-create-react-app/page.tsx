@@ -56,7 +56,7 @@ export default function ArchivedPost() {
       </Link>
       <header className="article-head">
         <h1>{title}</h1>
-        <p className="meta">15 February 2020 · archived from my old blog</p>
+        <p className="meta">15 February 2020, archived from my old blog</p>
       </header>
       <div className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
       <p className="article-foot">
