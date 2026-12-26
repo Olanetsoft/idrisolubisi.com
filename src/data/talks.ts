@@ -117,7 +117,7 @@ export const talks: Talk[] = [
     year: "2025",
     location: "London",
     kind: "Workshop",
-    note: "400+ builders · Imperial Blockchain & AI Groups",
+    note: "400+ builders, Imperial Blockchain & AI Groups",
     highlight: "Workshop",
     date: "2025-12-12",
     photo: "/images/talks/imperial-college-workshop.jpg",
@@ -331,7 +331,7 @@ export const stagePhotos: StagePhoto[] = [
     width: 1600,
     height: 1066,
     alt: "Idris at a clear lectern, speaking to a full hall at Blockfest Africa",
-    tag: "Keynote · Blockfest Africa · Lagos 2025",
+    tag: "Keynote, Blockfest Africa, Lagos 2025",
     position: "70% 50%",
   },
   {
@@ -339,7 +339,7 @@ export const stagePhotos: StagePhoto[] = [
     width: 960,
     height: 640,
     alt: "Idris teaching a live workshop at Imperial College London during the UK AI Agent Hack, with Compact code on dual lecture-hall screens",
-    tag: "Workshop · Imperial College London · 2025",
+    tag: "Workshop, Imperial College London, 2025",
     position: "48% 50%",
   },
   {
@@ -347,7 +347,7 @@ export const stagePhotos: StagePhoto[] = [
     width: 1600,
     height: 739,
     alt: "Idris presenting from the stage to rows of developers at long tables, with cameras and lights around the room",
-    tag: "Mara × Circle roadshow · 2022",
+    tag: "Mara × Circle roadshow, 2022",
     position: "96% 50%",
   },
   {
@@ -355,7 +355,7 @@ export const stagePhotos: StagePhoto[] = [
     width: 1600,
     height: 1280,
     alt: "Idris speaking at a lectern at Build Afrika, to a room of developers",
-    tag: "Build Afrika · Lagos 2025",
+    tag: "Build Afrika, Lagos 2025",
     position: "40% 55%",
   },
 ];

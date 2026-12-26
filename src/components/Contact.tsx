@@ -58,7 +58,7 @@ export function Contact() {
           <div className="contact-side">
             <p className="availability">{site.availability}</p>
             <a className="btn btn--secondary" href={site.bookingUrl}>
-              <span>Book a 30-min call</span>
+              <span>Book 30-min call</span>
               <span className="btn-arrow" aria-hidden="true">
                 ↗
               </span>

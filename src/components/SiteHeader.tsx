@@ -12,7 +12,6 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header-inner">
         <div className="brand-lockup">
-          <span className="header-live" aria-hidden="true" />
           <BrandLink name={site.name} />
         </div>
         {/* Passed in so the client nav does not pull the whole site data into the bundle. */}

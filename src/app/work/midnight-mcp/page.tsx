@@ -146,7 +146,7 @@ export default function MidnightMcpCaseStudy() {
           </p>
           <div className="case-foot-actions">
             <Link className="btn btn--primary" href="/#contact-form">
-              <span>Send a message</span>
+              <span>Send message</span>
               <span className="btn-arrow" aria-hidden="true">
                 →
               </span>

@@ -124,9 +124,8 @@ export function ArticleRow({
     <li className="row-item">
       <p className="card-kicker">
         <time dateTime={date}>{month}</time>
-        <span aria-hidden="true">·</span>
         <span className="sr-only">, </span>
-        {outlet}
+        <span>{outlet}</span>
       </p>
       <h3 className="card-title">
         <a className="card-link" href={href} title={title}>
