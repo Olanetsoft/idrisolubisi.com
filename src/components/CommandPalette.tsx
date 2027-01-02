@@ -54,6 +54,14 @@ const COMMANDS: readonly Command[] = [
     action: { kind: "route", href: "/tools/ai-readiness" },
   },
   {
+    id: "feed",
+    group: "Case studies & tools",
+    label: "Social & updates feed",
+    hint: "/feed",
+    keywords: "feed socials youtube instagram linkedin github blog updates videos",
+    action: { kind: "route", href: "/feed" },
+  },
+  {
     id: "speaker-profile",
     group: "Case studies & tools",
     label: "Speaker profile & press kit",

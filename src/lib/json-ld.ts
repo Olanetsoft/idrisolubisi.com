@@ -111,6 +111,7 @@ export const jsonLd = {
         site.links.github,
         site.links.linkedin,
         site.links.x,
+        site.links.instagram,
         site.links.blog,
         site.links.youtubeChannel,
         site.links.freecodecamp,

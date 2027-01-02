@@ -1,0 +1,42 @@
+{
+  "fetchedAt": "2027-01-02",
+  "channelId": "UCNI5jf7D6GhdZ1uBzBcCr5A",
+  "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNI5jf7D6GhdZ1uBzBcCr5A",
+  "videos": [
+    {
+      "id": "wo3sA7NNskY",
+      "title": "I learned to code on a phone. Welcome to my channel",
+      "url": "https://www.youtube.com/watch?v=wo3sA7NNskY",
+      "date": "2027-01-01",
+      "summary": "Welcome! I'm Idris, a software engineer and developer educator. I started on a mobile phone, and since then I've built software for telecoms, banks and fintechs,…"
+    },
+    {
+      "id": "GXbpxNgXqZk",
+      "title": "AI Is Coming. Become Dangerous or Become Replaceable.",
+      "url": "https://www.youtube.com/watch?v=GXbpxNgXqZk",
+      "date": "2026-04-02",
+      "summary": "A software engineer at a big tech company said, \"My manager tells me what to do, and I tell Claude to do it.\" He's not building. He's a middleman. And…"
+    },
+    {
+      "id": "6YZuqOUWYwE",
+      "title": "Stop Setting Goals. Build Systems That Run Themselves.",
+      "url": "https://www.youtube.com/watch?v=6YZuqOUWYwE",
+      "date": "2026-01-20",
+      "summary": "I Stopped Setting Goals. Everything Changed."
+    },
+    {
+      "id": "u9jnQJQITfs",
+      "title": "Stop Copy-Pasting Code Into ChatGPT Like a Caveman | Repomix",
+      "url": "https://www.youtube.com/watch?v=u9jnQJQITfs",
+      "date": "2026-01-01",
+      "summary": "Cursor and Copilot are great, but your context is trapped in your editor. Need a team review? Deep-dive debug session on Discord? One command gives you your entire…"
+    },
+    {
+      "id": "o-OrYvyN38M",
+      "title": "Fullstack Interchain dApp with Axelar",
+      "url": "https://www.youtube.com/watch?v=o-OrYvyN38M",
+      "date": "2023-06-05",
+      "summary": "An interchain decentralized application using React, Solidity, and Axelar General Message Passing that allows users to send messages between two chains."
+    }
+  ]
+}

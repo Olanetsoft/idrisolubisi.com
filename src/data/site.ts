@@ -59,6 +59,7 @@ export const site = {
     github: "https://github.com/Olanetsoft",
     linkedin: "https://www.linkedin.com/in/idris-olubisi/",
     x: "https://x.com/olanetsoft",
+    instagram: "https://www.instagram.com/olanetsoft/",
     blog: "https://blog.idrisolubisi.com/",
     youtube: "https://www.youtube.com/playlist?list=PLaZ7cT8J_HZbyPjlfLgFCCpA_rAbKaaqg",
     youtubeChannel: "https://www.youtube.com/@olanetsoft",

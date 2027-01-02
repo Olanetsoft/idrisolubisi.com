@@ -5,6 +5,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     {
+      url: `${site.url}/feed`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${site.url}/speaker`,
       lastModified: new Date("2026-12-23"),
       changeFrequency: "monthly",
