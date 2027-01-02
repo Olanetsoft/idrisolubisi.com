@@ -42,6 +42,7 @@ export function SiteFooter() {
             <div className="footer-col">
               <p className="footer-heading">Resources</p>
               <div className="footer-links">
+                <Link href="/feed">Feed</Link>
                 <Link href="/speaker">Speaker profile</Link>
                 <a href={site.resumeUrl}>CV (PDF)</a>
                 <a href="/llms.txt" translate="no">

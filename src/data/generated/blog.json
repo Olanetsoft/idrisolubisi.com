@@ -1,106 +1,166 @@
 {
-  "fetchedAt": "2026-10-14",
+  "fetchedAt": "2027-01-02",
   "feed": "https://blog.idrisolubisi.com/rss.xml",
   "posts": [
     {
+      "title": "What job hunting in 2026 actually looks like",
+      "url": "https://blog.idrisolubisi.com/what-job-hunting-in-2026-actually-looks-like",
+      "date": "2026-12",
+      "publishedAt": "2026-12-23",
+      "summary": "Filters before people, forward deployed engineers everywhere, and what I would tell a friend starting their search today.",
+      "image": "https://cdn.hashnode.com/uploads/covers/5d836af296a20d81186b5fc8/329fb1e9-87a6-4e0a-ac4f-5770f5468fff.png"
+    },
+    {
+      "title": "How to Build a Documentation Site with Thally",
+      "url": "https://blog.idrisolubisi.com/how-to-build-a-documentation-site-with-thally",
+      "date": "2026-10",
+      "publishedAt": "2026-10-29",
+      "summary": "I built Agent Lookout and I maintain it. It is an open-source tool for developers who run more than one AI coding agent at the same time. It has three…",
+      "image": "https://cdn.hashnode.com/uploads/covers/5d836af296a20d81186b5fc8/1abe5fcb-eafc-4ac2-9657-738085680c40.jpg"
+    },
+    {
       "title": "Building Your First Token: A Solidity Speedrun",
       "url": "https://blog.idrisolubisi.com/building-your-first-token-a-solidity-speedrun",
-      "date": "2025-08"
+      "date": "2025-08",
+      "publishedAt": "2025-08-01",
+      "summary": "Learn to create your own ERC20 token using Solidity with this beginner-friendly guide. Deploy contracts, manage token transfers, and ensure security",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/OBP4nCbDjIQ/upload/3a3294d96a4700cf5f10963d272084e8.jpeg"
     },
     {
       "title": "Depth Over Trend",
       "url": "https://blog.idrisolubisi.com/depth-over-trend",
-      "date": "2025-03"
+      "date": "2025-03",
+      "publishedAt": "2025-03-23",
+      "summary": "Explore the value of depth over trends in tech. Discover why deep understanding and skills win over fleeting market trends for lasting success",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/0YQOOxNT2V4/upload/3c26856be5dc97cd3e70b34461d92523.jpeg"
     },
     {
       "title": "How to Set Up Cross-Chain Messaging Between EVM and Cosmos",
       "url": "https://blog.idrisolubisi.com/how-to-set-up-cross-chain-messaging-between-evm-and-cosmos",
-      "date": "2024-11"
+      "date": "2024-11",
+      "publishedAt": "2024-11-28",
+      "summary": "Learn how to set up cross-chain messaging between EVM and Cosmos using Axelar GMP to build interoperable decentralized applications",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1732800673844/b5203736-18ad-4ec5-a9d3-18982ba3c8f7.jpeg"
     },
     {
       "title": "How Merkle Proofs Work",
       "url": "https://blog.idrisolubisi.com/how-merkle-proofs-work",
-      "date": "2024-05"
+      "date": "2024-05",
+      "publishedAt": "2024-05-31",
+      "summary": "You have millions of unique images in your gallery, each representing a piece of private or personal data stored on your phone. After an incident, you lost…",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1717104802886/35626d42-4ac8-4076-853e-e0def6846a78.png"
     },
     {
       "title": "Celebrating One Year Working on Axelar: Building the Interoperability Future",
       "url": "https://blog.idrisolubisi.com/celebrating-one-year-working-on-axelar-building-the-interoperability-future",
-      "date": "2024-04"
+      "date": "2024-04",
+      "publishedAt": "2024-04-04",
+      "summary": "Marking a Year of Contributions to Axelar: Pioneering the Future of Interoperability",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1712055615780/e777de7f-8a6e-4e9d-8654-2202b8aab7bb.jpeg"
     },
     {
       "title": "How to Build a Cross-chain Airdrop Dapp With Solidity, NextJs, and Axelar",
       "url": "https://blog.idrisolubisi.com/how-to-build-a-cross-chain-airdrop-dapp-with-solidity-nextjs-and-axelar",
-      "date": "2023-09"
+      "date": "2023-09",
+      "publishedAt": "2023-09-28",
+      "summary": "Create a cross-chain airdrop dApp using Solidity, Next.js, Axelar GMP; deploy contracts, interact with blockchains, and design token distribution fron...",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1695910899770/4fac3769-e7c8-47ea-80b6-9a93938ed421.png"
     },
     {
       "title": "How to Create an Interchain Token with Axelar in 4 Steps",
       "url": "https://blog.idrisolubisi.com/how-to-create-an-interchain-token-with-axelar-in-4-steps",
-      "date": "2023-08"
+      "date": "2023-08",
+      "publishedAt": "2023-08-15",
+      "summary": "Create Interchain Tokens via Axelar: deploy ERC-20, register on blockchains, transfer value, maintain custom functions",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1692143580968/96c6ca14-f592-447c-84de-a35b9159d4da.png"
     },
     {
       "title": "Solving the TypeError: no matching function Error in Hardhat",
       "url": "https://blog.idrisolubisi.com/typeerror-no-matching-function-argumentkey-valueaddress-codeinvalidargument-version662",
-      "date": "2023-07"
+      "date": "2023-07",
+      "publishedAt": "2023-07-11",
+      "summary": "It's a bug-fix day. I encountered an error while attempting to deploy my contract to the testnet using Hardhat with the command below. After spending a…",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1689081296310/931dbfc8-0ee0-488e-909f-7d4adbea202b.png"
     },
     {
       "title": "Build a Full Stack Interchain dApp with Next.js, Solidity & Axelar",
       "url": "https://blog.idrisolubisi.com/build-a-full-stack-interchain-dapp-with-nextjs-solidity-axelar",
-      "date": "2023-07"
+      "date": "2023-07",
+      "publishedAt": "2023-07-05",
+      "summary": "Today's blockchain ecosystem is characterized by many blockchain networks operating independently, each with unique features and functionalities. However…",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1688559190167/78c2fee7-53ea-4896-af97-10466eb6b3c2.png"
     },
     {
       "title": "Create Better Content with These AI Tools",
       "url": "https://blog.idrisolubisi.com/create-better-content-with-these-ai-tools-in-2023",
-      "date": "2023-03"
+      "date": "2023-03",
+      "publishedAt": "2023-03-02",
+      "summary": "Explore top AI tools for content creation like idea generation, grammar checking, video editing, and design to enhance productivity and efficiency",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1677678447915/e7e61ed3-670f-404c-b79a-144f157e24eb.png"
     },
     {
       "title": "How to Fix React Hydration Error in Nextjs - Practical Guide",
       "url": "https://blog.idrisolubisi.com/how-to-fix-react-hydration-error-in-nextjs-practical-guide",
-      "date": "2023-02"
+      "date": "2023-02",
+      "publishedAt": "2023-02-24",
+      "summary": "Fix React Hydration Error in Nextjs: Practical Guide Tackle React Hydration Error in Nextjs with this guide, improving your web app's reliability",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1677246823016/2191ed93-e9a6-46e8-b85a-e12af156bdef.png"
     },
     {
       "title": "Say Goodbye to Writers Block with the New Article Idea Generator",
       "url": "https://blog.idrisolubisi.com/say-goodbye-to-writers-block-with-the-new-article-idea-generator",
-      "date": "2023-02"
+      "date": "2023-02",
+      "publishedAt": "2023-02-09",
+      "summary": "Beat writer's block with AI-powered Article Idea Generator. Get unique topics for bloggers, marketers, and writers. Boost creativity",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/xG8IQMqMITM/upload/5a4a5027f3d8e451badbddcfaa8f3b75.jpeg"
     },
     {
       "title": "Master the Cosmos: A Beginner's Guide to Building and Deploying Smart Contracts",
       "url": "https://blog.idrisolubisi.com/master-the-cosmos-a-beginners-guide-to-building-and-deploying-smart-contracts",
-      "date": "2023-02"
+      "date": "2023-02",
+      "publishedAt": "2023-02-02",
+      "summary": "Learn Cosmos Network and smart contract development. Explore Tendermint Core, Inter-Blockchain Communication, and the Cosmos ecosystem",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1675334053337/b81a774e-c74d-413e-a197-6a1db16bfd32.png"
     },
     {
       "title": "The Ultimate Guide to Debugging Smart Contracts: Tips and Tools for Web3 Developers",
       "url": "https://blog.idrisolubisi.com/the-ultimate-guide-to-debugging-smart-contracts-tips-and-tools-for-web3-developers",
-      "date": "2023-01"
+      "date": "2023-01",
+      "publishedAt": "2023-01-25",
+      "summary": "Debug smart contracts effectively, prevent errors, and use Truffle Debugger, Remix IDE, and Hardhat for seamless decentralized app development",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/szrJ3wjzOMg/upload/29d8ad3300075a1958d65ad8ac2f8a48.jpeg"
     },
     {
       "title": "Easily Create An NFT App Using The New Infura NFT SDK TypeScript",
       "url": "https://blog.idrisolubisi.com/easily-create-an-nft-app-using-the-new-infura-nft-sdk-typescript",
-      "date": "2023-01"
+      "date": "2023-01",
+      "publishedAt": "2023-01-19",
+      "summary": "Effortlessly build, manage, and interact with NFTs in your app using Infura NFT SDK TypeScript, no Solidity knowledge required",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1674138061986/230905b4-5d67-4c96-8626-55ffdccbdd16.png"
     },
     {
       "title": "Get Started with DAOs: A Step-by-Step Guide Using Boardroom",
       "url": "https://blog.idrisolubisi.com/get-started-with-daos-a-step-by-step-guide-using-boardroom",
-      "date": "2023-01"
+      "date": "2023-01",
+      "publishedAt": "2023-01-10",
+      "summary": "Explore & Manage DAOs: Master Boardroom Efficiently navigate Boardroom for decision-making, voting, delegation, and profile management in DAOs",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/unsplash/CJBCaMkLP_U/upload/v1649255236377/xWAOfgrIE.jpeg"
     },
     {
       "title": "Dev Retro 2022: The Highs and Lows of a Year to Remember",
       "url": "https://blog.idrisolubisi.com/dev-retro-2022-the-highs-and-lows-of-a-year-to-remember",
-      "date": "2022-12"
+      "date": "2022-12",
+      "publishedAt": "2022-12-29",
+      "summary": "Reflecting on my journey as a developer and sharing experience from 2022",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1672095909230/a14ab128-5ba5-47e6-a936-dec8cd94a732.jpeg"
     },
     {
       "title": "Understanding the Role of Developer Relations",
       "url": "https://blog.idrisolubisi.com/understanding-the-role-of-developer-relations",
-      "date": "2022-12"
-    },
-    {
-      "title": "How to Fix xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools)",
-      "url": "https://blog.idrisolubisi.com/how-to-fix-xcrun-error-invalid-active-developer-path-librarydevelopercommandlinetools",
-      "date": "2022-11"
-    },
-    {
-      "title": "How to Build and Deploy a USDC-based Smart Contract",
-      "url": "https://blog.idrisolubisi.com/how-to-build-and-deploy-a-usdc-based-smart-contract",
-      "date": "2022-10"
+      "date": "2022-12",
+      "publishedAt": "2022-12-21",
+      "summary": "Developer relations, also known as DevRel, is a role that focuses on building and maintaining positive relationships with developers and the community",
+      "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1671629654087/pLVMXO_Jj.jpeg"
     }
   ]
 }

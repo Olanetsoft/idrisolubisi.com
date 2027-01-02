@@ -54,6 +54,9 @@ export function renderLlmsTxt(): string {
     `- [Full profile](${site.url}/llms-full.txt): every role with its results, all projects with stacks and links, talks, writing, skills and recognition`,
   );
   push(
+    `- [Feed](${site.url}/feed): latest YouTube videos, technical writing, GitHub projects, and social highlights`,
+  );
+  push(
     `- [Speaker profile & press kit](${site.url}/speaker): copy-ready bios, headshots, stage photos, speaking topics and organiser links`,
   );
   push(`- [CV (PDF)](${site.url}${site.resumeUrl})`);

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IdMark } from "./BrandMark";
 
@@ -57,11 +58,13 @@ export function SiteNav({ blogUrl }: { blogUrl: string }) {
   const scrolled = useActiveSection(onHome);
   const active = onHome
     ? scrolled
-    : pathname.startsWith("/work") || pathname.startsWith("/tools")
-      ? "work"
-      : pathname.startsWith("/speaker")
-        ? "talks"
-        : null;
+    : pathname.startsWith("/feed")
+      ? "feed"
+      : pathname.startsWith("/work") || pathname.startsWith("/tools")
+        ? "work"
+        : pathname.startsWith("/speaker")
+          ? "talks"
+          : null;
   const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   useGlideIndicator(active, navRef, barRef);
@@ -76,6 +79,9 @@ export function SiteNav({ blogUrl }: { blogUrl: string }) {
           {s.label}
         </a>
       ))}
+      <Link href="/feed" aria-current={active === "feed" ? "page" : undefined}>
+        Feed
+      </Link>
       <a href={blogUrl}>Blog</a>
       <span className="nav-indicator" aria-hidden="true" ref={barRef} />
     </nav>
@@ -142,11 +148,13 @@ export function MobileMenu({ blogUrl }: { blogUrl: string }) {
   const scrolled = useActiveSection(onHome);
   const active = onHome
     ? scrolled
-    : pathname.startsWith("/work") || pathname.startsWith("/tools")
-      ? "work"
-      : pathname.startsWith("/speaker")
-        ? "talks"
-        : null;
+    : pathname.startsWith("/feed")
+      ? "feed"
+      : pathname.startsWith("/work") || pathname.startsWith("/tools")
+        ? "work"
+        : pathname.startsWith("/speaker")
+          ? "talks"
+          : null;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -217,24 +225,45 @@ export function MobileMenu({ blogUrl }: { blogUrl: string }) {
         aria-label="Sections"
         hidden={!open}
       >
-        {SECTIONS.map((s, i) => (
-          <a
-            key={s.id}
-            href={`${base}#${s.id}`}
-            aria-current={active === s.id ? "location" : undefined}
+        <div className="mobile-menu-grid">
+          {SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={`${base}#${s.id}`}
+              aria-current={active === s.id ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {s.label}
+            </a>
+          ))}
+        </div>
+        <div className="mobile-menu-pages">
+          <Link
+            href="/feed"
+            aria-current={active === "feed" ? "page" : undefined}
             onClick={() => setOpen(false)}
-            style={{ "--i": i } as CSSProperties}
           >
-            {s.label}
+            Feed
+          </Link>
+          <Link
+            href="/speaker"
+            aria-current={active === "talks" && !onHome ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Speaker kit
+          </Link>
+          <a
+            href={blogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            <span>Blog</span>
+            <span className="mobile-menu-arrow" aria-hidden="true">
+              ↗
+            </span>
           </a>
-        ))}
-        <a
-          href={blogUrl}
-          onClick={() => setOpen(false)}
-          style={{ "--i": SECTIONS.length } as CSSProperties}
-        >
-          Blog
-        </a>
+        </div>
       </nav>
     </>
   );

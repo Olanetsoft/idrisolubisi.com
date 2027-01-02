@@ -14,8 +14,11 @@ const nextConfig: NextConfig = {
     // These cover each picture's slots at 1x to 3x, up to the largest original.
     imageSizes: [256, 384, 512],
     deviceSizes: [640, 750, 1080, 1280, 1600],
-    // YouTube thumbnails for the talks and workshops grid.
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+    // YouTube thumbnails for talks/feed and Hashnode cover images for blog feed items.
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      { protocol: "https", hostname: "cdn.hashnode.com", pathname: "/**" },
+    ],
   },
   async redirects() {
     return [

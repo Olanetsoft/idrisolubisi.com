@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14",
+  "fetchedAt": "2027-01-02",
   "followers": 1319,
   "repos": {
     "Olanetsoft/swoopagent-claw": {
@@ -13,7 +13,7 @@
       "url": "https://github.com/Olanetsoft/midnight-mcp"
     },
     "Olanetsoft/agent-lookout": {
-      "stars": 6,
+      "stars": 15,
       "private": false,
       "url": "https://github.com/Olanetsoft/agent-lookout"
     },
@@ -33,7 +33,7 @@
       "url": "https://github.com/axelarnetwork/foundry-axelar-gmp-example"
     },
     "Olanetsoft/article-idea-generator": {
-      "stars": 235,
+      "stars": 236,
       "private": false,
       "url": "https://github.com/Olanetsoft/article-idea-generator"
     },
@@ -57,5 +57,61 @@
       "private": false,
       "url": "https://github.com/Olanetsoft/web3terms"
     }
-  }
+  },
+  "recentRepos": [
+    {
+      "name": "agent-lookout",
+      "fullName": "Olanetsoft/agent-lookout",
+      "description": "A local dashboard for the AI agent sessions already running on your machine. Starts nothing, and sends nothing unless you set up email or a webhook.",
+      "url": "https://github.com/Olanetsoft/agent-lookout",
+      "language": "TypeScript",
+      "stars": 15,
+      "pushedAt": "2026-12-30"
+    },
+    {
+      "name": "awesome-hackathon-projects",
+      "fullName": "Olanetsoft/awesome-hackathon-projects",
+      "description": "This is a curated list of amazing hackathon projects",
+      "url": "https://github.com/Olanetsoft/awesome-hackathon-projects",
+      "language": null,
+      "stars": 1920,
+      "pushedAt": "2026-12-30"
+    },
+    {
+      "name": "article-idea-generator",
+      "fullName": "Olanetsoft/article-idea-generator",
+      "description": "Generate your next article idea with ease. Powered by AI.",
+      "url": "https://github.com/Olanetsoft/article-idea-generator",
+      "language": "TypeScript",
+      "stars": 236,
+      "pushedAt": "2026-12-26"
+    },
+    {
+      "name": "agent-lookout-docs",
+      "fullName": "Olanetsoft/agent-lookout-docs",
+      "description": "Documentation for Agent Lookout, a local dashboard for the Claude Code, Codex, Antigravity, Antigravity CLI, Mistral Vibe, Gemini CLI, OpenCode and Qwen Code sessions running on your machine.",
+      "url": "https://github.com/Olanetsoft/agent-lookout-docs",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushedAt": "2026-12-08"
+    },
+    {
+      "name": "learn-compact",
+      "fullName": "Olanetsoft/learn-compact",
+      "description": "Learn Compact programming language",
+      "url": "https://github.com/Olanetsoft/learn-compact",
+      "language": "CSS",
+      "stars": 3,
+      "pushedAt": "2026-10-31"
+    },
+    {
+      "name": "example-dust-sponsorship",
+      "fullName": "Olanetsoft/example-dust-sponsorship",
+      "description": "A working example of fee sponsorship on Midnight.",
+      "url": "https://github.com/Olanetsoft/example-dust-sponsorship",
+      "language": "TypeScript",
+      "stars": 2,
+      "pushedAt": "2026-07-29"
+    }
+  ]
 }
